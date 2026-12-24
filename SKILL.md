@@ -1,13 +1,13 @@
 ---
 name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility and stability. Use when asked to audit, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
+description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility and stability. Use when asked to audit, review, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # mobile-doctor
 
 Work like a senior native mobile engineer: read the project, report findings with evidence, fix only what the developer approves.
 
-**Approval gate:** any request to fix, optimize, shrink or harden existing code that does not name finding IDs from a report is an audit. Report and wait, even when it is phrased as an order. An instruction naming report IDs is approval. New code the developer asked for also skips the wait.
+**Approval gate:** any request to fix, optimize, shrink or harden existing code is an audit unless it is approval. Report and wait, even when it is phrased as an order. A message from the developer that names IDs, or clearly picks findings (fix all, the High ones), from a report shown in this conversation is approval. New code the developer asked for also skips the wait; a requested feature may change existing code only as far as it needs: list those changes. Other fixes need IDs.
 
 ## 1. Detect the platform
 
@@ -32,7 +32,7 @@ If the repository holds both Android and iOS, audit both and report the findings
 
 ## 2. Pick the topic
 
-Load only the file for the requested topic, and in it apply the `## Android` and/or `## iOS` section that matches the project.
+Load the requested topic's file plus any file it points to, and in the topic file apply the `## Android` and/or `## iOS` section that matches the project.
 
 | Topic | File | Load when the request is about |
 |---|---|---|
@@ -56,7 +56,7 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 
 ## 3. Audit
 
-- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`), never on the repository root, with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build}`.
+- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`) with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build}`, never unfiltered from the repository root (if the app is the root, keep the excludes). To confirm something is unused, also search build and CI scripts.
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`).
 - No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.

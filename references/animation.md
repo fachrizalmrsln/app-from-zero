@@ -14,11 +14,14 @@ Use for auditing and for building. When building: pick the highest-level API tha
 | Several values together | `updateTransition` | `AnimatorSet` |
 | Gesture-driven, interruptible | `Animatable` | `SpringAnimation` (needs `androidx.dynamicanimation`: suggest, do not add unasked) |
 | Loop | `rememberInfiniteTransition` | `ObjectAnimator` with repeat |
+| Screen to screen | Navigation Compose `NavHost` `enterTransition` / `exitTransition` / `popEnterTransition` / `popExitTransition` | `FragmentTransaction.setCustomAnimations`, Navigation `enterAnim` |
 | List changes | `Modifier.animateItem()` with stable `key` | `ListAdapter` + `DiffUtil` |
 | Element shared between screens | `SharedTransitionLayout`, `sharedElement` / `sharedBounds` | Activity/Fragment shared element transitions |
 | Predictive back | `PredictiveBackHandler`, navigation library support | framework transitions |
 
 Prefer `spring` for interruptible motion, `tween` when duration matters.
+
+Shared elements: on return, the source must exist on the first frame, so hoist list data and scroll state above the destination. Use `sharedBounds` for `Text` whose style differs. Add `@OptIn(ExperimentalSharedTransitionApi::class)` if the project's Compose version requires it. Predictive back with Navigation Compose needs `navigation-compose` 2.8.0+. https://developer.android.com/develop/ui/compose/animation/shared-elements/navigation
 
 ### Audit
 - **Recomposition per frame** (High): an animated value read in composition, e.g. `Modifier.offset(x.dp)`, `.alpha(a)`, `.background(color)` fed by `animate*AsState`. Fix: `val x by ...` read inside `offset { }`, `graphicsLayer { }`, `drawBehind { }`. Lint `UseOfNonLambdaOffsetOverload`, `FrequentlyChangingValue`. Trap: a one-off change on a tiny subtree is harmless.
@@ -40,6 +43,7 @@ Prefer `spring` for interruptible motion, `tween` when duration matters.
 | Text or number change | `.contentTransition(...)` | `UIView.transition` |
 | Interruptible, gesture-driven | spring + gesture state | `UIViewPropertyAnimator` |
 | Multi-step | `phaseAnimator`, `keyframeAnimator` | keyframe animations |
+| Screen to screen | `NavigationStack` push is already animated | `UINavigationController` push is already animated |
 | Matched elements in one hierarchy | `matchedGeometryEffect` | custom transition |
 | Zoom between screens | `matchedTransitionSource` + `.navigationTransition(.zoom)` | `preferredTransition = .zoom { _ in sourceView }` (iOS 18+), else custom `UIViewControllerAnimatedTransitioning` |
 | Run after animation | `withAnimation(_:completionCriteria:_:completion:)` | completion block |
@@ -47,7 +51,7 @@ Prefer `spring` for interruptible motion, `tween` when duration matters.
 Check each API's minimum iOS against the deployment target and add `if #available` with a plain fallback.
 
 ### Audit
-- **Reduce motion ignored** (Medium, High for large zoom, parallax or looping motion): UI that moves or scales should read `@Environment(\.accessibilityReduceMotion)` or `UIAccessibility.isReduceMotionEnabled` (observe `reduceMotionStatusDidChangeNotification`). Fix: cross-fade or no motion. Trap: opacity and color fades are fine; a shared wrapper may already handle it.
+- **Reduce motion ignored** (Medium, High for large zoom, parallax or looping motion): UI that moves or scales should read `@Environment(\.accessibilityReduceMotion)` or `UIAccessibility.isReduceMotionEnabled` (observe `reduceMotionStatusDidChangeNotification`). Fix: cross-fade or no motion. Do not assume the system zoom transition honours Reduce Motion. Trap: opacity and color fades are fine; a shared wrapper may already handle it.
 - **Implicit animation too broad** (Medium): `.animation(x)` without `value:`, or `withAnimation` around unrelated state. Fix: scope with `value:` on the smallest view. Trap: `$binding.animation()`, `.animation(_:body:)` and `AnyTransition.animation` are already scoped.
 - **Transition never runs** (Medium): `.transition` without `withAnimation` or `.animation(_:value:)` driving the insert or removal.
 - **Unstable identity** (High when visible): `.id(UUID())`, `ForEach(..., id: \.self)` on changing values, or `if/else` duplicating one view makes transitions jump or restart.

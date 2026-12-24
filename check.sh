@@ -18,7 +18,7 @@ if [ -f SKILL.md ]; then
       desc=$(printf '%s\n' "$fm" | awk '/^description:/ { on=1; next } on && /^[^ \t]/ { exit } on { sub(/^[ \t]+/, ""); if ($0 != "") print }') ;;
     \"*|\'*)
       desc=${desc#?}; desc=${desc%?} ;;
-    '#'*|'['*|'{'*|'&'*|'*'*)
+    '#'*|'['*|'{'*|'&'*|'*'*|'!'*|'%'*|'@'*|'`'*)
       err "SKILL.md: unquoted 'description' starts with a YAML indicator" ;;
     *': '*|*:)
       err "SKILL.md: unquoted 'description' contains ': ' (invalid YAML)" ;;

@@ -4,7 +4,7 @@ Check what a screen reader user, a large-text user and a low-vision user meet on
 
 ## Android
 
-Run `./gradlew :app:lintDebug`; in existing UI tests, `enableAccessibilityChecks()` (Compose, needs `ui-test-junit4-accessibility`). Accessibility Scanner for a running app.
+Run `./gradlew :app:lintDebug`; in existing UI tests, `enableAccessibilityChecks()` (Compose, needs `ui-test-junit4-accessibility`). Accessibility Scanner for a running app. Without Lint, read `res/layout*/*.xml` for `ImageButton`, clickable `ImageView` and unlabeled `EditText`, and find custom `View`s that override `onTouchEvent` with no semantics.
 
 - **Unlabeled control** (High): Compose: grep `contentDescription[[:space:]]*=[[:space:]]*null` and read whether it sits in an `IconButton` or clickable with no text. Views: Lint `ContentDescription`, `LabelFor` (XML layouts only, not Compose). Trap: `null` is correct for decoration and for icons beside a text label.
 - **Custom clickables** (High): `pointerInput`/`onTouchListener` with no semantics or click action. Lint `ClickableViewAccessibility`, `KeyboardInaccessibleWidget`. Fix: `clickable`/`toggleable` with `role`.
@@ -15,6 +15,7 @@ Run `./gradlew :app:lintDebug`; in existing UI tests, `enableAccessibilityChecks
 - **Contrast** (Medium): compute it from the theme's actual color pairs; 4.5:1 for normal text, 3:1 for large text and for icons, control boundaries and focus indicators (WCAG AA). Include dark theme and disabled-looking active text.
 - **Color only** (Medium): status shown by color without icon or text.
 - **Timed content** (Medium): auto-dismissing actions too short to reach.
+- **Motion** (Medium, High for large or looping motion): see animation.md.
 
 ## iOS
 
@@ -28,4 +29,4 @@ Run Accessibility Inspector's audit; in existing UI tests, `XCUIApplication().pe
 - **Grouping and headings** (Low): `.accessibilityElement(children: .combine)`, `.isHeader`.
 - **State and custom controls** (Medium): missing `accessibilityValue`, selected trait, or adjustable actions; swipe-only actions without accessibility actions (High).
 - **Contrast and color only** (Medium): as Android; check asset colors for dark and high-contrast variants.
-- **Motion** (Medium): see animation.md.
+- **Motion** (Medium, High for large or looping motion): see animation.md.

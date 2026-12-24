@@ -1,6 +1,6 @@
 # App size
 
-Measure the download size of a release artifact before and after. Report savings only from measurements; rank by bytes.
+Measure the download size of a release artifact before and after. Report savings only from measurements; order findings by severity, then bytes. Without a release build, give source file sizes, labelled as such, and claim no download saving.
 
 ## Android
 
@@ -15,6 +15,7 @@ Measure the download size of a release artifact before and after. Report savings
 - **Broad keep rules** (Medium): `-keep class **`, `-dontshrink`, `-dontobfuscate`, `-dontoptimize`. A package-wide `-keep class com.yourpackage.** { *; }` that protects reflection targets is Low: narrow it to those classes, do not remove it. Trap: consumer rules from libraries; narrow gradually.
 - **All languages shipped** (Low): no `androidResources { localeFilters += ... }` (AGP 8.8+; older: `resourceConfigurations`). Trap: list every language the app supports.
 - **Images** (Medium): large PNG/JPG. Lint `VectorRaster`, `IconDuplicates`, and `ConvertToWebp` (disabled by default: run by name in Android Studio); density copies of art that could be a vector.
+- **Unused weight** (Medium): before compressing a large asset, font or media file, or keeping a heavy dependency, grep its name or imports. If nothing references it, report it as possibly unused, with the traps in unused-code.md.
 - **Bundled media and fonts** (Medium): big files in `assets/`, `raw/`, `font/`. Fix: compress, subset, download on demand, Play Asset Delivery.
 - **Native libraries** (Medium): `lib/` ABIs in the APK. App Bundles already split by ABI; `abiFilters` matters for direct APKs. Trap: dropping an ABI drops devices.
 - **Heavy dependencies** (Medium): `material-icons-extended`, two libraries for one job (two image loaders, two JSON parsers), debug tools (LeakCanary, Chucker) not on `debugImplementation`.
@@ -28,6 +29,7 @@ Measure the download size of a release artifact before and after. Report savings
 
 ### Checks
 - **Assets outside catalogs** (Medium): loose PNG/JPG are not thinned per device. Fix: asset catalog; vectors (PDF/SVG) for simple art, HEIC or lossy compression for photos.
+- **Unused weight** (Medium): before compressing a large asset, font or media file, or keeping a heavy dependency, grep its name or imports. If nothing references it, report it as possibly unused, with the traps in unused-code.md.
 - **Large bundled media** (Medium): video, audio, ML models, fonts. Fix: recompress, subset, download on demand.
 - **Build settings** (Medium): flag in the Release configuration (`.xcconfig`, project and target) an explicit `STRIP_INSTALLED_PRODUCT = NO`, `ENABLE_TESTABILITY = YES` or `-Onone`, and `DEAD_CODE_STRIPPING` set to `NO` or set nowhere (its build-system default is `NO`). With XcodeGen/Tuist read the generator source; do not generate into the project.
 - **Debug content shipped** (Medium): previews assets, mock JSON, test fixtures, README files in Copy Bundle Resources.
