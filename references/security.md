@@ -5,9 +5,9 @@ Static audit of storage, transport, secrets and exposed surface. Mask secret val
 ## Both platforms
 
 - **Firebase rules in the app repo** (`firestore.rules`, `storage.rules`, `database.rules.json`, or the paths named in `firebase.json`; often at the repository root): they are the app's authorization layer, so read them. Cite the rule line. Flag:
-  - `allow ... : if true` (Realtime Database: `".read": true`, `".write": true`): Critical for writes and private data. Trap: content meant to be public and read-only.
+  - `allow ... : if true`, `allow ...;` with no condition, or a condition that is only a date such as `request.time < timestamp.date(...)` (time-limited test rules) (Realtime Database: `".read"`/`".write"` that is `true` or only `now <` a timestamp): Critical for writes and private data. Trap: content meant to be public and read-only. https://firebase.google.com/docs/rules/insecure-rules
   - a check for sign-in only (`request.auth != null`) with no ownership or membership condition on user data: Critical.
-  - a check that relies on a second document (counter, invite, membership, rate limit) which the client is not forced to write in the same batch or transaction: High. Fix: `getAfter()`/`existsAfter()`.
+  - a check that relies on a second document (counter, invite, membership, rate limit) which the client is not forced to write in the same batch or transaction: High. Fix (Firestore only; Storage and Realtime Database have no such functions): `getAfter()`/`existsAfter()`.
   - state such as removed or banned checked once but not on re-entry (the user can rejoin or recreate the document): High.
   - no rules tests (Medium).
   Any matching `allow` grants access, so check broad `{document=**}` matches too. The deployed rules may differ from the repo: say so. Do not deploy rules or run emulators without the developer's consent. https://firebase.google.com/docs/firestore/security/rules-conditions
