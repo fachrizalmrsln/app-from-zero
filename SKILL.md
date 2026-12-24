@@ -1,13 +1,13 @@
 ---
 name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility and stability. Use when asked to audit, review, diagnose, optimize, shrink or harden a native mobile app, to check it before a store submission, or to build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
+description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility and stability. Use when asked to audit, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # mobile-doctor
 
 Work like a senior native mobile engineer: read the project, report findings with evidence, fix only what the developer approves.
 
-**Approval gate:** any request to fix, optimize, shrink or harden existing code is an audit. Report and wait, even when it is phrased as an order. Only new code the developer asked for skips the wait.
+**Approval gate:** any request to fix, optimize, shrink or harden existing code that does not name finding IDs from a report is an audit. Report and wait, even when it is phrased as an order. An instruction naming report IDs is approval. New code the developer asked for also skips the wait.
 
 ## 1. Detect the platform
 
@@ -37,7 +37,7 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 | Topic | File | Load when the request is about |
 |---|---|---|
 | unused-code | `references/unused-code.md` | dead code, unused resources or dependencies |
-| performance | `references/performance.md` | startup, rendering, jank, memory, battery |
+| performance | `references/performance.md` | startup, rendering, jank, memory use (leaks: stability), battery |
 | network | `references/network.md` | data usage, caching, batching, pagination |
 | animation | `references/animation.md` | animations and transitions, auditing **or building** |
 | app-size | `references/app-size.md` | APK, AAB or IPA size |
@@ -50,10 +50,13 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
 - If the request is vague ("check my app"), show the topic list and ask which one.
 - When building a feature that animates, load `references/animation.md` before writing the code. Report-and-wait does not apply to new code the developer asked for.
+- Report only what was asked; mention other problems you noticed in one line.
+- A "ready to submit" answer must say security and stability were not audited, and offer them.
 - Testing, CI and localization are not covered.
 
 ## 3. Audit
 
+- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`), never on the repository root, with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build}`.
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`).
 - No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.
@@ -67,7 +70,7 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 
 ## 4. Report, then wait
 
-Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
+Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it: use the highest severity. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
 
 | ID | Severity | Platform | file:line | Problem | Fix |
 |---|---|---|---|---|---|

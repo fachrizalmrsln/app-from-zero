@@ -12,7 +12,7 @@ Data: Play Console Android vitals, crash reporter, `adb logcat`, `ActivityManage
 - **Uncaught coroutine errors**: `launch` doing I/O with no handling.
 - **ANR**: main-thread I/O, `runBlocking`, locks shared with background work, slow `BroadcastReceiver.onReceive`. See performance.
 - **Lifecycle**: flows collected without `repeatOnLifecycle`/`collectAsStateWithLifecycle` (Medium); fragment transactions after state save; `requireContext()` in async callbacks; view binding kept after `onDestroyView`.
-- **Leaks**: Lint `StaticFieldLeak`, `HandlerLeak`, `Recycle`; receivers, sensors, listeners and observers registered without unregistering.
+- **Leaks**: Lint `StaticFieldLeak`, `HandlerLeak`, `Recycle`; receivers, sensors, listeners and observers registered without unregistering. When Lint is unavailable, `grep -rnE` `register[A-Za-z]*\(|add[A-Za-z]*Listener|observeForever|postDelayed|INFINITE|rawQuery|obtainStyledAttributes|static[[:space:]][^(=]*(Context|Activity|View)[[:space:]]|var [A-Za-z0-9_]+:[[:space:]]*(Context|Activity|View)\??([[:space:]]*=|[[:space:]]*$)` and find the matching release for each hit (unregister, remove, `removeCallbacks`, `close()`, `recycle()`); cancel infinite animators.
 - **Database migration** (Critical): Room version bumped with neither a `Migration` nor an `AutoMigration` for the path crashes on upgrade; `fallbackToDestructiveMigration*` deletes data instead. Trap: a database that is only a cache.
 - **Release-only crashes**: reflection or serialization without keep rules under R8. Mapping file not uploaded to the crash reporter (Medium).
 - **New-OS restrictions**: background service or foreground service starts, exact alarms without the permission check, missing notification permission handling.
@@ -24,7 +24,8 @@ Data: Xcode Organizer crashes and hangs, MetricKit (`MXCrashDiagnostic`), crash 
 - **Force operations**: grep `[])A-Za-z0-9_]!([^=]|$)` (force unwrap, `try!`, `as!`, implicitly unwrapped types) and `fatalError\(`. Trap: `!` inside strings and comments, `@IBOutlet`, bundled resources that must exist, a literal `URL(string: "...")!`.
 - **Unchecked input**: `[0]`, `URL(string:)!` with dynamic text, `Int` conversion and arithmetic on server data, duplicate keys in `Dictionary(uniqueKeysWithValues:)`.
 - **Swallowed errors** (High if data is lost): `try?` or empty `catch` around saves.
-- **Retain cycles**: escaping closures stored on `self` (or Combine `sink` stored in `cancellables`, `assign(to:on: self)`) without `[weak self]`; non-`weak` delegates; repeating `Timer`/`CADisplayLink` not invalidated; block-based `NotificationCenter` observers not removed. Trap: non-stored, one-shot closures do not leak.
+- **Retain cycles**: escaping closures stored on `self` (or Combine `sink` stored in `cancellables`, `assign(to:on: self)`) without `[weak self]`; non-`weak` delegates; repeating `Timer`/`CADisplayLink` with `target: self` not invalidated on screen teardown (it retains `self`, so an `invalidate` in `deinit` never runs); block-based `NotificationCenter` observers not removed; `WKUserContentController` `add` without remove; `URLSession(delegate: self)` never invalidated; Objective-C blocks held by `self` that use `self` or an ivar without `__weak`. Trap: non-stored, one-shot closures do not leak.
+- **Unreleased CF/CG objects**: `Create`/`Copy` results never released (Objective-C, C, or `Unmanaged` in Swift).
 - **Never-ending tasks**: `Task { for await ... }` holding `self`. Fix: `.task` or cancel on teardown.
 - **Continuations**: a `with*Continuation` path that never resumes (hang) or resumes twice (crash).
 - **Threading**: UI or `@Published` updates off main; Core Data objects used outside their context's queue.
