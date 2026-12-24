@@ -1,0 +1,33 @@
+# Stability
+
+Crashes, ANRs/hangs, leaks. Start from field data if the developer can share it (stack traces beat grep). A crash on a main path is **Critical**; reachable crash, ANR or growing leak **High**; edge case **Medium**.
+
+## Android
+
+Data: Play Console Android vitals, crash reporter, `adb logcat`, `ActivityManager.getHistoricalProcessExitReasons` (`ApplicationExitInfo`, API 30+: `REASON_CRASH`, `REASON_ANR`). Leaks: LeakCanary on `debugImplementation` (add only if approved).
+
+- **Unsafe null and casts**: grep `!!`, ` as [A-Z]`, `lateinit` read before init, Java platform types from intents and APIs. Trap: `!!` right after a guaranteeing check.
+- **Unchecked input**: `.first()`, `[0]`, `toInt()`, `valueOf`, `intent.extras` on external or server data.
+- **Swallowed errors** (High if data is lost): empty `catch`; `catch (e: Exception)` in suspend code that eats `CancellationException`.
+- **Uncaught coroutine errors**: `launch` doing I/O with no handling.
+- **ANR**: main-thread I/O, `runBlocking`, locks shared with background work, slow `BroadcastReceiver.onReceive`. See performance.
+- **Lifecycle**: flows collected without `repeatOnLifecycle`/`collectAsStateWithLifecycle` (Medium); fragment transactions after state save; `requireContext()` in async callbacks; view binding kept after `onDestroyView`.
+- **Leaks**: Lint `StaticFieldLeak`, `HandlerLeak`, `Recycle`; receivers, sensors, listeners and observers registered without unregistering.
+- **Database migration** (Critical): Room version bumped without a `Migration`; `fallbackToDestructiveMigration` deletes user data.
+- **Release-only crashes**: reflection or serialization without keep rules under R8. Mapping file not uploaded to the crash reporter (Medium).
+- **New-OS restrictions**: background service or foreground service starts, exact alarms without the permission check, missing notification permission handling.
+
+## iOS
+
+Data: Xcode Organizer crashes and hangs, MetricKit (`MXCrashDiagnostic`), crash reporter. Scheme diagnostics: Address and Thread Sanitizer, Main Thread Checker; Memory Graph and Instruments Leaks.
+
+- **Force operations**: grep `try!`, ` as! `, `fatalError\(`, `[\w\)\]]!(\.|\)|$)`, implicitly unwrapped `: \w+!` outside `@IBOutlet`. Trap: bundled resources that must exist; `!=`.
+- **Unchecked input**: `[0]`, `URL(string:)!` with dynamic text, `Int` conversion and arithmetic on server data, duplicate keys in `Dictionary(uniqueKeysWithValues:)`.
+- **Swallowed errors** (High if data is lost): `try?` or empty `catch` around saves.
+- **Retain cycles**: escaping closures stored on `self` (or Combine `sink` stored in `cancellables`, `assign(to:on: self)`) without `[weak self]`; non-`weak` delegates; repeating `Timer`/`CADisplayLink` not invalidated; block-based `NotificationCenter` observers not removed. Trap: non-stored, one-shot closures do not leak.
+- **Never-ending tasks**: `Task { for await ... }` holding `self`. Fix: `.task` or cancel on teardown.
+- **Continuations**: a `with*Continuation` path that never resumes (hang) or resumes twice (crash).
+- **Threading**: UI or `@Published` updates off main; Core Data objects used outside their context's queue.
+- **Hangs**: main-thread I/O, `.sync` onto the current queue (deadlock).
+- **Store migration** (Critical): model changed with no migration, or recovery that deletes the store.
+- **Unhandled states**: no `@unknown default` on non-frozen enums; missing `#available` checks.

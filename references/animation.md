@@ -1,0 +1,55 @@
+# Animation and transitions
+
+Use for auditing and for building. When building: pick the highest-level API that fits, keep motion short and interruptible, and handle reduce motion in the same change. Follow the project's existing UI toolkit and motion values.
+
+## Android
+
+### Build: pick the API
+| Need | Compose | View |
+|---|---|---|
+| One value follows state | `animate*AsState` | `view.animate()` |
+| Show / hide | `AnimatedVisibility` | `TransitionManager.beginDelayedTransition` |
+| Swap content | `AnimatedContent`, `Crossfade` | `TransitionManager` |
+| Size change | `Modifier.animateContentSize()` | `TransitionManager` |
+| Several values together | `updateTransition` | `AnimatorSet` |
+| Gesture-driven, interruptible | `Animatable` | `SpringAnimation` |
+| Loop | `rememberInfiniteTransition` | `ObjectAnimator` with repeat |
+| List changes | `Modifier.animateItem()` with stable `key` | `ListAdapter` + `DiffUtil` |
+| Element shared between screens | `SharedTransitionLayout`, `sharedElement` / `sharedBounds` | Activity/Fragment shared element transitions |
+| Predictive back | `PredictiveBackHandler`, navigation library support | framework transitions |
+
+Prefer `spring` for interruptible motion, `tween` when duration matters.
+
+### Audit
+- **Recomposition per frame** (High): an animated value read in composition, e.g. `Modifier.offset(x.dp)`, `.alpha(a)`, `.background(color)` fed by `animate*AsState`. Fix: `val x by ...` read inside `offset { }`, `graphicsLayer { }`, `drawBehind { }`. Lint `UseOfNonLambdaOffsetOverload`, `FrequentlyChangingValue`. Trap: a one-off change on a tiny subtree is harmless.
+- **Animating layout** (Medium): animating `height`/`padding`/`layoutParams` relayouts every frame. Fix: scale, translation, alpha in a graphics layer. Trap: real size changes (`animateContentSize`) are intentional.
+- **State not remembered** (High): Lint `UnrememberedAnimatable`, `UnrememberedMutableState`. Missing labels/targets: `UnusedTransitionTargetStateParameter`, `UnusedContentLambdaTargetStateParameter`.
+- **Wrong effect scope** (Medium): `Animatable.animateTo` started from composition instead of `LaunchedEffect` or an event coroutine.
+- **Animations that never stop** (Medium): `rememberInfiniteTransition` or repeating animators on off-screen or invisible UI; `ObjectAnimator` not cancelled in `onDetachedFromWindow`/`onDestroyView` (High if it leaks the view). Lint `ObjectAnimatorBinding`, `AnimatorKeep` catch renamed or shrunk properties.
+- **Reduce motion** (Medium, High for large or looping motion): Compose animations and animators follow the system animator duration scale. Custom `withFrameNanos` loops, Lottie, GIFs, video and `Handler` loops may not. Check `ValueAnimator.areAnimatorsEnabled()` (API 26+) or read `MotionDurationScale`. The final state must still be reached at scale 0: no logic that depends on an animation taking time.
+- **Delays as sync** (Medium): grep `delay\(|postDelayed` next to animation calls. Fix: await `animateTo`, or use end listeners.
+
+## iOS
+
+### Build: pick the API
+| Need | SwiftUI | UIKit |
+|---|---|---|
+| State change | `withAnimation`, `.animation(_:value:)` | `UIView.animate` |
+| Insert / remove | `.transition(...)` | animate alpha/transform, remove in completion |
+| Text or number change | `.contentTransition(...)` | `UIView.transition` |
+| Interruptible, gesture-driven | spring + gesture state | `UIViewPropertyAnimator` |
+| Multi-step | `phaseAnimator`, `keyframeAnimator` | keyframe animations |
+| Matched elements in one hierarchy | `matchedGeometryEffect` | custom transition |
+| Zoom between screens | `matchedTransitionSource` + `.navigationTransition(.zoom)` | custom `UIViewControllerAnimatedTransitioning` |
+| Run after animation | `withAnimation(_:completionCriteria:_:completion:)` | completion block |
+
+Check each API's minimum iOS against the deployment target and add `if #available` with a plain fallback.
+
+### Audit
+- **Reduce motion ignored** (Medium, High for large zoom, parallax or looping motion): UI that moves or scales should read `@Environment(\.accessibilityReduceMotion)` or `UIAccessibility.isReduceMotionEnabled` (observe `reduceMotionStatusDidChangeNotification`). Fix: cross-fade or no motion. Trap: opacity and color fades are fine; a shared wrapper may already handle it.
+- **Implicit animation too broad** (Medium): `.animation(` without `value:`, or `withAnimation` around unrelated state. Fix: scope with `value:` on the smallest view.
+- **Unstable identity** (High when visible): `.id(UUID())`, `ForEach(..., id: \.self)` on changing values, or `if/else` duplicating one view makes transitions jump or restart.
+- **Work per frame** (Medium): formatting, image decoding or allocation inside `keyframeAnimator` content, `TimelineView` or `Animatable.animatableData`. Heavy layered effects may benefit from `.drawingGroup()`; verify in Instruments.
+- **Timers as animation** (Medium): `Timer` or `asyncAfter` stepping UI. Fix: animation APIs or `CADisplayLink`, invalidated on disappear (a retained display link leaks its target: High).
+- **Layout not flushed** (Low): UIKit constraint changes without `layoutIfNeeded()` inside the animation block do not animate.
+- **Never-ending loops** (Medium): `repeatForever` or `repeatCount = .infinity` still running off screen.
