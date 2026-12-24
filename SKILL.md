@@ -26,7 +26,7 @@ Jetpack Compose is in scope, and so is Kotlin Multiplatform shared logic under a
 Native apps:
 
 - Android: the `com.android.application` or `com.android.library` plugin (also via the version catalog), or an `AndroidManifest.xml`. Gradle files alone are not enough.
-- iOS: an iOS deployment target or SDK in `project.pbxproj`, `.xcconfig` or `Package.swift`. An Xcode project or package alone is not enough.
+- iOS: an iOS deployment target or SDK in `project.pbxproj`, `.xcconfig`, `Package.swift`, XcodeGen `project.yml` or Tuist `Project.swift`. An Xcode project or package alone is not enough.
 
 If the repository holds both Android and iOS, audit both and report the findings separately per platform, unless the developer asks for one. If neither is found, say so and ask where the app is.
 
@@ -47,7 +47,7 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 | accessibility | `references/accessibility.md` | screen readers, touch targets, contrast, dynamic text |
 | stability | `references/stability.md` | crashes, ANRs, memory leaks |
 
-- "Audit all" means every topic above, one at a time. Finish them all, then report once and ask once.
+- "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
 - If the request is vague ("check my app"), show the topic list and ask which one.
 - When building a feature that animates, load `references/animation.md` before writing the code. Report-and-wait does not apply to new code the developer asked for.
 - Testing, CI and localization are not covered.
@@ -56,8 +56,9 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`).
+- No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.
 - Prefer the platform's own tools (Android Lint, R8, Xcode's analyzer). Third-party tools (for example Periphery) may be suggested, never installed without the developer's approval.
-- Every finding cites evidence you actually read, as `file:line`. For a missing item, cite the file where it should be declared, or the expected path. For a binary asset, give the path only. Never invent a line number. No generic advice.
+- Every finding cites evidence you actually read, as `file:line`. For a missing item, cite the file where it should be declared, or the expected path; if no file is the natural place, cite the entry screen or the manifest. For a binary asset, give the path only. Never invent a line number. No generic advice.
 - When a finding involves a secret, cite its location and mask the value.
 - **Never call something unused with certainty** when it could be reached through reflection, Android XML or the manifest, Storyboards or XIBs, `@objc`, `#selector` or the Objective-C runtime, JNI, `ServiceLoader`, dependency injection, serialization, resource names built at runtime, or the public API of a library module. Report it as "possibly unused" and say what could be referencing it.
 - **Store rules change.** For store-compliance, read the official Apple and Google pages during the audit and do not rely on remembered numbers or limits. With no web access, state in the report that current store rules were **not checked**. This is not legal advice.
@@ -66,18 +67,18 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 
 ## 4. Report, then wait
 
-Report findings in this format, most severe first, one table per platform:
+Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
 
-| Severity | Platform | file:line | Problem | Fix |
-|---|---|---|---|---|
-| High | Android | `app/src/main/java/com/example/Repo.kt:42` | Database query on the main thread | Move it to `Dispatchers.IO` |
+| ID | Severity | Platform | file:line | Problem | Fix |
+|---|---|---|---|---|---|
+| A1 | High | Android | `app/src/main/java/com/example/Repo.kt:42` | Database query on the main thread | Move it to `Dispatchers.IO` |
 
 - **Critical:** data loss, exposed secrets or user data, crash on a main path, near-certain store rejection.
 - **High:** users will notice it: frequent crash or ANR risk, serious jank or waste, an accessibility blocker.
 - **Medium:** real but limited impact.
 - **Low:** cleanup and polish.
 
-After the tables, state what was not checked, then **ask which findings to fix and wait**.
+After the tables, state what was not checked, then **ask which finding IDs to fix and wait**.
 
 ## 5. Fix
 

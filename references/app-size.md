@@ -12,7 +12,7 @@ Measure the download size of a release artifact before and after. Report savings
 - **R8 off** (High): release build type of an **application** module sets neither `isMinifyEnabled = true` (Groovy `minifyEnabled true`) nor, on AGP 9.3+, `optimization { enable = true }`. Never turn on minification in library modules. Fix, and test the release build: reflection can break.
 - **Resource shrinking off** (Medium): app module without `isShrinkResources = true` (Groovy `shrinkResources true`). AGP 9.3+ `optimization { enable = true }` already shrinks resources. On AGP 8.12/8.13 also `android.r8.optimizedResourceShrinking=true`. https://developer.android.com/topic/performance/app-optimization/enable-app-optimization
 - **R8 weakened** (Medium): `getDefaultProguardFile("proguard-android.txt")` (includes `-dontoptimize`) or `android.enableR8.fullMode=false` in `gradle.properties`.
-- **Broad keep rules** (Medium): `-keep class **`, `-keep class com.yourpackage.** { *; }`, `-dontshrink`, `-dontobfuscate`, `-dontoptimize`. Trap: consumer rules from libraries; narrow gradually.
+- **Broad keep rules** (Medium): `-keep class **`, `-dontshrink`, `-dontobfuscate`, `-dontoptimize`. A package-wide `-keep class com.yourpackage.** { *; }` that protects reflection targets is Low: narrow it to those classes, do not remove it. Trap: consumer rules from libraries; narrow gradually.
 - **All languages shipped** (Low): no `androidResources { localeFilters += ... }` (AGP 8.8+; older: `resourceConfigurations`). Trap: list every language the app supports.
 - **Images** (Medium): large PNG/JPG. Lint `VectorRaster`, `IconDuplicates`, and `ConvertToWebp` (disabled by default: run by name in Android Studio); density copies of art that could be a vector.
 - **Bundled media and fonts** (Medium): big files in `assets/`, `raw/`, `font/`. Fix: compress, subset, download on demand, Play Asset Delivery.
@@ -29,7 +29,7 @@ Measure the download size of a release artifact before and after. Report savings
 ### Checks
 - **Assets outside catalogs** (Medium): loose PNG/JPG are not thinned per device. Fix: asset catalog; vectors (PDF/SVG) for simple art, HEIC or lossy compression for photos.
 - **Large bundled media** (Medium): video, audio, ML models, fonts. Fix: recompress, subset, download on demand.
-- **Build settings** (Medium): flag in the Release configuration (`.xcconfig`, project and target) an explicit `STRIP_INSTALLED_PRODUCT = NO`, `ENABLE_TESTABILITY = YES` or `-Onone`, and `DEAD_CODE_STRIPPING` set to `NO` or set nowhere (its build-system default is `NO`).
+- **Build settings** (Medium): flag in the Release configuration (`.xcconfig`, project and target) an explicit `STRIP_INSTALLED_PRODUCT = NO`, `ENABLE_TESTABILITY = YES` or `-Onone`, and `DEAD_CODE_STRIPPING` set to `NO` or set nowhere (its build-system default is `NO`). With XcodeGen/Tuist read the generator source; do not generate into the project.
 - **Debug content shipped** (Medium): previews assets, mock JSON, test fixtures, README files in Copy Bundle Resources.
 - **Dependencies** (Medium): SDKs used for one function, several libraries for one job, many dynamic frameworks; duplicated static code in app and extensions.
 - **Duplicate resources** (Low): the same file in several targets or bundles.

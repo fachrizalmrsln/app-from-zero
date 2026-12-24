@@ -2,7 +2,7 @@
 
 A skill for coding agents that audits native Android (Kotlin) and iOS (Swift) apps and helps fix them.
 
-It reads your project, reports findings with `file:line`, severity and a fix, then waits. It changes only the findings you approve.
+For existing code, it reads your project, reports findings with `file:line`, severity and a fix, then waits, and changes only the findings you approve. When you ask it to build something new, such as a transition, it writes the code directly, without a report.
 
 ## Topics
 
@@ -25,7 +25,7 @@ Not covered: testing, CI, localization, Flutter, React Native, Kotlin Multiplatf
 
 Copy the **whole folder**, including `references/`. `SKILL.md` alone does not work: every topic lives in a file under `references/`.
 
-Replace `<your-github-user>` with the account that hosts your copy. Pick the line for your agent:
+You need git. Replace `<your-github-user>` with the account that hosts your copy. Pick the line for your agent:
 
 | Agent | Command | Docs |
 |---|---|---|
@@ -35,6 +35,10 @@ Replace `<your-github-user>` with the account that hosts your copy. Pick the lin
 | GitHub Copilot CLI | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.copilot/skills/mobile-doctor` | [add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 
 These install the skill for your user. Each linked page also describes project-level folders.
+
+If the skill does not show up, restart the agent. In Gemini CLI and Copilot CLI you can run `/skills reload` instead, then `/skills list` to check.
+
+To update, run `git pull` in the installed folder.
 
 ## Use
 
@@ -50,7 +54,8 @@ After the report, say which findings to fix.
 
 ## Limits
 
-- It reads code. It finds risks but does not measure speed or app size on a device.
+- It mostly reads code, but may run your build tools (Gradle, Android Lint, xcodebuild). These execute the project's build scripts and write build output.
+- It does not measure speed or app size on a device.
 - It is not a penetration test.
 - Store compliance is not legal advice. The agent reads the current Apple and Google pages during the audit; without web access it says the rules were not checked.
 - "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
