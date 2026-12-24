@@ -14,7 +14,7 @@ For existing code, it reads your project, reports findings with `file:line`, sev
 | animation | Auditing and building animations and transitions |
 | app-size | APK, AAB and IPA size |
 | security | Data storage, transport, secrets, permissions |
-| architecture | Structure, dependencies, layering |
+| architecture | Structure, module dependencies, layering |
 | store-compliance | App Store and Play Store rules |
 | accessibility | Screen readers, touch targets, contrast, dynamic text |
 | stability | Crashes, ANRs, memory leaks |

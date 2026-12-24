@@ -1,6 +1,6 @@
 ---
 name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to write tests or build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
+description: Audits and helps fix native Android (Kotlin or Java) and iOS (Swift or Objective-C) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden an Android or iOS app or part of it; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers, or was rejected by a store; to check it before a store submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; or to write its tests or build its animations and transitions. Not for backend or web code, CI setup, Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # mobile-doctor
@@ -32,7 +32,7 @@ If the repository holds both Android and iOS, audit both and report the findings
 
 ## 2. Pick the topic
 
-Load the requested topic's file plus any file it points to, and in the topic file apply the `## Android` and/or `## iOS` section that matches the project.
+Load the requested topic's file plus a file it points to when the request needs it, and in the topic file apply the `## Android` and/or `## iOS` section that matches the project.
 
 | Topic | File | Load when the request is about |
 |---|---|---|
@@ -42,7 +42,7 @@ Load the requested topic's file plus any file it points to, and in the topic fil
 | animation | `references/animation.md` | animations and transitions, auditing **or building** |
 | app-size | `references/app-size.md` | APK, AAB or IPA size |
 | security | `references/security.md` | data storage, transport, secrets, permissions |
-| architecture | `references/architecture.md` | structure, dependencies, layering |
+| architecture | `references/architecture.md` | structure, module dependencies, layering |
 | store-compliance | `references/store-compliance.md` | App Store or Play Store rules, submission, rejection |
 | accessibility | `references/accessibility.md` | screen readers, touch targets, contrast, dynamic text |
 | stability | `references/stability.md` | crashes, ANRs, memory leaks |
