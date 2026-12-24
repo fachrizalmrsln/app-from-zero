@@ -1,0 +1,68 @@
+# mobile-doctor
+
+A skill for coding agents that audits native Android (Kotlin) and iOS (Swift) apps and helps fix them.
+
+It reads your project, reports findings with `file:line`, severity and a fix, then waits. It changes only the findings you approve.
+
+## Topics
+
+| Topic | Covers |
+|---|---|
+| unused-code | Dead code, unused resources and dependencies |
+| performance | Startup, rendering, memory, battery |
+| network | Data usage: caching, batching, pagination |
+| animation | Auditing and building animations and transitions |
+| app-size | APK, AAB and IPA size |
+| security | Data storage, transport, secrets, permissions |
+| architecture | Structure, dependencies, layering |
+| store-compliance | App Store and Play Store rules |
+| accessibility | Screen readers, touch targets, contrast, dynamic text |
+| stability | Crashes, ANRs, memory leaks |
+
+Not covered: testing, CI, localization, Flutter, React Native, Kotlin Multiplatform UI.
+
+## Install
+
+Copy the **whole folder**, including `references/`. `SKILL.md` alone does not work: every topic lives in a file under `references/`.
+
+Replace `<your-github-user>` with the account that hosts your copy. Pick the line for your agent:
+
+| Agent | Command | Docs |
+|---|---|---|
+| Claude Code | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.claude/skills/mobile-doctor` | [skills](https://code.claude.com/docs/en/skills) |
+| OpenAI Codex | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.agents/skills/mobile-doctor` | [build skills](https://learn.chatgpt.com/docs/build-skills) |
+| Gemini CLI | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.gemini/skills/mobile-doctor` | [skills](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot CLI | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.copilot/skills/mobile-doctor` | [add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+
+These install the skill for your user. Each linked page also describes project-level folders.
+
+## Use
+
+Open your app's repository in the agent and ask:
+
+- "Use mobile-doctor to audit app size."
+- "Use mobile-doctor to check security on the Android app."
+- "Use mobile-doctor to check store compliance before I submit."
+- "Use mobile-doctor to build a shared element transition from the list to the detail screen."
+- "Use mobile-doctor to audit all topics."
+
+After the report, say which findings to fix.
+
+## Limits
+
+- It reads code. It finds risks but does not measure speed or app size on a device.
+- It is not a penetration test.
+- Store compliance is not legal advice. The agent reads the current Apple and Google pages during the audit; without web access it says the rules were not checked.
+- "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
+- The commands and search patterns in `references/` have not been run against a real app. The patterns were checked only on sample strings.
+- Third-party tools may be suggested, never installed without your approval.
+
+## Check the skill's structure
+
+```sh
+sh check.sh
+```
+
+## License
+
+[MIT](LICENSE)
