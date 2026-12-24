@@ -6,14 +6,14 @@ Crashes, ANRs/hangs, leaks. Start from field data if the developer can share it 
 
 Data: Play Console Android vitals, crash reporter, `adb logcat`, `ActivityManager.getHistoricalProcessExitReasons` (`ApplicationExitInfo`, API 30+: `REASON_CRASH`, `REASON_ANR`). Leaks: LeakCanary on `debugImplementation` (add only if approved).
 
-- **Unsafe null and casts**: grep `!!`, ` as [A-Z]`, `lateinit` read before init, Java platform types from intents and APIs. Trap: `!!` right after a guaranteeing check.
+- **Unsafe null and casts**: grep `!!`, ` as [A-Z]`, `lateinit` read before init, Java platform types from intents and APIs. Trap: `!!` right after a guaranteeing check; `import x as Y` aliases.
 - **Unchecked input**: `.first()`, `[0]`, `toInt()`, `valueOf`, `intent.extras` on external or server data.
 - **Swallowed errors** (High if data is lost): empty `catch`; `catch (e: Exception)` in suspend code that eats `CancellationException`.
 - **Uncaught coroutine errors**: `launch` doing I/O with no handling.
 - **ANR**: main-thread I/O, `runBlocking`, locks shared with background work, slow `BroadcastReceiver.onReceive`. See performance.
 - **Lifecycle**: flows collected without `repeatOnLifecycle`/`collectAsStateWithLifecycle` (Medium); fragment transactions after state save; `requireContext()` in async callbacks; view binding kept after `onDestroyView`.
 - **Leaks**: Lint `StaticFieldLeak`, `HandlerLeak`, `Recycle`; receivers, sensors, listeners and observers registered without unregistering.
-- **Database migration** (Critical): Room version bumped without a `Migration`; `fallbackToDestructiveMigration` deletes user data.
+- **Database migration** (Critical): Room version bumped with neither a `Migration` nor an `AutoMigration` for the path crashes on upgrade; `fallbackToDestructiveMigration*` deletes data instead. Trap: a database that is only a cache.
 - **Release-only crashes**: reflection or serialization without keep rules under R8. Mapping file not uploaded to the crash reporter (Medium).
 - **New-OS restrictions**: background service or foreground service starts, exact alarms without the permission check, missing notification permission handling.
 
@@ -21,7 +21,7 @@ Data: Play Console Android vitals, crash reporter, `adb logcat`, `ActivityManage
 
 Data: Xcode Organizer crashes and hangs, MetricKit (`MXCrashDiagnostic`), crash reporter. Scheme diagnostics: Address and Thread Sanitizer, Main Thread Checker; Memory Graph and Instruments Leaks.
 
-- **Force operations**: grep `try!`, ` as! `, `fatalError\(`, `[\w\)\]]!(\.|\)|$)`, implicitly unwrapped `: \w+!` outside `@IBOutlet`. Trap: bundled resources that must exist; `!=`.
+- **Force operations**: grep `[])A-Za-z0-9_]!([^=]|$)` (force unwrap, `try!`, `as!`, implicitly unwrapped types) and `fatalError\(`. Trap: `!` inside strings and comments, `@IBOutlet`, bundled resources that must exist.
 - **Unchecked input**: `[0]`, `URL(string:)!` with dynamic text, `Int` conversion and arithmetic on server data, duplicate keys in `Dictionary(uniqueKeysWithValues:)`.
 - **Swallowed errors** (High if data is lost): `try?` or empty `catch` around saves.
 - **Retain cycles**: escaping closures stored on `self` (or Combine `sink` stored in `cancellables`, `assign(to:on: self)`) without `[weak self]`; non-`weak` delegates; repeating `Timer`/`CADisplayLink` not invalidated; block-based `NotificationCenter` observers not removed. Trap: non-stored, one-shot closures do not leak.

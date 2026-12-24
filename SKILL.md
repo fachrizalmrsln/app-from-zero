@@ -55,6 +55,7 @@ Load only the file for the requested topic, and in it apply the `## Android` and
 ## 3. Audit
 
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
+- Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`).
 - Prefer the platform's own tools (Android Lint, R8, Xcode's analyzer). Third-party tools (for example Periphery) may be suggested, never installed without the developer's approval.
 - Every finding cites evidence you actually read, as `file:line`. For a missing item, cite the file where it should be declared, or the expected path. For a binary asset, give the path only. Never invent a line number. No generic advice.
 - When a finding involves a secret, cite its location and mask the value.
