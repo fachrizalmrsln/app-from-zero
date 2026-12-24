@@ -25,14 +25,14 @@ Not covered: testing, CI, localization, Flutter, React Native, Kotlin Multiplatf
 
 Copy the **whole folder**, including `references/`. `SKILL.md` alone does not work: every topic lives in a file under `references/`.
 
-You need git. Replace `<your-github-user>` with the account that hosts your copy. Pick the line for your agent:
+You need git. Pick the line for your agent:
 
 | Agent | Command | Docs |
 |---|---|---|
-| Claude Code | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.claude/skills/mobile-doctor` | [skills](https://code.claude.com/docs/en/skills) |
-| OpenAI Codex | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.agents/skills/mobile-doctor` | [build skills](https://learn.chatgpt.com/docs/build-skills) |
-| Gemini CLI | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.gemini/skills/mobile-doctor` | [skills](https://geminicli.com/docs/cli/skills/) |
-| GitHub Copilot CLI | `git clone https://github.com/<your-github-user>/mobile-doctor.git ~/.copilot/skills/mobile-doctor` | [add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| Claude Code | `git clone https://github.com/fachrizalmrsln/mobile-doctor.git ~/.claude/skills/mobile-doctor` | [skills](https://code.claude.com/docs/en/skills) |
+| OpenAI Codex | `git clone https://github.com/fachrizalmrsln/mobile-doctor.git ~/.agents/skills/mobile-doctor` | [build skills](https://learn.chatgpt.com/docs/build-skills) |
+| Gemini CLI | `git clone https://github.com/fachrizalmrsln/mobile-doctor.git ~/.gemini/skills/mobile-doctor` | [skills](https://geminicli.com/docs/cli/skills/) |
+| GitHub Copilot CLI | `git clone https://github.com/fachrizalmrsln/mobile-doctor.git ~/.copilot/skills/mobile-doctor` | [add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
 
 These install the skill for your user. Each linked page also describes project-level folders.
 
