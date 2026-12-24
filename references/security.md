@@ -1,6 +1,6 @@
 # Security
 
-Static audit of storage, transport, secrets and exposed surface. Mask secret values. A secret already committed or shipped must be rotated, not only deleted: check `git log` if history matters. Run `gitleaks` only if installed or approved.
+Static audit of storage, transport, secrets and exposed surface. Mask secret values. A secret already committed or shipped must be rotated, not only deleted: check `git log` if history matters. Run `gitleaks` only if installed or approved. Vulnerable libraries: see dependencies.md.
 
 ## Android
 

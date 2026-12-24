@@ -8,7 +8,7 @@ For existing code, it reads your project, reports findings with `file:line`, sev
 
 | Topic | Covers |
 |---|---|
-| unused-code | Dead code, unused resources and dependencies |
+| unused-code | Dead code, unused resources and libraries |
 | performance | Startup, rendering, memory, battery |
 | network | Data usage: caching, batching, pagination |
 | animation | Auditing and building animations and transitions |
@@ -18,8 +18,11 @@ For existing code, it reads your project, reports findings with `file:line`, sev
 | store-compliance | App Store and Play Store rules |
 | accessibility | Screen readers, touch targets, contrast, dynamic text |
 | stability | Crashes, ANRs, memory leaks |
+| testing | Missing, weak and flaky tests; writing tests |
+| localization | Translations, hardcoded strings, plurals, locale formatting, RTL |
+| dependencies | Vulnerable, outdated and unpinned libraries, licences |
 
-Not covered: testing, CI, localization, Flutter, React Native, Kotlin Multiplatform UI.
+Not covered: CI, Flutter, React Native, Kotlin Multiplatform UI.
 
 ## Install
 
@@ -48,6 +51,7 @@ Open your app's repository in the agent and ask:
 - "Use mobile-doctor to check security on the Android app."
 - "Use mobile-doctor to check store compliance before I submit."
 - "Use mobile-doctor to build a shared element transition from the list to the detail screen."
+- "Use mobile-doctor to write tests for the checkout calculation."
 - "Use mobile-doctor to audit all topics."
 
 After the report, say which findings to fix.

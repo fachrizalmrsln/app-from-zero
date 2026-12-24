@@ -1,6 +1,6 @@
 ---
 name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility and stability. Use when asked to audit, review, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
+description: Audits and helps fix native Android (Kotlin) and iOS (Swift) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden a native mobile app, when it crashes, janks, starts slowly or was rejected by a store, to check it before a store submission, or to write tests or build animations and transitions in one. Not for Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # mobile-doctor
@@ -36,7 +36,7 @@ Load the requested topic's file plus any file it points to, and in the topic fil
 
 | Topic | File | Load when the request is about |
 |---|---|---|
-| unused-code | `references/unused-code.md` | dead code, unused resources or dependencies |
+| unused-code | `references/unused-code.md` | dead code, unused resources or unused libraries |
 | performance | `references/performance.md` | startup, rendering, jank, memory use (leaks: stability), battery |
 | network | `references/network.md` | data usage, caching, batching, pagination |
 | animation | `references/animation.md` | animations and transitions, auditing **or building** |
@@ -46,13 +46,17 @@ Load the requested topic's file plus any file it points to, and in the topic fil
 | store-compliance | `references/store-compliance.md` | App Store or Play Store rules, submission, rejection |
 | accessibility | `references/accessibility.md` | screen readers, touch targets, contrast, dynamic text |
 | stability | `references/stability.md` | crashes, ANRs, memory leaks |
+| testing | `references/testing.md` | missing, weak or flaky tests, auditing **or writing** |
+| localization | `references/localization.md` | translations, hardcoded strings, locale formatting, RTL |
+| dependencies | `references/dependencies.md` | vulnerable, outdated, deprecated, duplicated or unpinned libraries, licences |
 
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
+- Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
 - If the request is vague ("check my app"), show the topic list and ask which one.
-- When building a feature that animates, load `references/animation.md` before writing the code. Report-and-wait does not apply to new code the developer asked for.
+- When building a feature that animates, load `references/animation.md` before writing the code; when asked to write tests, load `references/testing.md` first. Report-and-wait does not apply to new code the developer asked for.
 - Report only what was asked; mention other problems you noticed in one line.
 - A "ready to submit" answer must say security and stability were not audited, and offer them.
-- Testing, CI and localization are not covered.
+- CI is not covered.
 
 ## 3. Audit
 

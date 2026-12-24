@@ -4,7 +4,7 @@ cd "$(dirname "$0")" || exit 1
 fail=0
 err() { echo "FAIL: $1"; fail=1; }
 
-topics="unused-code performance network animation app-size security architecture store-compliance accessibility stability"
+topics="unused-code performance network animation app-size security architecture store-compliance accessibility stability testing localization dependencies"
 
 if [ -f SKILL.md ]; then
   # frontmatter: lines between a leading --- and the next ---

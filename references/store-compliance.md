@@ -7,6 +7,7 @@ Console and App Store Connect answers are not in the repo. Report what the code 
 ## Android
 
 ### Privacy and data
+- **SDK policy issues** (Critical if blocking): Lint `PlaySdkIndexNonCompliant`; see dependencies.md.
 - **Data safety form** (Medium): list every SDK in `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` and every network call that sends user data; hand the developer that list to compare with the form. Data processed only on device is not "collected". Trap: SDK data counts too; on-device transfer to another app can still be "sharing". https://support.google.com/googleplay/android-developer/answer/10787469
 - **Privacy policy** (Critical if absent): needs a link in the app and on the listing, even with no sensitive data. Grep `privacy` in `res/`, Compose screens and settings. Trap: URL may come from remote config. https://support.google.com/googleplay/android-developer/answer/9859455
 - **Prominent disclosure** (High): collection users would not expect (background, app list, contacts upload) needs an in-app disclosure and affirmative consent before the permission request. https://support.google.com/googleplay/android-developer/answer/10144311
