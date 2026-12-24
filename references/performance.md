@@ -11,7 +11,7 @@ Startup, rendering, memory, battery. Measure on a release build and a physical l
 - `./gradlew :app:lintDebug`.
 
 ### Checks
-- **Main-thread I/O** (High): database, file, network, bitmap decode or `runBlocking` on main. Grep `runBlocking|allowMainThreadQueries|\.commit\(\)|decode(File|Resource|Stream)`; debug a temporary debug `StrictMode...detectAll()` confirms (a code change: ask first). Fix: `Dispatchers.IO`, `apply()`, DataStore. Lint `ApplySharedPref`. Trap: `commit()` on a background thread, and `FragmentTransaction.commit()`, which is not I/O.
+- **Main-thread I/O** (High): database, file, network, bitmap decode or `runBlocking` on main. Grep `runBlocking|allowMainThreadQueries|\.commit\(\)|decode(File|Resource|Stream)`; a temporary debug-only `StrictMode` `detectAll()` confirms (code change: ask first). Fix: `Dispatchers.IO`, `apply()`, DataStore. Lint `ApplySharedPref`. Trap: `commit()` on a background thread, and `FragmentTransaction.commit()`, which is not I/O.
 - **Slow startup** (High): heavy work in `Application.onCreate` or many auto-init `ContentProvider`s in the merged manifest. Fix: lazy init, App Startup library.
 - **No Baseline Profile** (Medium): no `androidx.baselineprofile` plugin and no `src/*/baseline-prof.txt`, `src/*/baselineProfiles/` or `src/*/generated/baselineProfiles/`. Trap: libraries ship their own; add one for the app's own startup and scroll paths.
 - **R8 off in release** (High): see app-size.

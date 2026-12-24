@@ -9,7 +9,7 @@ Measure the download size of a release artifact before and after. Report savings
 - AAB: `bundletool build-apks --bundle=app.aab --output=/tmp/app.apks --overwrite` then `bundletool get-size total --apks=/tmp/app.apks`.
 
 ### Checks
-- **R8 off** (High): release build type of an **application** module lacks `isMinifyEnabled = true` (Groovy `minifyEnabled true`), or on AGP 9.3+ `optimization { enable = true }`. Never turn on minification in library modules. Fix, and test the release build: reflection can break.
+- **R8 off** (High): release build type of an **application** module sets neither `isMinifyEnabled = true` (Groovy `minifyEnabled true`) nor, on AGP 9.3+, `optimization { enable = true }`. Never turn on minification in library modules. Fix, and test the release build: reflection can break.
 - **Resource shrinking off** (Medium): app module without `isShrinkResources = true` (Groovy `shrinkResources true`). AGP 9.3+ `optimization { enable = true }` already shrinks resources. On AGP 8.12/8.13 also `android.r8.optimizedResourceShrinking=true`. https://developer.android.com/topic/performance/app-optimization/enable-app-optimization
 - **R8 weakened** (Medium): `getDefaultProguardFile("proguard-android.txt")` (includes `-dontoptimize`) or `android.enableR8.fullMode=false` in `gradle.properties`.
 - **Broad keep rules** (Medium): `-keep class **`, `-keep class com.yourpackage.** { *; }`, `-dontshrink`, `-dontobfuscate`, `-dontoptimize`. Trap: consumer rules from libraries; narrow gradually.

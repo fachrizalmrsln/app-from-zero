@@ -23,7 +23,7 @@ Prefer `spring` for interruptible motion, `tween` when duration matters.
 ### Audit
 - **Recomposition per frame** (High): an animated value read in composition, e.g. `Modifier.offset(x.dp)`, `.alpha(a)`, `.background(color)` fed by `animate*AsState`. Fix: `val x by ...` read inside `offset { }`, `graphicsLayer { }`, `drawBehind { }`. Lint `UseOfNonLambdaOffsetOverload`, `FrequentlyChangingValue`. Trap: a one-off change on a tiny subtree is harmless.
 - **Animating layout** (Medium): animating `height`/`padding`/`layoutParams` relayouts every frame. Fix: scale, translation, alpha in a graphics layer. Trap: real size changes (`animateContentSize`) are intentional.
-- **State not remembered** (High): grep `Animatable\(` outside `remember { }` (check the line above too). Lint `UnrememberedMutableState`. Missing labels/targets: `UnusedTransitionTargetStateParameter`, `UnusedContentLambdaTargetStateParameter`.
+- **State not remembered** (High): grep `Animatable\(`; a finding only inside a `@Composable` without `remember` (check the line above too). Lint `UnrememberedMutableState`. Missing labels/targets: `UnusedTransitionTargetStateParameter`, `UnusedContentLambdaTargetStateParameter`.
 - **Wrong effect scope** (Medium): `Animatable.animateTo` started from composition instead of `LaunchedEffect` or an event coroutine.
 - **Animations that never stop** (Medium): `rememberInfiniteTransition` or repeating animators on off-screen or invisible UI; `ObjectAnimator` not cancelled in `onDetachedFromWindow`/`onDestroyView` (High if it leaks the view).
 - **Broken property animation** (High): Lint `ObjectAnimatorBinding` (wrong property name or type), `AnimatorKeep` (property removed or renamed by R8).
@@ -41,7 +41,7 @@ Prefer `spring` for interruptible motion, `tween` when duration matters.
 | Interruptible, gesture-driven | spring + gesture state | `UIViewPropertyAnimator` |
 | Multi-step | `phaseAnimator`, `keyframeAnimator` | keyframe animations |
 | Matched elements in one hierarchy | `matchedGeometryEffect` | custom transition |
-| Zoom between screens | `matchedTransitionSource` + `.navigationTransition(.zoom)` | `preferredTransition = .zoom` (iOS 18+), else custom `UIViewControllerAnimatedTransitioning` |
+| Zoom between screens | `matchedTransitionSource` + `.navigationTransition(.zoom)` | `preferredTransition = .zoom { _ in sourceView }` (iOS 18+), else custom `UIViewControllerAnimatedTransitioning` |
 | Run after animation | `withAnimation(_:completionCriteria:_:completion:)` | completion block |
 
 Check each API's minimum iOS against the deployment target and add `if #available` with a plain fallback.

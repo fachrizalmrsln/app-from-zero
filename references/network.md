@@ -15,7 +15,7 @@ Find calls: grep `OkHttpClient|Retrofit|HttpURLConnection|HttpClient|addSnapshot
 - **Unbounded retry** (High): retry loops without backoff or cap, including in interceptors.
 - **Metered networks** (Medium): large downloads or uploads without `NetworkType.UNMETERED` constraint or `NET_CAPABILITY_NOT_METERED` check. Trap: a user-initiated download the user confirmed.
 - **Duplicate and chatty calls** (Medium): search without `debounce` + `flatMapLatest`; N+1 loops of requests; concurrent identical requests.
-- **Body logging in release** (High): `HttpLoggingInterceptor.Level.BODY` not gated on `BuildConfig.DEBUG` (also see security).
+- **Body logging in release** (High): `HttpLoggingInterceptor.Level.BODY` or `HEADERS` not gated on `BuildConfig.DEBUG`; `HEADERS` also logs `Authorization`: `redactHeader` (also see security).
 - **Oversized media** (Medium): original images downloaded for thumbnails, uploads without resizing.
 
 ## iOS
