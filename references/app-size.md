@@ -31,7 +31,7 @@ Measure the download size of a release artifact before and after. Report savings
 - **Assets outside catalogs** (Medium): loose PNG/JPG are not thinned per device. Fix: asset catalog; vectors (PDF/SVG) for simple art, HEIC or lossy compression for photos.
 - **Unused weight** (Medium): before compressing a large asset, font or media file, or keeping a heavy dependency, grep its name or imports. If nothing references it, report it as possibly unused, with the traps in unused-code.md.
 - **Large bundled media** (Medium): video, audio, ML models, fonts. Fix: recompress, subset, download on demand.
-- **Build settings** (Medium): flag in the Release configuration (`.xcconfig`, project and target) an explicit `STRIP_INSTALLED_PRODUCT = NO`, `ENABLE_TESTABILITY = YES` or `-Onone`, and `DEAD_CODE_STRIPPING` set to `NO` or set nowhere (its build-system default is `NO`). With XcodeGen/Tuist read the generator source; do not generate into the project.
+- **Build settings** (Medium): flag in the Release configuration (`.xcconfig`, project and target) an explicit `STRIP_INSTALLED_PRODUCT = NO`, `ENABLE_TESTABILITY = YES` or `-Onone`, and `DEAD_CODE_STRIPPING` set to `NO` or set nowhere (its build-system default is `NO`). A `DEAD_CODE_STRIPPING` finding with no measured size difference is Low. With XcodeGen/Tuist read the generator source; do not generate into the project.
 - **Debug content shipped** (Medium): previews assets, mock JSON, test fixtures, README files in Copy Bundle Resources.
 - **Dependencies** (Medium): SDKs used for one function, several libraries for one job, many dynamic frameworks; duplicated static code in app and extensions.
 - **Duplicate resources** (Low): the same file in several targets or bundles.

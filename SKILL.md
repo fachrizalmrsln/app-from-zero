@@ -1,6 +1,6 @@
 ---
 name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin or Java) and iOS (Swift or Objective-C) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden an Android or iOS app or part of it; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers, or was rejected by a store; to check it before a store submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; or to write its tests or build its animations and transitions. Not for backend or web code, CI setup, Flutter, React Native or Kotlin Multiplatform UI.
+description: Audits and helps fix native Android (Kotlin or Java) and iOS (Swift or Objective-C) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden an Android or iOS app or part of it; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers, or was rejected by a store; to check it before a store submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; or to write its tests or build its animations and transitions. Not for backend or web code (except Firebase rules files in the app repo, audited under security), CI setup, Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # mobile-doctor
@@ -11,7 +11,7 @@ Work like a senior native mobile engineer: read the project, report findings wit
 
 ## 1. Detect the platform
 
-Judge each app directory on its own, ignoring dependency and build folders (`node_modules`, `Pods`, `.gradle`, `build`, `DerivedData`).
+Judge each app directory on its own, ignoring dependency and build folders (`node_modules`, `Pods`, `.gradle`, `build`, `DerivedData`, `.build`, `.swiftpm`, `xcuserdata`).
 
 Check for cross-platform parts first, because they also contain Gradle and Xcode files:
 
@@ -32,7 +32,7 @@ If the repository holds both Android and iOS, audit both and report the findings
 
 ## 2. Pick the topic
 
-Load the requested topic's file plus a file it points to when the request needs it, and in the topic file apply the `## Android` and/or `## iOS` section that matches the project.
+Load the requested topic's file plus a file it points to when the request needs it, and in the topic file apply the `## Android` and/or `## iOS` section that matches the project, plus `## Both platforms` if it has one.
 
 | Topic | File | Load when the request is about |
 |---|---|---|
@@ -41,7 +41,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 | network | `references/network.md` | data usage, caching, batching, pagination |
 | animation | `references/animation.md` | animations and transitions, auditing **or building** |
 | app-size | `references/app-size.md` | APK, AAB or IPA size |
-| security | `references/security.md` | data storage, transport, secrets, permissions |
+| security | `references/security.md` | data storage, transport, secrets, permissions, Firebase rules files |
 | architecture | `references/architecture.md` | structure, module dependencies, layering |
 | store-compliance | `references/store-compliance.md` | App Store or Play Store rules, submission, rejection |
 | accessibility | `references/accessibility.md` | screen readers, touch targets, contrast, dynamic text |
@@ -51,6 +51,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 | dependencies | `references/dependencies.md` | vulnerable, outdated, deprecated, duplicated or unpinned libraries, licences |
 
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
+- "Audit all" on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
 - Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
 - If the request is vague ("check my app"), show the topic list and ask which one.
 - When building a feature that animates, load `references/animation.md` before writing the code; when asked to write tests, load `references/testing.md` first. Report-and-wait does not apply to new code the developer asked for.
@@ -60,7 +61,9 @@ Load the requested topic's file plus a file it points to when the request needs 
 
 ## 3. Audit
 
-- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`) with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build}`, never unfiltered from the repository root (if the app is the root, keep the excludes). To confirm something is unused, also search build and CI scripts.
+- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`) with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build,.swiftpm,xcuserdata}`, never unfiltered from the repository root (if the app is the root, keep the excludes). To confirm something is unused, also search build and CI scripts.
+- SwiftUI preview content (`#Preview`, `PreviewProvider`, `Preview Content`) and Compose `@Preview` functions are not findings unless they ship something harmful, such as a secret or large assets.
+- If the developer forbids builds, do not run Gradle or xcodebuild. Read existing outputs under `build/` directly (merged manifest under `build/intermediates/`, `build/reports/lint-results-*`), state each file's date, warn that it may be stale, and list what has no output as not checked.
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`). If build files or `lint.xml` enable `NewerVersionAvailable` or set `checkAllWarnings`, Lint sends dependency coordinates to Maven Central: ask before running it.
 - No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.

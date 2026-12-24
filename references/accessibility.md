@@ -6,10 +6,11 @@ Check what a screen reader user, a large-text user and a low-vision user meet on
 
 Run `./gradlew :app:lintDebug`; in existing UI tests, `enableAccessibilityChecks()` (Compose, needs `ui-test-junit4-accessibility`). Accessibility Scanner for a running app. Without Lint, read `res/layout*/*.xml` for `ImageButton`, clickable `ImageView` and unlabeled `EditText`, and find custom `View`s that override `onTouchEvent` with no semantics.
 
-- **Unlabeled control** (High): Compose: grep `contentDescription[[:space:]]*=[[:space:]]*null` and read whether it sits in an `IconButton` or clickable with no text. Views: Lint `ContentDescription`, `LabelFor` (XML layouts only, not Compose). Trap: `null` is correct for decoration and for icons beside a text label.
+- **Unlabeled control** (High): Compose: first read the app's shared icon-button components (do they take and pass a label?), then grep `contentDescription[[:space:]]*=[[:space:]]*null` and report only hits inside an `IconButton` or clickable that gets no label or text from a parent. Views: Lint `ContentDescription`, `LabelFor` (XML layouts only, not Compose). Trap: `null` is correct for decoration and for icons beside a text label.
 - **Custom clickables** (High): `pointerInput`/`onTouchListener` with no semantics or click action. Lint `ClickableViewAccessibility`, `KeyboardInaccessibleWidget`. Fix: `clickable`/`toggleable` with `role`.
 - **Touch target** (Medium): under 48x48 dp. Compose expands small clickables' touch area automatically, so the risk is neighbors whose areas overlap. Fix: `minimumInteractiveComponentSize()` placed before size modifiers, or more spacing. Views: `minWidth`/`minHeight` or padding.
 - **Text scaling** (Medium, High if text is cut off): Lint `SpUsage`, `SmallSp`; fixed `height()` around text, `maxLines = 1` on essential text, converting dp to text size.
+- **Text scale overridden** (High at the app root, else Medium): grep `fontScale[[:space:]]*=([^=]|$)|LocalDensity provides ` replaces the user's font size. Fix: remove it, or cap only the layout that cannot grow. Trap: previews and screenshot tests set it on purpose.
 - **Grouping and headings** (Low): list rows read as many fragments (`semantics(mergeDescendants = true)`), no `heading()`.
 - **State not announced** (Medium): custom toggles, selection or errors shown only visually. Use `stateDescription`, `selected`, `liveRegion`, `error()`.
 - **Contrast** (Medium): compute it from the theme's actual color pairs; 4.5:1 for normal text, 3:1 for large text and for icons, control boundaries and focus indicators (WCAG AA). Include dark theme and disabled-looking active text.
@@ -26,6 +27,7 @@ Run Accessibility Inspector's audit; in existing UI tests, `XCUIApplication().pe
 - **`onTapGesture` as button** (High): no button trait, not reachable by some assistive input. Fix: `Button`, or `.accessibilityAddTraits(.isButton)`.
 - **Touch target** (Medium): under 44x44 pt. Fix: frame plus `.contentShape`.
 - **Dynamic Type** (Medium, High if content is cut off): `.font(.system(size:))` or `UIFont.systemFont(ofSize:)` without scaling. Fix: text styles, `UIFontMetrics`, `adjustsFontForContentSizeCategory`; `@ScaledMetric` for spacing. Also fixed row heights, `lineLimit(1)`, `.dynamicTypeSize` capped low.
+- **Text scale overridden** (High at the app root, else Medium): grep `\.dynamicTypeSize\(\.` pins or caps Dynamic Type for everything below it. Trap: previews; a cap on one dense component that still allows large sizes.
 - **Grouping and headings** (Low): `.accessibilityElement(children: .combine)`, `.isHeader`.
 - **State and custom controls** (Medium): missing `accessibilityValue`, selected trait, or adjustable actions; swipe-only actions without accessibility actions (High).
 - **Contrast and color only** (Medium): as Android; check asset colors for dark and high-contrast variants.

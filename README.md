@@ -13,7 +13,7 @@ For existing code, it reads your project, reports findings with `file:line`, sev
 | network | Data usage: caching, batching, pagination |
 | animation | Auditing and building animations and transitions |
 | app-size | APK, AAB and IPA size |
-| security | Data storage, transport, secrets, permissions |
+| security | Data storage, transport, secrets, permissions, Firebase rules files |
 | architecture | Structure, module dependencies, layering |
 | store-compliance | App Store and Play Store rules |
 | accessibility | Screen readers, touch targets, contrast, dynamic text |

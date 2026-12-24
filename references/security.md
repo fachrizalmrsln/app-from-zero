@@ -2,6 +2,16 @@
 
 Static audit of storage, transport, secrets and exposed surface. Mask secret values. A secret already committed or shipped must be rotated, not only deleted: check `git log` if history matters. Run `gitleaks` only if installed or approved. Vulnerable libraries: see dependencies.md.
 
+## Both platforms
+
+- **Firebase rules in the app repo** (`firestore.rules`, `storage.rules`, `database.rules.json`, or the paths named in `firebase.json`; often at the repository root): they are the app's authorization layer, so read them. Cite the rule line. Flag:
+  - `allow ... : if true` (Realtime Database: `".read": true`, `".write": true`): Critical for writes and private data. Trap: content meant to be public and read-only.
+  - a check for sign-in only (`request.auth != null`) with no ownership or membership condition on user data: Critical.
+  - a check that relies on a second document (counter, invite, membership, rate limit) which the client is not forced to write in the same batch or transaction: High. Fix: `getAfter()`/`existsAfter()`.
+  - state such as removed or banned checked once but not on re-entry (the user can rejoin or recreate the document): High.
+  - no rules tests (Medium).
+  Any matching `allow` grants access, so check broad `{document=**}` matches too. The deployed rules may differ from the repo: say so. Do not deploy rules or run emulators without the developer's consent. https://firebase.google.com/docs/firestore/security/rules-conditions
+
 ## Android
 
 - **Secrets in the app** (Critical): `grep -rniE` for `(api[_-]?key|(private|access|client|stripe)[_-]?key|secret|token|passw(or)?d)[A-Za-z0-9_]*["']?\]?[[:space:]]*(:[[:space:]]*String\??[[:space:]]*)?[=:][[:space:]]*@?"[^"]+|x-api-key["'][[:space:]]*,[[:space:]]*@?["'][^"']+|["'][^"']+["'],[[:space:]]*forHTTPHeaderField:[[:space:]]*"x-api-key`, then `grep -rnE` (case-sensitive) for `(sk|rk)_live_[A-Za-z0-9]+|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|xox[abp]-[A-Za-z0-9-]+|(Bearer|Basic) [A-Za-z0-9._+/=-]{8,}`, then `grep -rniE` for `<string name="[^"]*(key|secret|token|passw)[^"]*"[^>]*>[^<]+<`, `buildConfigField.*(key|secret|token|passw)`, `BEGIN [A-Z ]*PRIVATE KEY`; also `assets/`, committed keystores and `signingConfigs` passwords. Read each value: labels and names like `tokenType` also match. Fix: keep server secrets on a server. Trap: obvious placeholders in tests are not findings, a real key there still is. Trap: Firebase `google-services.json` and Maps keys are public identifiers; check that they are restricted.
