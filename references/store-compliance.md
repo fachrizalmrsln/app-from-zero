@@ -8,6 +8,16 @@ Console and App Store Connect answers are not in the repo. Report what the code 
 
 - **Detect user-generated content**: any collection or endpoint that one user writes and another reads, private groups included (rules file, queries, shared screens). Then grep the rules file and UI with `-i` for a report and a block action (`report|abuse|flag|block`) and read the hits.
 
+### Health and medicine apps
+Applies to anything about symptoms, medicines, doses, measurements, fitness or mental health.
+
+- iOS 1.4.1 (High): accuracy claims need disclosed data and method; sensor-only blood pressure, temperature, glucose, oxygen or x-ray claims are not permitted; remind users to check with a doctor.
+- iOS 1.4.2 (Critical): drug dosage calculators only from the manufacturer, a hospital, university, insurer, pharmacy or other approved entity, or with regulator approval.
+- iOS 5.1.3 (High): no advertising or data mining use of health data; no false data written to HealthKit; no personal health information in iCloud; human research needs consent and ethics approval.
+- iOS regulated medical device status: apps available in the EU/EEA, UK or US, in Health & Fitness or Medical (or with frequent medical content in the age rating), declare it in App Store Connect. https://developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/
+- Play Health apps declaration: every published app, health features or not, including test tracks (App content page). https://support.google.com/googleplay/android-developer/answer/14738291
+- Play health policy (High): a non-regulated app states in its description that it is not a medical device and does not diagnose, treat, cure or prevent, and reminds users to consult a professional; a privacy policy link in Console and in the app. https://support.google.com/googleplay/android-developer/answer/16679511
+
 ## Android
 
 ### Privacy and data

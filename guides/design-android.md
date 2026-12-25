@@ -8,7 +8,7 @@ Material Design 3 with Jetpack Compose. Used by `guides/build.md` before and whi
 - One theme: colors, type and shapes come from `MaterialTheme`, not from values typed into screens.
 - The system owns Back, gestures, theme, font size and the system bars. Follow them.
 - Design for Android. A screenshot of the iOS version is not the spec.
-- Sketch before code. Show each screen as text and get a yes, including empty, loading, error and offline:
+- Sketch before code. Show each screen as text and get a yes, including the empty, loading, error and offline states that can happen:
 
 ```
 [Top bar: Notes]                  Empty:   "No notes yet" [Add note]
@@ -66,6 +66,10 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 - [ ] Permission denied: the app keeps working, says what is unavailable and offers Settings (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`).
 - [ ] Text comes from `stringResource`; counts use plural resources.
 
+**Local notifications and reminders**
+- [ ] `POST_NOTIFICATIONS` (Android 13+) is asked at first use of the reminder; when denied, the screen shows that reminders are off and links to Settings.
+- [ ] The user is told that Do Not Disturb, silent mode, channel and battery settings can mute or delay it. Never promise it will be heard.
+
 **Do not copy from iOS**
 - [ ] No back button in a bottom corner or "Back" text label, no iOS-style switches, wheel pickers, action sheets or translucent glass bars.
 
@@ -80,6 +84,7 @@ Read when it matters; if a page cannot be read, report "not checked".
 - Orientation and resizability: https://developer.android.com/develop/ui/compose/layouts/adaptive/app-orientation-aspect-ratio-resizability
 - Saving UI state: https://developer.android.com/develop/ui/compose/state-saving
 - Permissions: https://developer.android.com/training/permissions/requesting
+- Notification permission: https://developer.android.com/develop/ui/compose/notifications/notification-permission
 - Splash screen: https://developer.android.com/develop/ui/views/launch/splash-screen
 - Predictive back: https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
 - Edge to edge: https://developer.android.com/develop/ui/compose/system/setup-e2e

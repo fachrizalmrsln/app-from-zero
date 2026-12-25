@@ -9,7 +9,7 @@ Apple Human Interface Guidelines with SwiftUI. Used by `guides/build.md` before 
 - The system owns Back, gestures, appearance, text size and safe areas. Follow them.
 - Design for iOS. A screenshot of the Android version is not the spec.
 - Check each API's minimum iOS against the deployment target; guard newer ones with `if #available` and a plain fallback.
-- Sketch before code. Show each screen as text and get a yes, including empty, loading, error and offline:
+- Sketch before code. Show each screen as text and get a yes, including the empty, loading, error and offline states that can happen:
 
 ```
 Notes (large title)         (+)   Empty:   "No Notes" [Add Note]
@@ -71,6 +71,11 @@ Accessibility (labels, hit targets, Dynamic Type, contrast): `references/accessi
 - [ ] Permission denied: the app keeps working, says what is unavailable and links to Settings (`UIApplication.openSettingsURLString`).
 - [ ] Buttons are verbs ("Send"); say "tap", not "click"; one capitalization style per element type.
 
+**Local notifications and reminders**
+- [ ] Permission is asked at first use of the reminder; when denied, the screen shows that reminders are off and links to Settings.
+- [ ] The user is told that Focus, silent mode and settings can mute it. Never promise it will be heard.
+- [ ] No more than 64 pending: Apple documents that only the 64 soonest are kept (for the older `UILocalNotification`), so schedule the nearest ones and top up when the app opens.
+
 **Do not copy from Android**
 - [ ] No floating action button, Material snackbar, navigation drawer, system-wide Back assumption, ripple effect or Material icons.
 
@@ -84,4 +89,5 @@ Read when it matters; if a page cannot be read, report "not checked". Base for g
 - States and words: [loading](https://developer.apple.com/design/human-interface-guidelines/loading), [feedback](https://developer.apple.com/design/human-interface-guidelines/feedback), [writing](https://developer.apple.com/design/human-interface-guidelines/writing)
 - Launch and permissions: [launching](https://developer.apple.com/design/human-interface-guidelines/launching), [privacy](https://developer.apple.com/design/human-interface-guidelines/privacy), [protected resources](https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources), [Settings link](https://developer.apple.com/documentation/uikit/uiapplication/opensettingsurlstring)
 - Liquid Glass adoption: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
+- Notifications: [asking permission](https://developer.apple.com/documentation/usernotifications/asking-permission-to-use-notifications), [64 limit](https://developer.apple.com/documentation/uikit/uilocalnotification)
 - SwiftUI API and minimum iOS: https://developer.apple.com/documentation/swiftui

@@ -52,4 +52,4 @@ For a risky change, suggest Google's staged rollout or Apple's phased release, t
 
 ## Done when
 
-The change builds, tests pass, the user has seen it work, the upgrade from the released version keeps their data, and the user has released it. Otherwise say which of these is missing. Update `APP_PLAN.md`, and commit. Tag the released version locally only when it is live.
+The change builds, tests pass, the user has seen it work, the upgrade from the released version keeps their data, and the user has released it. Otherwise say which of these is missing. Update `APP_PLAN.md`, and commit. Only when the version is live, tag locally the commit recorded at upload (`guides/release.md`, step 4).

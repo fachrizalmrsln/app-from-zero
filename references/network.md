@@ -8,7 +8,7 @@ Find calls: grep `OkHttpClient|Retrofit|HttpURLConnection|HttpClient|addSnapshot
 
 - **No HTTP cache** (Medium): `OkHttpClient` without `.cache(Cache(...))`, or image loader disk cache disabled. Trap: POSTs and `no-store` responses are not cacheable; a database may already be the cache.
 - **Client per request** (Medium): `OkHttpClient()`/`Retrofit.Builder()` built inside functions. Fix: one shared instance.
-- **No pagination** (High for growing data): list endpoints or `SELECT *` queries with no limit/cursor. Fix: Paging 3 or cursor parameters.
+- **No pagination** (High for growing data): list endpoints, or any `SELECT` on a growing table with no `LIMIT`/cursor (grep `-i` `select[[:space:]].*from[[:space:]]`). Fix: Paging 3 or cursor parameters.
 - **Refetch on every screen visit** (Medium): load in composable body, `onResume` or `LaunchedEffect(Unit)` without cache or staleness check. Request in composition without an effect: High.
 - **Polling** (High): `while` + `delay` or periodic work for data that push can deliver. Fix: FCM, or WorkManager with backoff; stop collection with `repeatOnLifecycle`.
 - **Listeners never removed** (High): realtime listeners/sockets without removal in `awaitClose`/`onStop`.

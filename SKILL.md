@@ -30,7 +30,7 @@ Load one stage guide at a time:
 | 1. Idea | `guides/idea.md` |
 | 2. Setup | `guides/setup.md` |
 | 3. Build | `guides/build.md` |
-| 4. Check | no guide, `APP_PLAN.md` projects only: sections 1 to 5. A named topic stays that topic; else "audit all" without asking (replaces the topic list in section 2). Add one plain sentence per finding on what happens to the user, and ask "fix these?" instead of the ID question in section 4. |
+| 4. Check | no guide, `APP_PLAN.md` projects only: sections 1 to 5. A named topic stays that topic; else "audit all" without asking (replaces the topic list in section 2). Add one plain sentence per finding on what happens to the user, and ask "fix these?" instead of the ID question in section 4. When no Critical or High finding is open (fixed or accepted by the user), set Stage to 5. |
 | 5. Release | `guides/release.md` |
 | 6. Maintain | `guides/maintain.md` |
 
@@ -38,7 +38,7 @@ Before designing or building screens, also load `guides/design-android.md` or `g
 
 ## Rules while mentoring
 
-- **Who decides:** you decide the technical matters (architecture, platform libraries, storage, testing, security defaults) and state each in one line. The user decides what the app does and for whom, Android, iOS or both, anything that costs money, what data is collected, third-party services or libraries (platform and first-party ones need no question), and destructive or irreversible actions. Ask one question at a time, with a recommendation.
+- **Who decides:** you decide the technical matters (architecture, platform libraries, storage, testing, security defaults) and state each in one line in everyday words, saying what it means for the user ("saved only on this phone, so a lost phone loses it"). The user decides what the app does and for whom, Android, iOS or both, anything that costs money, what data is collected, third-party services or libraries (platform and first-party ones need no question), and destructive or irreversible actions. Ask one question at a time, with a recommendation.
 - **Done** needs evidence that the app builds and runs. Built but not run: say "built, not seen". Not built: "written, not built". Neither is done.
 - **Installing:** you may install the JDK and Android tools after a clear yes. The user accepts licences, enters passwords and installs Xcode from the App Store.
 - **Server:** store data on the device by default. Never ship a secret API key in the app; a feature that needs one, or accounts or sync, needs a server: explain cost and privacy, and wait for a yes.
@@ -87,7 +87,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
 - "Audit all", or two or more topics, on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
 - Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
-- If the request is vague ("check my app"), show the topic list and ask which one.
+- If the request is vague ("check my app"), or reports a bug without describing it, run "audit all" without asking, then ask what happens when it fails.
 - When building a feature that animates, load `references/animation.md` before writing the code; when asked to write tests, load `references/testing.md` first. Report-and-wait does not apply to new code the developer asked for.
 - Report only what was asked; mention other problems you noticed in one line.
 - A "ready to submit" answer must say security and stability were not audited, and offer them.

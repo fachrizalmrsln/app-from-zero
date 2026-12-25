@@ -2,14 +2,15 @@
 
 ## When
 
-The empty app runs and `APP_PLAN.md` has features not yet `done`.
+The empty app runs, or builds but is not yet seen (Stage stays 2; features stay `built-not-seen`), and `APP_PLAN.md` has features not yet `done`.
 
 ## Steps
 
 One feature at a time, in plan order.
 
 1. Set Current feature and status `building`. (No `APP_PLAN.md`, an existing app: skip all plan updates in this guide.)
-2. Load `guides/design-android.md` or `guides/design-ios.md`. Sketch the screens as simple text, including empty, loading, error and offline states. Get a yes.
+2. Load `guides/design-android.md` or `guides/design-ios.md`. Sketch the screens as simple text, including the empty, loading, error and offline states that can actually happen. Get a yes.
+   - Before the first feature, delete the template's sample screen and sample tests.
 3. Load the topic files that match, before writing code:
 
 | The feature has | Read in `references/` |
@@ -24,10 +25,13 @@ One feature at a time, in plan order.
 | Logic that can be wrong (money, dates, rules) | `testing.md` |
 | A library that is not platform or first party (ask first) | `dependencies.md` |
 
+While building, apply what these files say to the code you write. Do not run an audit or show the user the rules.
+
 4. Write the smallest version that works. Add tests for risky logic. When saved data changes shape, migrate it; never wipe it. No secret keys in the app.
-5. Build and test. Report how many tests ran; zero tests is not "tests pass".
+5. Build and test. Report how many of this app's tests ran (not template samples); zero tests is not "tests pass".
 6. If the build succeeded, install and run it, and show the user. Tell them what to tap and what should happen.
-7. When they confirm: status `done`, update Data collected and Decisions, check `git status --short` for secrets, commit. Then the next feature.
+7. When they confirm: status `done`. A feature that fires later (notification, alarm, background work) is `done` only after the user saw it fire on a real device with the app closed; until then `built-not-seen`.
+8. Update Data collected and Decisions, check `git status --short` for secrets and commit (only code that builds, seen or not). Then the next feature.
 
 If something breaks and is not quickly fixed, offer to return to the last working commit. Say what will be lost and get a yes first; `git stash -u` keeps it.
 
@@ -45,10 +49,13 @@ Windows/Linux (Android only): on Windows use `gradlew.bat`, `%LOCALAPPDATA%\Andr
 ~/Library/Android/sdk/emulator/emulator -avd <avd>      # run in background
 ~/Library/Android/sdk/platform-tools/adb wait-for-device
 ~/Library/Android/sdk/platform-tools/adb shell getprop sys.boot_completed   # repeat until it prints 1
-./gradlew installDebug
+~/Library/Android/sdk/platform-tools/adb devices   # read before installing
+./gradlew installDebug                             # installs on every connected device
 ~/Library/Android/sdk/platform-tools/adb shell am start -n <applicationId>/<full.activity.ClassName>
 ~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > screen.png
 ```
+
+Install on a real phone only after the user says it is theirs and agrees. If `adb devices` shows one without that yes, use `adb -e install <apk path>` (emulator only) instead of `installDebug`. A store-installed copy on the phone: `guides/maintain.md`, step 3; never uninstall without a yes.
 
 No emulator listed: the user opens Android Studio > View > Tool Windows > Device Manager and creates one. Without Studio: `android --no-metrics emulator create`, then `android --no-metrics emulator start <device>`.
 
@@ -85,8 +92,8 @@ Ask for this before the first release, and earlier for camera, location or notif
 3. Xcode: the user signs in under Settings > Apple Accounts, then in the target's **Signing & Capabilities** turns on automatic signing and picks their team.
 4. Press Run. If the phone reports an untrusted developer, usually Settings > General > VPN & Device Management > Trust.
 
-A free Apple Account can run on your own phone with limits (installs expire); publishing needs the paid program.
+With a free Apple Account the install stops opening after 7 days and must be redone from Xcode; say so plainly, and that it must not be relied on for medicine, alarms or safety. Publishing needs the paid program. https://developer.apple.com/help/account/basics/about-your-developer-account/
 
 ## Done when
 
-For each feature: it builds, its tests pass, and the user has seen it run. If you could not run it, say "built, not seen", set `built-not-seen`, and tell the user how to see it. If it did not build, say so with the error and keep `building`. When all first-release features are `done`, set Stage to 4.
+For each feature: it builds, its tests pass, and the user has seen it run (fires-later features: seen firing on a real device, app closed). If you could not run it, say "built, not seen", set `built-not-seen`, and tell the user how to see it. If it did not build, say so with the error and keep `building`. When all first-release features are `done`, set Stage to 4.
