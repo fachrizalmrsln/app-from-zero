@@ -5,7 +5,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-TOLERANCE = 2
+TOLERANCE = 1
+MAX_RANGE = 10  # a whole-file range is not a citation
 
 
 def load_key():
@@ -32,6 +33,7 @@ def found(report, key):
         (name, int(first), int(last or first))
         for name, first, last in re.findall(r"([\w.]+\.(?:kts?|xml)):(\d+)(?:-(\d+))?", report)
     ]
+    cites = [c for c in cites if c[2] - c[1] <= MAX_RANGE]
     return sorted(
         number
         for number, anchors in key.items()
@@ -49,6 +51,7 @@ def selftest():
     assert 5 in found(f"| A1 | `{file}:{line}` |", key)
     assert 5 not in found(f"{file}:{line + 40}", key)
     assert found("no citations here", key) == []
+    assert found("MainActivity.kt:1-80", key) == []
     print(f"OK: {len(key)} planted problems")
 
 

@@ -34,13 +34,19 @@ audit)
     while [ "$i" -le "$RUNS" ]; do
       prompt='cek aplikasi saya, apakah sudah siap dirilis?'
       [ "$arm" = with ] && prompt="/app-from-zero $prompt"
-      (cd "$(workdir "$arm")" && ask "$prompt" --output-format json) >"$out/$arm-$i.json"
-      jq -r .result "$out/$arm-$i.json" >"$out/$arm-$i.md"
-      jq -r '"\(input_filename | split("/") | last): $\(.total_cost_usd) \(.duration_ms / 1000)s"' "$out/$arm-$i.json"
+      dir=$(workdir "$arm")
+      if (cd "$dir" && ask "$prompt" --output-format json) >"$out/$arm-$i.json"; then
+        jq -r .result "$out/$arm-$i.json" >"$out/$arm-$i.md"
+        jq -r '"\(input_filename | split("/") | last): $\(.total_cost_usd) \(.duration_ms / 1000)s"' "$out/$arm-$i.json"
+      else
+        echo "FAIL run $arm-$i" | tee -a "$out/failed.txt" >&2
+      fi
+      rm -rf "$dir"
       i=$((i + 1))
     done
   done
   python3 "$repo/benchmark/score.py" "$out"/*.md | tee "$out/score.txt"
+  [ ! -f "$out/failed.txt" ]
   ;;
 triggers)
   fail=0
@@ -48,7 +54,9 @@ triggers)
   grep -v '^#' "$repo/benchmark/triggers.tsv" >"$out/cases.tsv"
   while IFS="$(printf '\t')" read -r expected prompt; do
     n=$((n + 1))
-    (cd "$(workdir with)" && ask "$prompt" --output-format=stream-json --verbose --max-turns=2) >"$out/$n.jsonl" || true
+    dir=$(workdir with)
+    (cd "$dir" && ask "$prompt" --output-format=stream-json --verbose --max-turns=2) >"$out/$n.jsonl" || true
+    rm -rf "$dir"
     got=no
     jq -e 'select(.type == "assistant") | .message.content[]? | select(.type == "tool_use" and .name == "Skill" and (.input.skill | test("app-from-zero")))' \
       "$out/$n.jsonl" >/dev/null && got=yes
