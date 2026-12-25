@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="484" viewBox="0 0 880 484" role="img" aria-label="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect x="0.5" y="0.5" width="879" height="483" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
+<text x="32" y="44" font-size="22" fill="#0b0b0b" font-weight="700" text-anchor="start">With and without the skill</text>
+<text x="32" y="68" font-size="14" fill="#6f6d68" font-weight="400" text-anchor="start">Averages of 3 runs. Each row has its own scale.</text>
+<rect x="624" y="32" width="14" height="14" rx="3" fill="#b5b3ac" stroke="#b5b3ac" stroke-width="1"/>
+<text x="645" y="44" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Without</text>
+<rect x="724" y="32" width="14" height="14" rx="3" fill="#2a78d6" stroke="#2a78d6" stroke-width="1"/>
+<text x="745" y="44" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">With skill</text>
+<path d="M32 92 H848" stroke="#e1e0d9"/>
+<text x="32" y="123" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Planted problems found</text>
+<text x="32" y="144" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">of 10, higher is better</text>
+<path d="M300 106 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#b5b3ac"/>
+<text x="718.9" y="121" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">8.7</text>
+<path d="M300 130 h419.0 q4 0 4 4 v12 q0 4 -4 4 h-419.0 z" fill="#2a78d6"/>
+<text x="733.0" y="145" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">9.0</text>
+<path d="M300 102 V154" stroke="#8a8880"/>
+<path d="M32 168 H848" stroke="#e1e0d9"/>
+<text x="32" y="199" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Correct file and line</text>
+<text x="32" y="220" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">of 10, higher is better</text>
+<path d="M300 182 h231.0 q4 0 4 4 v12 q0 4 -4 4 h-231.0 z" fill="#b5b3ac"/>
+<text x="545.0" y="197" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">5.0</text>
+<path d="M300 206 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#2a78d6"/>
+<text x="718.9" y="221" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">8.7</text>
+<path d="M300 178 V230" stroke="#8a8880"/>
+<path d="M32 244 H848" stroke="#e1e0d9"/>
+<text x="32" y="275" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Technical terms to a beginner</text>
+<text x="32" y="296" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 258 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#b5b3ac"/>
+<text x="780.0" y="273" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">6.0</text>
+<text x="310.0" y="297" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">0.0</text>
+<path d="M300 254 V306" stroke="#8a8880"/>
+<path d="M32 320 H848" stroke="#e1e0d9"/>
+<text x="32" y="351" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Cost per audit run</text>
+<text x="32" y="372" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 334 h188.8 q4 0 4 4 v12 q0 4 -4 4 h-188.8 z" fill="#b5b3ac"/>
+<text x="502.8205128205128" y="349" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">$0.16</text>
+<path d="M300 358 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#2a78d6"/>
+<text x="780.0" y="373" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">$0.39</text>
+<path d="M300 330 V382" stroke="#8a8880"/>
+<path d="M32 396 H848" stroke="#e1e0d9"/>
+<text x="32" y="427" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Time per audit run</text>
+<text x="32" y="448" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 410 h217.6 q4 0 4 4 v12 q0 4 -4 4 h-217.6 z" fill="#b5b3ac"/>
+<text x="531.5714285714286" y="425" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">33 s</text>
+<path d="M300 434 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#2a78d6"/>
+<text x="780.0" y="449" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">70 s</text>
+<path d="M300 406 V458" stroke="#8a8880"/>
+</svg>

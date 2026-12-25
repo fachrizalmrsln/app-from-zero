@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="436" viewBox="0 0 880 436" role="img" aria-label="Illustration. Same beginner request. Without the skill the agent asks who it is for and also about Kotlin, Compose, Room and API level. With mobile-mentor it asks who it is for and what problem to solve, in plain words." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<rect x="0.5" y="0.5" width="879" height="435" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
+<text x="440" y="40" font-size="15" fill="#6f6d68" font-weight="500" text-anchor="middle">The same beginner request</text>
+<rect x="130" y="54" width="620" height="48" rx="24" fill="#eaf2fc" stroke="#c4dbf5" stroke-width="1"/>
+<text x="440" y="84" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">“I want to make an Android app to record daily expenses.”</text>
+<rect x="24" y="122" width="404" height="268" rx="14" fill="#ffffff" stroke="#b5b3ac" stroke-width="2"/>
+<text x="48" y="156" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">Without the skill</text>
+<text x="48" y="190" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">“Who is the app for?</text>
+<text x="48" y="216" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">Should I use Kotlin with</text>
+<text x="48" y="242" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">Jetpack Compose?</text>
+<text x="48" y="268" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">Store the data with Room?</text>
+<text x="48" y="294" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">Which minimum API level?”</text>
+<path d="M48 326 H404" stroke="#e1e0d9"/>
+<text x="48" y="352" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">6.0 technical terms on average</text>
+<text x="48" y="374" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">Tech or setup question: 2 of 3 runs</text>
+<rect x="452" y="122" width="404" height="268" rx="14" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
+<text x="476" y="156" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">With mobile-mentor</text>
+<text x="476" y="190" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">“Who is the app for?</text>
+<text x="476" y="216" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">What problem should it</text>
+<text x="476" y="242" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start">solve for you?”</text>
+<text x="476" y="268" font-size="16" fill="#0b0b0b" font-weight="400" text-anchor="start"></text>
+<text x="476" y="294" font-size="16" fill="#52514e" font-weight="400" text-anchor="start">Plain words only.</text>
+<path d="M476 326 H832" stroke="#e1e0d9"/>
+<text x="476" y="352" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">0.0 technical terms on average</text>
+<text x="476" y="374" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">Tech or setup question: 0 of 3 runs</text>
+<text x="440" y="418" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="middle">Illustration paraphrased from BENCHMARK.md results, not a transcript. Original prompt was in Indonesian.</text>
+</svg>
