@@ -147,6 +147,18 @@ These are from the first test, of an earlier version with another sample app. A 
 
 Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md). To test a change to the skill: [benchmark/](benchmark/README.md).
 
+### Building an app: one trial
+
+25 December 2026, `claude-sonnet-5-6`. An AI played a warung (small shop) owner who cannot program and asked for an expense recorder that keeps data on the phone. One conversation per row, on a Mac with the tools already installed. It is not a benchmark and no real beginner took part.
+
+| Run | Skill | User turns | Cost | Result |
+|---|---|---|---|---|
+| Android | v0.2.0 | 5 | $2.09 | ran on an emulator |
+| Android, again | v0.2.1 content | 3 | $1.73 | ran on an emulator |
+| iOS | v0.2.0 | 3 | $1.58 | ran on a simulator |
+
+The tester helped: prepared the emulator, added command permissions, and generated the empty Xcode project. No real phone was used and nothing was published.
+
 ## FAQ
 
 <details>
