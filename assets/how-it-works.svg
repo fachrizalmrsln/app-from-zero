@@ -1,45 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="396" viewBox="0 0 880 396" role="img" aria-label="Six stages: 1 Idea, 2 Setup, 3 Build, 4 Check, 5 Release, 6 Maintain." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect x="0.5" y="0.5" width="879" height="395" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
-<text x="440" y="42" font-size="19" fill="#0b0b0b" font-weight="700" text-anchor="middle">You answer plain questions. The agent does the technical work.</text>
-<rect x="24" y="68" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="54" cy="100" r="15" fill="#2a78d6"/>
-<text x="54" y="106" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
-<text x="78" y="107" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Idea</text>
-<text x="42" y="142" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">Who it is for, what it does</text>
-<text x="42" y="172" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ APP_PLAN.md</text>
-<text x="296" y="139" font-size="28" fill="#6f6d68" font-weight="400" text-anchor="middle">›</text>
-<rect x="312" y="68" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="342" cy="100" r="15" fill="#2a78d6"/>
-<text x="342" y="106" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
-<text x="366" y="107" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Setup</text>
-<text x="330" y="142" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">Checks your tools</text>
-<text x="330" y="172" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ An empty app that runs</text>
-<text x="584" y="139" font-size="28" fill="#6f6d68" font-weight="400" text-anchor="middle">›</text>
-<rect x="600" y="68" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="630" cy="100" r="15" fill="#2a78d6"/>
-<text x="630" y="106" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
-<text x="654" y="107" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Build</text>
-<text x="618" y="142" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">One feature at a time</text>
-<text x="618" y="172" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ A feature you can see</text>
-<rect x="24" y="224" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="54" cy="256" r="15" fill="#2a78d6"/>
-<text x="54" y="262" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
-<text x="78" y="263" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Check</text>
-<text x="42" y="298" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">Security, crashes, access</text>
-<text x="42" y="328" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ Findings in plain words</text>
-<text x="296" y="295" font-size="28" fill="#6f6d68" font-weight="400" text-anchor="middle">›</text>
-<rect x="312" y="224" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="342" cy="256" r="15" fill="#2a78d6"/>
-<text x="342" y="262" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
-<text x="366" y="263" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Release</text>
-<text x="330" y="298" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">Store texts, forms, signing</text>
-<text x="330" y="328" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ What you must click</text>
-<text x="584" y="295" font-size="28" fill="#6f6d68" font-weight="400" text-anchor="middle">›</text>
-<rect x="600" y="224" width="256" height="128" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<circle cx="630" cy="256" r="15" fill="#2a78d6"/>
-<text x="630" y="262" font-size="16" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
-<text x="654" y="263" font-size="20" fill="#0b0b0b" font-weight="700" text-anchor="start">Maintain</text>
-<text x="618" y="298" font-size="15" fill="#52514e" font-weight="400" text-anchor="start">Fixes and updates</text>
-<text x="618" y="328" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">→ A safe next version</text>
-<text x="440" y="374" font-size="14" fill="#6f6d68" font-weight="400" text-anchor="middle">Nothing is installed without your yes. It never publishes for you.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="488" viewBox="0 0 880 488" role="img" aria-label="Six stages: 1 Idea, 2 Setup, 3 Build, 4 Check, 5 Release, 6 Maintain. A rocket travels along the stages." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6b"/><stop offset="1" stop-color="#171040"/></linearGradient></defs>
+<style>.bob{animation:bob 3s ease-in-out infinite}.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.tw{animation:tw 2.6s ease-in-out infinite}.fly{animation:fly 12s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes flame{to{transform:scaleY(1.3)}}@keyframes tw{50%{opacity:.25}}@keyframes fly{0%,8%{transform:translateX(0)}88%,100%{transform:translateX(752px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="879" height="487" rx="18" fill="url(#sky)" stroke="#4a3ca0" stroke-width="1"/>
+<text x="440" y="42" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">You answer plain questions. The agent does the technical work.</text>
+<rect x="24" y="68" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="54" cy="100" r="15" fill="#54d6ff"/>
+<text x="54" y="106" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">1</text>
+<text x="78" y="107" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Idea</text>
+<text x="42" y="142" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">Who it is for, what it does</text>
+<text x="42" y="172" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ APP_PLAN.md</text>
+<text x="296" y="139" font-size="28" fill="#bdb5ea" font-weight="400" text-anchor="middle">›</text>
+<rect x="312" y="68" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="342" cy="100" r="15" fill="#54d6ff"/>
+<text x="342" y="106" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">2</text>
+<text x="366" y="107" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Setup</text>
+<text x="330" y="142" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">Checks your tools</text>
+<text x="330" y="172" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ An empty app that runs</text>
+<text x="584" y="139" font-size="28" fill="#bdb5ea" font-weight="400" text-anchor="middle">›</text>
+<rect x="600" y="68" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="630" cy="100" r="15" fill="#54d6ff"/>
+<text x="630" y="106" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">3</text>
+<text x="654" y="107" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Build</text>
+<text x="618" y="142" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">One feature at a time</text>
+<text x="618" y="172" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ A feature you can see</text>
+<rect x="24" y="224" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="54" cy="256" r="15" fill="#54d6ff"/>
+<text x="54" y="262" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">4</text>
+<text x="78" y="263" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Check</text>
+<text x="42" y="298" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">Security, crashes, access</text>
+<text x="42" y="328" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ Findings in plain words</text>
+<text x="296" y="295" font-size="28" fill="#bdb5ea" font-weight="400" text-anchor="middle">›</text>
+<rect x="312" y="224" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="342" cy="256" r="15" fill="#54d6ff"/>
+<text x="342" y="262" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">5</text>
+<text x="366" y="263" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Release</text>
+<text x="330" y="298" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">Store texts, forms, signing</text>
+<text x="330" y="328" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ What you must click</text>
+<text x="584" y="295" font-size="28" fill="#bdb5ea" font-weight="400" text-anchor="middle">›</text>
+<rect x="600" y="224" width="256" height="128" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<circle cx="630" cy="256" r="15" fill="#54d6ff"/>
+<text x="630" y="262" font-size="16" fill="#171040" font-weight="700" text-anchor="middle">6</text>
+<text x="654" y="263" font-size="20" fill="#ffffff" font-weight="700" text-anchor="start">Maintain</text>
+<text x="618" y="298" font-size="15" fill="#ded9fb" font-weight="400" text-anchor="start">Fixes and updates</text>
+<text x="618" y="328" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">→ A safe next version</text>
+<path d="M64 404 H816" stroke="#7b5cff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/><circle cx="64.0" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="64.0" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">1</text>
+<circle cx="214.4" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="214.4" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">2</text>
+<circle cx="364.8" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="364.8" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">3</text>
+<circle cx="515.2" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="515.2" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">4</text>
+<circle cx="665.6" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="665.6" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">5</text>
+<circle cx="816.0" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
+<text x="816.0" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">6</text>
+<g class="fly"><g transform="translate(64 404) rotate(90) scale(.34) translate(-122 -105)"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
+<text x="440" y="466" font-size="14" fill="#bdb5ea" font-weight="400" text-anchor="middle">Nothing is installed without your yes. It never publishes for you.</text>
+<path class="tw" style="animation-delay:-0.0s" d="M34 30 Q34 36 40 36 Q34 36 34 42 Q34 36 28 36 Q34 36 34 30Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-0.7s" d="M846 33 Q846 40 853 40 Q846 40 846 47 Q846 40 839 40 Q846 40 846 33Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-1.4s" d="M824 447 Q824 452 829 452 Q824 452 824 457 Q824 452 819 452 Q824 452 824 447Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-2.0999999999999996s" d="M52 453 Q52 458 57 458 Q52 458 52 463 Q52 458 47 458 Q52 458 52 453Z" fill="#fff"/>
 </svg>

@@ -1,37 +1,48 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="592" viewBox="0 0 880 592" role="img" aria-label="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With mobile-mentor it asks who the app is for and what bothers you most about recording expenses now." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect x="0.5" y="0.5" width="879" height="591" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
-<text x="440" y="40" font-size="15" fill="#6f6d68" font-weight="500" text-anchor="middle">The same beginner request</text>
-<rect x="130" y="54" width="620" height="48" rx="24" fill="#eaf2fc" stroke="#c4dbf5" stroke-width="1"/>
-<text x="440" y="84" font-size="18" fill="#0b0b0b" font-weight="600" text-anchor="middle">“I want to make an Android app to record daily expenses.”</text>
-<rect x="24" y="122" width="404" height="424" rx="14" fill="#ffffff" stroke="#b5b3ac" stroke-width="2"/>
-<text x="48" y="156" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">Without the skill</text>
-<text x="48" y="190" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">“… Here is my proposal for the first version.</text>
-<text x="48" y="214" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">…</text>
-<text x="48" y="238" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">Technology</text>
-<text x="48" y="262" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">•  Kotlin with Jetpack Compose (Material 3)</text>
-<text x="48" y="286" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">•  Room (database on the phone), so it can be</text>
-<text x="48" y="310" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">    used offline without an account or server</text>
-<text x="48" y="334" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">•  MVVM, just one module to keep it simple</text>
-<text x="48" y="358" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">…</text>
-<text x="48" y="382" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">Before I start, three things need to be</text>
-<text x="48" y="406" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">confirmed: …”</text>
-<path d="M48 482 H404" stroke="#e1e0d9"/>
-<text x="48" y="508" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">6.0 technical terms on average</text>
-<text x="48" y="530" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">Tech or setup question: 2 of 3 runs</text>
-<rect x="452" y="122" width="404" height="424" rx="14" fill="#ffffff" stroke="#2a78d6" stroke-width="2"/>
-<text x="476" y="156" font-size="18" fill="#0b0b0b" font-weight="700" text-anchor="start">With mobile-mentor</text>
-<text x="476" y="190" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">“… Before writing code, I want to ask a few</text>
-<text x="476" y="214" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">things first, one at a time, so the app fits.</text>
-<text x="476" y="238" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">Who is this app for?</text>
-<text x="476" y="262" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">…</text>
-<text x="476" y="286" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">My suggestion: start with number 1.</text>
-<text x="476" y="310" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">…</text>
-<text x="476" y="334" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">Also tell me a little: what bothers you most</text>
-<text x="476" y="358" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">about recording expenses now? For example</text>
-<text x="476" y="382" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">you often forget, it is too much hassle, or you</text>
-<text x="476" y="406" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">don’t know where the money goes. …”</text>
-<path d="M476 482 H832" stroke="#e1e0d9"/>
-<text x="476" y="508" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">0.0 technical terms on average</text>
-<text x="476" y="530" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">Tech or setup question: 0 of 3 runs</text>
-<text x="440" y="574" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="middle">Excerpts from run 1 of each, translated from Indonesian, shortened.</text>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6b"/><stop offset="1" stop-color="#171040"/></linearGradient></defs>
+<style>.bob{animation:bob 3s ease-in-out infinite}.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.tw{animation:tw 2.6s ease-in-out infinite}.fly{animation:fly 12s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes flame{to{transform:scaleY(1.3)}}@keyframes tw{50%{opacity:.25}}@keyframes fly{0%,8%{transform:translateX(0)}88%,100%{transform:translateX(752px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="879" height="591" rx="18" fill="url(#sky)" stroke="#4a3ca0" stroke-width="1"/>
+<text x="440" y="40" font-size="15" fill="#bdb5ea" font-weight="500" text-anchor="middle">The same beginner request</text>
+<rect x="130" y="54" width="620" height="48" rx="24" fill="#3d2d9c" stroke="#7b5cff" stroke-width="1"/>
+<text x="440" y="84" font-size="18" fill="#ffffff" font-weight="600" text-anchor="middle">“I want to make an Android app to record daily expenses.”</text>
+<rect x="24" y="122" width="404" height="424" rx="14" fill="#2a1f6e" stroke="#8b83bd" stroke-width="2"/>
+<text x="48" y="156" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">Without the skill</text>
+<text x="48" y="190" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">“… Here is my proposal for the first version.</text>
+<text x="48" y="214" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">…</text>
+<text x="48" y="238" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">Technology</text>
+<text x="48" y="262" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">•  Kotlin with Jetpack Compose (Material 3)</text>
+<text x="48" y="286" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">•  Room (database on the phone), so it can be</text>
+<text x="48" y="310" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">    used offline without an account or server</text>
+<text x="48" y="334" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">•  MVVM, just one module to keep it simple</text>
+<text x="48" y="358" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">…</text>
+<text x="48" y="382" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">Before I start, three things need to be</text>
+<text x="48" y="406" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">confirmed: …”</text>
+<path d="M48 482 H404" stroke="#4a3ca0"/>
+<text x="48" y="508" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">6.0 technical terms on average</text>
+<text x="48" y="530" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">Tech or setup question: 2 of 3 runs</text>
+<rect x="452" y="122" width="404" height="424" rx="14" fill="#2a1f6e" stroke="#54d6ff" stroke-width="2"/>
+<text x="476" y="156" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">With mobile-mentor</text>
+<text x="476" y="190" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">“… Before writing code, I want to ask a few</text>
+<text x="476" y="214" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">things first, one at a time, so the app fits.</text>
+<text x="476" y="238" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">Who is this app for?</text>
+<text x="476" y="262" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">…</text>
+<text x="476" y="286" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">My suggestion: start with number 1.</text>
+<text x="476" y="310" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">…</text>
+<text x="476" y="334" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">Also tell me a little: what bothers you most</text>
+<text x="476" y="358" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">about recording expenses now? For example</text>
+<text x="476" y="382" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">you often forget, it is too much hassle, or you</text>
+<text x="476" y="406" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">don’t know where the money goes. …”</text>
+<path d="M476 482 H832" stroke="#4a3ca0"/>
+<text x="476" y="508" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">0.0 technical terms on average</text>
+<text x="476" y="530" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">Tech or setup question: 0 of 3 runs</text>
+<text x="440" y="574" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="middle">Excerpts from run 1 of each, translated from Indonesian, shortened.</text>
+<g transform="translate(70 74) rotate(35) scale(0.42) translate(-122 -105)"><g class="bob"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
+<g transform="translate(806 160) rotate(35) scale(0.28) translate(-122 -105)"><g class="bob"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
+<path class="tw" style="animation-delay:-0.0s" d="M110 24 Q110 30 116 30 Q110 30 110 36 Q110 30 104 30 Q110 30 110 24Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-0.7s" d="M790 44 Q790 52 798 52 Q790 52 790 60 Q790 52 782 52 Q790 52 790 44Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-1.4s" d="M836 87 Q836 92 841 92 Q836 92 836 97 Q836 92 831 92 Q836 92 836 87Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-2.0999999999999996s" d="M40 561 Q40 566 45 566 Q40 566 40 571 Q40 566 35 566 Q40 566 40 561Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-2.8s" d="M842 562 Q842 568 848 568 Q842 568 842 574 Q842 568 836 568 Q842 568 842 562Z" fill="#fff"/>
 </svg>

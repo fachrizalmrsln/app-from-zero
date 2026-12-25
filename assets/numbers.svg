@@ -1,48 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="484" viewBox="0 0 880 484" role="img" aria-label="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect x="0.5" y="0.5" width="879" height="483" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
-<text x="32" y="44" font-size="22" fill="#0b0b0b" font-weight="700" text-anchor="start">With and without the skill</text>
-<text x="32" y="68" font-size="14" fill="#6f6d68" font-weight="400" text-anchor="start">Averages of 3 runs. Each row has its own scale.</text>
-<rect x="624" y="32" width="14" height="14" rx="3" fill="#b5b3ac" stroke="#b5b3ac" stroke-width="1"/>
-<text x="645" y="44" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">Without</text>
-<rect x="724" y="32" width="14" height="14" rx="3" fill="#2a78d6" stroke="#2a78d6" stroke-width="1"/>
-<text x="745" y="44" font-size="14" fill="#52514e" font-weight="400" text-anchor="start">With skill</text>
-<path d="M32 92 H848" stroke="#e1e0d9"/>
-<text x="32" y="123" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Planted problems found</text>
-<text x="32" y="144" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">of 10, higher is better</text>
-<path d="M300 106 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#b5b3ac"/>
-<text x="718.9" y="121" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">8.7</text>
-<path d="M300 130 h419.0 q4 0 4 4 v12 q0 4 -4 4 h-419.0 z" fill="#2a78d6"/>
-<text x="733.0" y="145" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">9.0</text>
-<path d="M300 102 V154" stroke="#8a8880"/>
-<path d="M32 168 H848" stroke="#e1e0d9"/>
-<text x="32" y="199" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Correct file and line</text>
-<text x="32" y="220" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">of 10, higher is better</text>
-<path d="M300 182 h231.0 q4 0 4 4 v12 q0 4 -4 4 h-231.0 z" fill="#b5b3ac"/>
-<text x="545.0" y="197" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">5.0</text>
-<path d="M300 206 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#2a78d6"/>
-<text x="718.9" y="221" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">8.7</text>
-<path d="M300 178 V230" stroke="#8a8880"/>
-<path d="M32 244 H848" stroke="#e1e0d9"/>
-<text x="32" y="275" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Technical terms to a beginner</text>
-<text x="32" y="296" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
-<path d="M300 258 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#b5b3ac"/>
-<text x="780.0" y="273" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">6.0</text>
-<text x="310.0" y="297" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">0.0</text>
-<path d="M300 254 V306" stroke="#8a8880"/>
-<path d="M32 320 H848" stroke="#e1e0d9"/>
-<text x="32" y="351" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Cost per audit run</text>
-<text x="32" y="372" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
-<path d="M300 334 h188.8 q4 0 4 4 v12 q0 4 -4 4 h-188.8 z" fill="#b5b3ac"/>
-<text x="502.8205128205128" y="349" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">$0.16</text>
-<path d="M300 358 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#2a78d6"/>
-<text x="780.0" y="373" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">$0.39</text>
-<path d="M300 330 V382" stroke="#8a8880"/>
-<path d="M32 396 H848" stroke="#e1e0d9"/>
-<text x="32" y="427" font-size="16" fill="#0b0b0b" font-weight="600" text-anchor="start">Time per audit run</text>
-<text x="32" y="448" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="start">lower is better</text>
-<path d="M300 410 h217.6 q4 0 4 4 v12 q0 4 -4 4 h-217.6 z" fill="#b5b3ac"/>
-<text x="531.5714285714286" y="425" font-size="15" fill="#0b0b0b" font-weight="400" text-anchor="start">33 s</text>
-<path d="M300 434 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#2a78d6"/>
-<text x="780.0" y="449" font-size="15" fill="#0b0b0b" font-weight="600" text-anchor="start">70 s</text>
-<path d="M300 406 V458" stroke="#8a8880"/>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6b"/><stop offset="1" stop-color="#171040"/></linearGradient></defs>
+<style>.bob{animation:bob 3s ease-in-out infinite}.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.tw{animation:tw 2.6s ease-in-out infinite}.fly{animation:fly 12s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes flame{to{transform:scaleY(1.3)}}@keyframes tw{50%{opacity:.25}}@keyframes fly{0%,8%{transform:translateX(0)}88%,100%{transform:translateX(752px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="879" height="483" rx="18" fill="url(#sky)" stroke="#4a3ca0" stroke-width="1"/>
+<text x="32" y="44" font-size="22" fill="#ffffff" font-weight="700" text-anchor="start">With and without the skill</text>
+<text x="32" y="68" font-size="14" fill="#bdb5ea" font-weight="400" text-anchor="start">Averages of 3 runs. Each row has its own scale.</text>
+<rect x="624" y="32" width="14" height="14" rx="3" fill="#8b83bd" stroke="#8b83bd" stroke-width="1"/>
+<text x="645" y="44" font-size="14" fill="#ded9fb" font-weight="400" text-anchor="start">Without</text>
+<rect x="724" y="32" width="14" height="14" rx="3" fill="#54d6ff" stroke="#54d6ff" stroke-width="1"/>
+<text x="745" y="44" font-size="14" fill="#ded9fb" font-weight="400" text-anchor="start">With skill</text>
+<path d="M32 92 H848" stroke="#4a3ca0"/>
+<text x="32" y="123" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Planted problems found</text>
+<text x="32" y="144" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="start">of 10, higher is better</text>
+<path d="M300 106 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#8b83bd"/>
+<text x="718.9" y="121" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">8.7</text>
+<path d="M300 130 h419.0 q4 0 4 4 v12 q0 4 -4 4 h-419.0 z" fill="#54d6ff"/>
+<text x="733.0" y="145" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">9.0</text>
+<path d="M300 102 V154" stroke="#bdb5ea"/>
+<path d="M32 168 H848" stroke="#4a3ca0"/>
+<text x="32" y="199" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Correct file and line</text>
+<text x="32" y="220" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="start">of 10, higher is better</text>
+<path d="M300 182 h231.0 q4 0 4 4 v12 q0 4 -4 4 h-231.0 z" fill="#8b83bd"/>
+<text x="545.0" y="197" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">5.0</text>
+<path d="M300 206 h404.9 q4 0 4 4 v12 q0 4 -4 4 h-404.9 z" fill="#54d6ff"/>
+<text x="718.9" y="221" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">8.7</text>
+<path d="M300 178 V230" stroke="#bdb5ea"/>
+<path d="M32 244 H848" stroke="#4a3ca0"/>
+<text x="32" y="275" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Technical terms to a beginner</text>
+<text x="32" y="296" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 258 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#8b83bd"/>
+<text x="780.0" y="273" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">6.0</text>
+<text x="310.0" y="297" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">0.0</text>
+<path d="M300 254 V306" stroke="#bdb5ea"/>
+<path d="M32 320 H848" stroke="#4a3ca0"/>
+<text x="32" y="351" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Cost per audit run</text>
+<text x="32" y="372" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 334 h188.8 q4 0 4 4 v12 q0 4 -4 4 h-188.8 z" fill="#8b83bd"/>
+<text x="502.8205128205128" y="349" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">$0.16</text>
+<path d="M300 358 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#54d6ff"/>
+<text x="780.0" y="373" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">$0.39</text>
+<path d="M300 330 V382" stroke="#bdb5ea"/>
+<path d="M32 396 H848" stroke="#4a3ca0"/>
+<text x="32" y="427" font-size="16" fill="#ffffff" font-weight="600" text-anchor="start">Time per audit run</text>
+<text x="32" y="448" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="start">lower is better</text>
+<path d="M300 410 h217.6 q4 0 4 4 v12 q0 4 -4 4 h-217.6 z" fill="#8b83bd"/>
+<text x="531.5714285714286" y="425" font-size="15" fill="#ffffff" font-weight="400" text-anchor="start">33 s</text>
+<path d="M300 434 h466.0 q4 0 4 4 v12 q0 4 -4 4 h-466.0 z" fill="#54d6ff"/>
+<text x="780.0" y="449" font-size="15" fill="#ffffff" font-weight="600" text-anchor="start">70 s</text>
+<path d="M300 406 V458" stroke="#bdb5ea"/>
+<g transform="translate(470 48) rotate(35) scale(0.36) translate(-122 -105)"><g class="bob"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
+<path class="tw" style="animation-delay:-0.0s" d="M420 24 Q420 30 426 30 Q420 30 420 36 Q420 30 414 30 Q420 30 420 24Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-0.7s" d="M530 53 Q530 58 535 58 Q530 58 530 63 Q530 58 525 58 Q530 58 530 53Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-1.4s" d="M578 17 Q578 24 585 24 Q578 24 578 31 Q578 24 571 24 Q578 24 578 17Z" fill="#fff"/>
 </svg>

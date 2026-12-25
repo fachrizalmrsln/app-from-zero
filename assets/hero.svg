@@ -1,23 +1,33 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="360" viewBox="0 0 880 360" role="img" aria-label="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology or setup questions (2 of 3). Trade-off: cost $0.39 instead of $0.16 and 70 seconds instead of 33 per audit. Bugs found about the same: 9.0 versus 8.7 of 10." font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
-<rect x="0.5" y="0.5" width="879" height="359" rx="18" fill="#fcfcfb" stroke="#e1e0d9" stroke-width="1"/>
-<text x="440" y="48" font-size="20" fill="#52514e" font-weight="500" text-anchor="middle">With mobile-mentor, compared with the same agent without it</text>
-<rect x="24" y="70" width="268" height="166" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<text x="158" y="132" font-size="52" fill="#2a78d6" font-weight="700" text-anchor="middle">8.7</text>
-<text x="158" y="164" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">of 10 planted problems</text>
-<text x="158" y="186" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">traced to file and line</text>
-<text x="158" y="218" font-size="15" fill="#6f6d68" font-weight="400" text-anchor="middle">without: 5.0</text>
-<rect x="306" y="70" width="268" height="166" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<text x="440" y="132" font-size="52" fill="#2a78d6" font-weight="700" text-anchor="middle">0</text>
-<text x="440" y="164" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">technical terms in the</text>
-<text x="440" y="186" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">reply to a beginner’s idea</text>
-<text x="440" y="218" font-size="15" fill="#6f6d68" font-weight="400" text-anchor="middle">without: 6.0</text>
-<rect x="588" y="70" width="268" height="166" rx="12" fill="#ffffff" stroke="#e1e0d9" stroke-width="1"/>
-<text x="722" y="132" font-size="52" fill="#2a78d6" font-weight="700" text-anchor="middle">0 of 3</text>
-<text x="722" y="164" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">runs asked a beginner to</text>
-<text x="722" y="186" font-size="16" fill="#0b0b0b" font-weight="500" text-anchor="middle">choose technology or setup</text>
-<text x="722" y="218" font-size="15" fill="#6f6d68" font-weight="400" text-anchor="middle">without: 2 of 3</text>
-<rect x="24" y="252" width="832" height="66" rx="12" fill="#fff4ec" stroke="#f3c3a6" stroke-width="1"/>
-<text x="440" y="280" font-size="17" fill="#0b0b0b" font-weight="600" text-anchor="middle">The trade-off: one audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s.</text>
-<text x="440" y="304" font-size="16" fill="#52514e" font-weight="400" text-anchor="middle">Bugs found were about the same: 9.0 with, 8.7 without (of 10).</text>
-<text x="440" y="342" font-size="13" fill="#6f6d68" font-weight="400" text-anchor="middle">Small test: 3 runs each, one model, a sample app written by the tester. See BENCHMARK.md.</text>
+<defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6b"/><stop offset="1" stop-color="#171040"/></linearGradient></defs>
+<style>.bob{animation:bob 3s ease-in-out infinite}.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.tw{animation:tw 2.6s ease-in-out infinite}.fly{animation:fly 12s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}@keyframes flame{to{transform:scaleY(1.3)}}@keyframes tw{50%{opacity:.25}}@keyframes fly{0%,8%{transform:translateX(0)}88%,100%{transform:translateX(752px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<rect x="0.5" y="0.5" width="879" height="359" rx="18" fill="url(#sky)" stroke="#4a3ca0" stroke-width="1"/>
+<text x="440" y="48" font-size="20" fill="#ded9fb" font-weight="500" text-anchor="middle">With mobile-mentor, compared with the same agent without it</text>
+<rect x="24" y="70" width="268" height="166" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<text x="158" y="132" font-size="52" fill="#54d6ff" font-weight="700" text-anchor="middle">8.7</text>
+<text x="158" y="164" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">of 10 planted problems</text>
+<text x="158" y="186" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">traced to file and line</text>
+<text x="158" y="218" font-size="15" fill="#bdb5ea" font-weight="400" text-anchor="middle">without: 5.0</text>
+<rect x="306" y="70" width="268" height="166" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<text x="440" y="132" font-size="52" fill="#54d6ff" font-weight="700" text-anchor="middle">0</text>
+<text x="440" y="164" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">technical terms in the</text>
+<text x="440" y="186" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">reply to a beginner’s idea</text>
+<text x="440" y="218" font-size="15" fill="#bdb5ea" font-weight="400" text-anchor="middle">without: 6.0</text>
+<rect x="588" y="70" width="268" height="166" rx="12" fill="#2a1f6e" stroke="#4a3ca0" stroke-width="1"/>
+<text x="722" y="132" font-size="52" fill="#54d6ff" font-weight="700" text-anchor="middle">0 of 3</text>
+<text x="722" y="164" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">runs asked a beginner to</text>
+<text x="722" y="186" font-size="16" fill="#ffffff" font-weight="500" text-anchor="middle">choose technology or setup</text>
+<text x="722" y="218" font-size="15" fill="#bdb5ea" font-weight="400" text-anchor="middle">without: 2 of 3</text>
+<rect x="24" y="252" width="832" height="66" rx="12" fill="#3f1d52" stroke="#ff6b6b" stroke-width="1"/>
+<text x="440" y="280" font-size="17" fill="#ffffff" font-weight="600" text-anchor="middle">The trade-off: one audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s.</text>
+<text x="440" y="304" font-size="16" fill="#ded9fb" font-weight="400" text-anchor="middle">Bugs found were about the same: 9.0 with, 8.7 without (of 10).</text>
+<text x="440" y="342" font-size="13" fill="#bdb5ea" font-weight="400" text-anchor="middle">Small test: 3 runs each, one model, a sample app written by the tester. See BENCHMARK.md.</text>
+<g transform="translate(70 40) rotate(35) scale(0.34) translate(-122 -105)"><g class="bob"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
+<path class="tw" style="animation-delay:-0.0s" d="M130 20 Q130 26 136 26 Q130 26 130 32 Q130 26 124 26 Q130 26 130 20Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-0.7s" d="M770 22 Q770 30 778 30 Q770 30 770 38 Q770 30 762 30 Q770 30 770 22Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-1.4s" d="M820 47 Q820 52 825 52 Q820 52 820 57 Q820 52 815 52 Q820 52 820 47Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-2.0999999999999996s" d="M38 339 Q38 344 43 344 Q38 344 38 349 Q38 344 33 344 Q38 344 38 339Z" fill="#fff"/>
+<path class="tw" style="animation-delay:-2.8s" d="M846 332 Q846 338 852 338 Q846 338 846 344 Q846 338 840 338 Q846 338 846 332Z" fill="#fff"/>
 </svg>

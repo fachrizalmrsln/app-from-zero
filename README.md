@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="180" alt="mobile-mentor mascot: a smiling phone holding a flag">
+<img src="assets/logo.svg" width="180" alt="mobile-mentor logo: a rocket lifting off from a phone">
 
 # mobile-mentor
 
 *You bring the idea. It brings the mobile know-how.*
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue)
-![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-green)
-![Format](https://img.shields.io/badge/format-Agent%20Skill-orange)
+![License: MIT](https://img.shields.io/badge/license-MIT-7b5cff)
+![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-2a1b6b)
+![Format](https://img.shields.io/badge/format-Agent%20Skill-ff6b6b)
 
 <img src="assets/hero.svg" width="880" alt="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology questions (2 of 3). One audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s. Bugs found were about the same.">
 
