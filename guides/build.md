@@ -1,0 +1,85 @@
+# Stage 3: Build
+
+## When
+
+The empty app runs and `APP_PLAN.md` has features not yet `done`.
+
+## Steps
+
+One feature at a time, in plan order.
+
+1. Set Current feature and status `building`.
+2. Load `guides/design-android.md` or `guides/design-ios.md`. Sketch the screens as simple text, including empty, loading, error and offline states. Get a yes.
+3. Load the topic files that match, before writing code:
+
+| The feature has | Read in `references/` |
+|---|---|
+| Any screen or text | `accessibility.md`, `localization.md` |
+| Structure, first real feature | `architecture.md` |
+| Saved personal data, login, secrets, permissions (camera, location, notifications) | `security.md`, `store-compliance.md` |
+| Internet calls, sync, images from the web | `network.md`, `security.md` |
+| Payments, ads, user-posted content, accounts | `store-compliance.md`, `security.md` |
+| Long lists, many images, startup or background work | `performance.md`, `stability.md` |
+| Animation or transitions | `animation.md` |
+| Logic that can be wrong (money, dates, rules) | `testing.md` |
+| A library that is not platform or first party (ask first) | `dependencies.md` |
+
+4. Write the smallest version that works. Add tests for risky logic. When saved data changes shape, migrate it; never wipe it. No secret keys in the app.
+5. Build and test.
+6. Run it and show the user. Tell them what to tap and what should happen.
+7. When they confirm: status `done`, update Data collected and Decisions, commit. Then the next feature.
+
+If something breaks and is not quickly fixed, offer to return to the last working commit. Say what will be lost and get a yes first; `git stash -u` keeps it.
+
+## Commands
+
+Run from the project root. Replace `<...>` with names read from the project.
+
+**Android** (if Java is missing, set `JAVA_HOME` to the JDK found in setup):
+
+```sh
+./gradlew assembleDebug testDebugUnitTest lintDebug
+~/Library/Android/sdk/emulator/emulator -list-avds
+~/Library/Android/sdk/emulator/emulator -avd <avd>      # run in background
+./gradlew installDebug
+~/Library/Android/sdk/platform-tools/adb shell am start -n <applicationId>/<full.activity.ClassName>
+~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > screen.png
+```
+
+No emulator listed: the user opens Android Studio > View > Tool Windows > Device Manager and creates one.
+
+**iOS:**
+
+```sh
+xcodebuild -list
+xcrun simctl list devices available
+xcodebuild -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' -derivedDataPath build test
+xcrun simctl boot "<device>"
+xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/<App>.app
+xcrun simctl launch booted <bundle id>
+xcrun simctl io booted screenshot screen.png
+```
+
+With no test target, use `build` instead of `test`. The user can also press Run in Xcode to watch it. Delete `screen.png` afterwards; do not commit it.
+
+## Real phone
+
+Ask for this before the first release, and earlier for camera, location or notifications.
+
+**Android** (menu names differ by maker):
+1. Settings > About phone: tap **Build number** seven times.
+2. Settings > Developer options: turn on **USB debugging**.
+3. Connect by cable; on the phone accept the "allow debugging" prompt.
+4. `adb devices` shows it; then `./gradlew installDebug`, or Run in Android Studio.
+
+**iPhone:**
+1. Connect the phone, accept the trust prompt, and pick it as the run destination in Xcode (pair it if Xcode asks).
+2. Phone: Settings > Privacy & Security > **Developer Mode** on, restart, confirm.
+3. Xcode: the user signs in under Settings > Apple Accounts, then in the target's **Signing & Capabilities** turns on automatic signing and picks their team.
+4. Press Run. If the phone reports an untrusted developer, usually Settings > General > VPN & Device Management > Trust.
+
+A free Apple Account can run on your own phone with limits (installs expire); publishing needs the paid program.
+
+## Done when
+
+For each feature: it builds, its tests pass, and the user has seen it run. If you could not run it, say "built, not seen", set `built-not-seen`, and tell the user how to see it. If it did not build, say so with the error and keep `building`. When all first-release features are `done`, set Stage to 4.
