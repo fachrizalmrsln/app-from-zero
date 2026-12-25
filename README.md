@@ -108,6 +108,10 @@ Use app-from-zero to audit all topics.
 
 Findings come with `file:line`, severity, an ID and a fix. The agent waits. Approve by ID (`Fix A1 and A3`), and it changes only those. New code you ask for is written directly.
 
+How far the audit is proven: it was tested on a small sample app ([results](benchmark/README.md)) and tried once on a real app, without building it. It has not been tried on a large project.
+
+Screens follow their own platform: [Material Design 3](guides/design-android.md) on Android, [Human Interface Guidelines](guides/design-ios.md) on iPhone.
+
 | Topic | Covers |
 |---|---|
 | unused-code | Dead code, unused resources and libraries |
