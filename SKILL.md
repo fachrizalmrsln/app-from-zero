@@ -51,7 +51,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 | dependencies | `references/dependencies.md` | vulnerable, outdated, deprecated, duplicated or unpinned libraries, licences |
 
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
-- "Audit all" on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
+- "Audit all", or two or more topics, on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
 - Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
 - If the request is vague ("check my app"), show the topic list and ask which one.
 - When building a feature that animates, load `references/animation.md` before writing the code; when asked to write tests, load `references/testing.md` first. Report-and-wait does not apply to new code the developer asked for.
@@ -61,9 +61,12 @@ Load the requested topic's file plus a file it points to when the request needs 
 
 ## 3. Audit
 
-- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`) with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build,.swiftpm,xcuserdata}`, never unfiltered from the repository root (if the app is the root, keep the excludes). To confirm something is unused, also search build and CI scripts.
+- Run greps on the source, resource and config files of the native apps from section 1 (for example `app/src`, Gradle files, Xcode target folders, `*.xcodeproj`, `*.xcconfig`) with `--exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build,.swiftpm,xcuserdata}`, never unfiltered from the repository root (if the app is the root, keep the excludes). To confirm something is unused, also search build and CI scripts. Shape:
+  `grep -rnE 'PATTERN' --include='*.kt' --include='*.java' --include='*.xml' --include='*.swift' --include='*.m' --exclude-dir={node_modules,Pods,.gradle,build,DerivedData,.build,.swiftpm,xcuserdata} --exclude-dir={test,androidTest,testFixtures,'*Tests','Preview Content'} --exclude='*Test.kt' --exclude='*Tests.swift' app/src`
+  The second `--exclude-dir` and the two `--exclude` are for checks about shipped code: drop them for the testing topic and for secrets.
+- Do not read earlier audit reports unless asked.
 - SwiftUI preview content (`#Preview`, `PreviewProvider`, `Preview Content`) and Compose `@Preview` functions are not findings unless they ship something harmful, such as a secret or large assets.
-- If the developer forbids builds, do not run Gradle or xcodebuild. Read existing outputs under `build/` directly (merged manifest under `build/intermediates/`, `build/reports/lint-results-*`), state each file's date, warn that it may be stale, and list what has no output as not checked.
+- If the developer forbids builds, do not run Gradle or xcodebuild. Read existing outputs under `build/` directly (merged manifest under `build/intermediates/`, `build/reports/lint-results-*`), state each file's date, compare it with the last commit (`git log -1 --format=%ci`), warn if it may be stale, print only reports with non-zero issues, and list what has no output as not checked.
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`). If build files or `lint.xml` enable `NewerVersionAvailable` or set `checkAllWarnings`, Lint sends dependency coordinates to Maven Central: ask before running it.
 - No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.
@@ -77,7 +80,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 
 ## 4. Report, then wait
 
-Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it: use the highest severity. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
+Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it: use the highest severity. A defect in a file both platforms share gets a row in each platform's table, marked `shared`, and counts once in totals. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
 
 | ID | Severity | Platform | file:line | Problem | Fix |
 |---|---|---|---|---|---|

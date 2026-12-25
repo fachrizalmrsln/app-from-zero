@@ -15,7 +15,7 @@ Startup, rendering, memory, battery. Measure on a release build and a physical l
 - **Slow startup** (High): heavy work in `Application.onCreate` or many auto-init `ContentProvider`s in the merged manifest. Fix: lazy init, App Startup library.
 - **No Baseline Profile** (Medium): no `androidx.baselineprofile` plugin and no `src/*/baseline-prof.txt`, `src/*/baselineProfiles/` or `src/*/generated/baselineProfiles/`. Trap: libraries ship their own; add one for the app's own startup and scroll paths.
 - **R8 off in release** (High): see app-size.
-- **Compose lists** (Medium): `LazyColumn` `items(` without `key =`; `Column` + `verticalScroll` over large data, or `Column` + `forEach` over a long list with no scroll at all (High).
+- **Compose lists** (Medium): `LazyColumn` `items(` without `key =`; `Column` + `forEach` over large data, with `verticalScroll` or no scroll at all (High, use `LazyColumn`).
 - **Compose recomposition** (Medium): sorting/filtering in composition without `remember`; scroll state read directly where `derivedStateOf` fits; backwards writes (state written after read, High). Lint `FrequentlyChangingValue`, `AutoboxingStateCreation`. Trap: unstable parameters are not automatically a problem under strong skipping; check the report.
 - **Views** (Medium): Lint `DrawAllocation`, `ViewHolder`, `NotifyDataSetChanged`, `NestedWeights`, `Overdraw`, `TooDeepLayout`.
 - **Bitmaps** (High): full-size images into small views. Fix: an image loader with target size.

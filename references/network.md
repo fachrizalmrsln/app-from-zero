@@ -4,7 +4,7 @@ Trace each request from trigger to UI: how often it runs, what it returns, what 
 
 ## Android
 
-Find calls: grep `OkHttpClient|Retrofit|HttpURLConnection|HttpClient|addSnapshotListener|WebSocket`.
+Find calls: grep `OkHttpClient|Retrofit|HttpURLConnection|HttpClient|addSnapshotListener|WebSocket|Volley|RequestQueue`.
 
 - **No HTTP cache** (Medium): `OkHttpClient` without `.cache(Cache(...))`, or image loader disk cache disabled. Trap: POSTs and `no-store` responses are not cacheable; a database may already be the cache.
 - **Client per request** (Medium): `OkHttpClient()`/`Retrofit.Builder()` built inside functions. Fix: one shared instance.
@@ -20,7 +20,7 @@ Find calls: grep `OkHttpClient|Retrofit|HttpURLConnection|HttpClient|addSnapshot
 
 ## iOS
 
-Find calls: grep `URLSession|Alamofire|AF\.request|addSnapshotListener|webSocketTask|AsyncImage`.
+Find calls: grep `URLSession|Alamofire|AF\.request|addSnapshotListener|webSocketTask|AsyncImage|AFHTTPSessionManager`.
 
 - **Caching disabled** (Medium): `.reloadIgnoringLocalCacheData`, `.ephemeral` or `urlCache = nil` for cacheable data. `AsyncImage` relies only on `URLCache`; heavy image lists need a caching loader. Trap: ephemeral is right for sensitive data.
 - **No pagination** (High for growing data): as above; also `FetchDescriptor`/`NSFetchRequest` without `fetchLimit` or batching.

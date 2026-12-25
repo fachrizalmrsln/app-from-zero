@@ -1,6 +1,6 @@
 # mobile-doctor
 
-A skill for coding agents that audits native Android (Kotlin) and iOS (Swift) apps and helps fix them.
+A skill for coding agents that audits native Android (Kotlin or Java) and iOS (Swift or Objective-C) apps and helps fix them.
 
 For existing code, it reads your project, reports findings with `file:line`, severity and a fix, then waits, and changes only the findings you approve. When you ask it to build something new, such as a transition, it writes the code directly, without a report.
 
@@ -63,7 +63,7 @@ After the report, say which findings to fix.
 - It is not a penetration test.
 - Store compliance is not legal advice. The agent reads the current Apple and Google pages during the audit; without web access it says the rules were not checked.
 - "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
-- The commands and search patterns in `references/` have not been run against a real app. The patterns were checked only on sample strings.
+- Tried once on a real app, as a static audit. The build commands in `references/` have still not been run; search patterns added since were checked only on sample strings.
 - Third-party tools may be suggested, never installed without your approval.
 
 ## Check the skill's structure

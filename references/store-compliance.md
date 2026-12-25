@@ -4,6 +4,10 @@ Open the linked official page for every item you report; rules, lists, limits an
 
 Console and App Store Connect answers are not in the repo. Report what the code implies and ask the developer to compare. Severity: **Critical** = near-certain rejection, **High** = likely rejection or removal, **Medium** = declaration may not match the code.
 
+## Both platforms
+
+- **Detect user-generated content**: any collection or endpoint that one user writes and another reads, private groups included (rules file, queries, shared screens). Then grep the rules file and UI with `-i` for a report and a block action (`report|abuse|flag|block`) and read the hits.
+
 ## Android
 
 ### Privacy and data
@@ -12,7 +16,7 @@ Console and App Store Connect answers are not in the repo. Report what the code 
 - **Privacy policy** (Critical if absent): needs a link in the app and on the listing, even with no sensitive data. Grep `privacy` in `res/`, Compose screens and settings. Trap: URL may come from remote config. https://support.google.com/googleplay/android-developer/answer/9859455
 - **Prominent disclosure** (High): collection users would not expect (background, app list, contacts upload) needs an in-app disclosure and affirmative consent before the permission request. https://support.google.com/googleplay/android-developer/answer/10144311
 - **Account deletion** (Critical): if the app or a linked flow creates accounts, it needs an in-app deletion path **and** a web link that works without reinstalling. Deactivation is not deletion. Ask for the web URL; it lives in Play Console. Find account creation with `grep -rniE` `createUserWith|createAccount|signUp|signInWithCredential|\bregister(User|Account)`. Find deletion with `deleteAccount|delete.*account|user(!!|[?!])?\.delete[[:space:]]*[({]`. https://support.google.com/googleplay/android-developer/answer/13327111
-- **User-generated content** (High): needs terms of use, moderation, in-app reporting and user blocking. https://support.google.com/googleplay/android-developer/answer/9876937
+- **User-generated content** (High): needs terms accepted before posting, moderation and in-app reporting of content and users. User blocking too for publicly accessible UGC and 1:1 interaction (messaging, tagging, mentioning). Apps identifying a specified set of users (verification or offline registration, such as a school or company) must provide reporting; blocking is not listed for them. An invite code alone may not qualify: state which case you applied. https://support.google.com/googleplay/android-developer/answer/9876937
 - **Advertising ID** (Medium): check the merged manifest for `com.google.android.gms.permission.AD_ID` (SDKs add it). Apps targeting Android 13+ need it to read the ID; remove it if unused, and the Console declaration must match. Families rules apply to child apps: apps solely for children do not request `AD_ID` or send the ID; mixed-audience apps do not send it for children or users of unknown age. https://support.google.com/googleplay/android-developer/answer/6048248 https://support.google.com/googleplay/android-developer/answer/9893335
 
 ### Permissions
