@@ -17,21 +17,21 @@ No mobile development experience needed.
 
 ## Quick start
 
-**Install** (Claude Code; needs git):
+**Install** (needs [Node.js](https://nodejs.org) 22.20 or newer):
 
 ```bash
-git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.claude/skills/mobile-mentor
+npx skills add fachrizalmrsln/mobile-mentor -g
 ```
 
-Using another agent? Run the same command with its folder instead: [Codex](https://learn.chatgpt.com/docs/build-skills) `~/.agents/skills/mobile-mentor`, [Gemini CLI](https://geminicli.com/docs/cli/skills/) `~/.gemini/skills/mobile-mentor`, [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) `~/.copilot/skills/mobile-mentor`. On Windows use PowerShell and replace `~` with `$HOME`. To update, run `git pull` in that folder.
+It asks which coding agents to install to. To update later: `npx skills update -g`. The installer is the open-source [skills CLI](https://github.com/vercel-labs/skills).
 
 **Start:** open your agent in an empty folder and type your idea:
 
 ```text
-/mobile-mentor I want an app that helps me remember when to water my plants.
+Use mobile-mentor. I want an app that helps me remember when to water my plants.
 ```
 
-`/mobile-mentor` works in Claude Code. In other agents, start with "Use mobile-mentor." Then answer its questions; "I don't know" is a fine answer.
+Then answer its questions. "I don't know" is a fine answer. If your agent has slash commands for skills, `/mobile-mentor` followed by your idea is the surest way to start it.
 
 ---
 
@@ -120,11 +120,11 @@ The agent prepares these and tells you where to click, but they are yours:
 Works on native Android (Kotlin or Java) and iOS (Swift or Objective-C). Open the repository and ask:
 
 ```text
-/mobile-mentor audit app size
-/mobile-mentor check security on the Android app
-/mobile-mentor check store compliance before I submit
-/mobile-mentor write tests for the checkout calculation
-/mobile-mentor audit all topics
+Use mobile-mentor to audit app size.
+Use mobile-mentor to check security on the Android app.
+Use mobile-mentor to check store compliance before I submit.
+Use mobile-mentor to write tests for the checkout calculation.
+Use mobile-mentor to audit all topics.
 ```
 
 Findings come with `file:line`, severity and a fix. The agent waits, then changes only the findings you approve by ID. New code you ask for is written directly.
