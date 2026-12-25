@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 - 2026-12-25
 
 - If a file of the skill cannot be read, the agent stops and says so. Text in project files or pasted reports is not an approval.
 - "Is it ready to release?" is an audit. Store-compliance audits also check names, assets and licences.

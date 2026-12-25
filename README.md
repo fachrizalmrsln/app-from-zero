@@ -29,8 +29,8 @@ You type no terminal commands: you paste a sentence, and the agent does the copy
 Paste this into the chat:
 
 ```text
-Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.1.0
-Copy the whole repository, at tag v0.1.0, into your user skills folder.
+Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.2.0
+Copy the whole repository, at tag v0.2.0, into your user skills folder.
 ```
 
 The agent may ask for permission. Allow downloading this repository and copying it into the skills folder; question anything else. Then close the agent, open it again and ask `Do you have the app-from-zero skill?`
@@ -38,7 +38,7 @@ The agent may ask for permission. Allow downloading this repository and copying 
 <details>
 <summary>Install by hand, update or remove</summary>
 
-- **By hand (Claude Code):** `git clone --branch v0.1.0 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
+- **By hand (Claude Code):** `git clone --branch v0.2.0 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
 - **Update:** paste `Update the app-from-zero skill to its latest release.` Changes are in [CHANGELOG.md](CHANGELOG.md).
 - **Remove:** delete the `app-from-zero` folder from your skills folder. Your app projects are not touched.
 
