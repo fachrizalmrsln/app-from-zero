@@ -12,7 +12,7 @@ Use for auditing and for building. When building: pick the highest-level API tha
 | Swap content | `AnimatedContent`, `Crossfade` | `TransitionManager` |
 | Size change | `Modifier.animateContentSize()` | `TransitionManager` |
 | Several values together | `updateTransition` | `AnimatorSet` |
-| Gesture-driven, interruptible | `Animatable` | `SpringAnimation` (needs `androidx.dynamicanimation`: suggest, do not add unasked) |
+| Gesture-driven, interruptible | `Animatable` | `SpringAnimation` (needs `androidx.dynamicanimation`, first party: name it in your report) |
 | Loop | `rememberInfiniteTransition` | `ObjectAnimator` with repeat |
 | Screen to screen | Navigation Compose `NavHost` `enterTransition` / `exitTransition` / `popEnterTransition` / `popExitTransition` | `FragmentTransaction.setCustomAnimations`, Navigation `enterAnim` |
 | List changes | `Modifier.animateItem()` with stable `key` | `ListAdapter` + `DiffUtil` |

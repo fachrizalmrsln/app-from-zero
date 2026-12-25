@@ -1,6 +1,6 @@
 # Testing
 
-Missing and unreliable tests on risky paths, plus writing tests when asked. Coverage percentage is not a finding; an untested risky path is. A defect that another topic covers keeps its own row.
+Missing and unreliable tests on risky paths, plus writing tests. Coverage percentage is not a finding; an untested risky path is. A defect that another topic covers keeps its own row.
 
 First map the tests. Android: `src/test*`, `src/androidTest*` per module and variant, `testImplementation`/`androidTestImplementation`. iOS: unit and UI test targets in `project.pbxproj`, `testTarget` in `Package.swift`, XcodeGen/Tuist targets, `*.xctestplan`, scheme files.
 
@@ -29,11 +29,11 @@ Run only if it does not modify the project. Read build scripts and tests first. 
 - **Parallel Swift Testing** (Medium): tests sharing global state; Swift Testing runs tests in parallel by default, and `.serialized` only orders tests inside one suite or parameterized test. https://developer.apple.com/documentation/testing/parallelization
 - Run: `xcodebuild test -scheme <s> -destination <simulator> -derivedDataPath /tmp/dd -onlyUsePackageVersionsFromResolvedFile`, after the Run Script and scheme pre-action scripts are read. https://developer.apple.com/documentation/xcode/running-tests-and-interpreting-results
 
-## Writing tests (only when the developer asks)
+## Writing tests (when the developer asks, or while building a feature)
 
 Follow the project's framework, naming, fakes and folders. Start with the riskiest untested behaviour: normal case, boundaries, failure. Assert outcomes, not implementation calls. No network, real clock or sleeps; in-memory or temporary storage. Run the new test and check that it fails when the behaviour is broken (then undo only your own edit). The break must fail on an assertion, not a compile error or crash; otherwise say not verified. If the test target already fails to compile, report it and ask.
 
-- A new framework, library, target or testability change in production code: ask first.
+- The platform's and first-party test libraries and the platform test target need no question. A third-party library or framework, or a testability change in existing production code: ask first.
 - A test that exposes a bug: report it; do not change the code or weaken the assertion to pass.
 - Android: JUnit with `runTest` for logic; Compose `createComposeRule` for composables (https://developer.android.com/develop/ui/compose/testing); Espresso for Views (https://developer.android.com/training/testing/espresso).
 - iOS: XCTest if the project's tests use it; Swift Testing (`@Test`, `#expect`) only if the project already uses it or has no tests and the toolchain supports it. UI tests drive XCUIAutomation; performance tests use XCTest `measure`. https://developer.apple.com/documentation/xctest
