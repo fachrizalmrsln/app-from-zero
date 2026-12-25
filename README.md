@@ -20,7 +20,7 @@
 
 ---
 
-You have an app idea. Your coding agent can write the code. But it asks whether you want Compose or Room, you do not know, and when it says "finished" you cannot tell what is missing: secrets left in the code, text a screen reader cannot read, store rules that block your release.
+You have an app idea. Your coding agent can write the code. But it talks about Compose and Room, you do not know what those are, and when it says "finished" you cannot tell what is missing: secrets left in the code, text a screen reader cannot read, store rules that block your release.
 
 **mobile-mentor** is a folder of instructions your agent reads, so it leads in plain words, decides the technical matters and leaves the product decisions to you. It builds native Android and iPhone apps, and audits existing ones.
 
@@ -55,7 +55,7 @@ Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Andr
 
 ## Before / after
 
-<img src="assets/before-after.svg" width="880" alt="Illustration of the same beginner request. Without the skill, the agent also asks about Kotlin, Compose, Room and API level. With mobile-mentor, it asks who the app is for and what problem it should solve.">
+<img src="assets/before-after.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With mobile-mentor, it asks who the app is for and what bothers you most about recording expenses now.">
 
 ## How it works
 
