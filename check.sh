@@ -1,5 +1,5 @@
 #!/bin/sh
-# Structure check for the mobile-mentor skill. Run: sh check.sh
+# Structure check for the app-from-zero skill. Run: sh check.sh
 cd "$(dirname "$0")" || exit 1
 fail=0
 err() { echo "FAIL: $1"; fail=1; }
@@ -10,7 +10,7 @@ if [ -f SKILL.md ]; then
   # frontmatter: lines between a leading --- and the next ---
   fm=$(awk 'NR==1 { if ($0 != "---") exit; next } $0 == "---" { closed=1; exit } { buf = buf $0 "\n" } END { if (closed) printf "%s", buf }' SKILL.md)
   [ -n "$fm" ] || err "SKILL.md: frontmatter block missing"
-  printf '%s\n' "$fm" | grep -qx 'name: mobile-mentor' || err "SKILL.md: frontmatter 'name: mobile-mentor' missing"
+  printf '%s\n' "$fm" | grep -qx 'name: app-from-zero' || err "SKILL.md: frontmatter 'name: app-from-zero' missing"
   desc=$(printf '%s\n' "$fm" | sed -n 's/^description: *//p')
   case $desc in
     '>'|'|'|'>'[+-]|'|'[+-])
@@ -31,7 +31,7 @@ fi
 
 for t in $topics; do
   f="references/$t.md"
-  grep -qF "\`$f\`" SKILL.md 2>/dev/null || err "SKILL.md: does not mention $f"
+  grep -qF "\`$f\`" references/audit.md 2>/dev/null || err "references/audit.md: does not mention $f"
   if [ -f "$f" ]; then
     for p in Android iOS; do
       if grep -qx "## $p" "$f"; then
@@ -44,6 +44,11 @@ for t in $topics; do
   else
     err "$f missing"
   fi
+done
+
+for f in references/audit.md references/legal.md; do
+  [ -f "$f" ] || err "$f missing"
+  grep -qF "\`$f\`" SKILL.md 2>/dev/null || err "SKILL.md: does not mention $f"
 done
 
 for g in idea setup build release maintain design-android design-ios; do
