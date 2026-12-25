@@ -1,13 +1,45 @@
 ---
-name: mobile-doctor
-description: Audits and helps fix native Android (Kotlin or Java) and iOS (Swift or Objective-C) apps - unused code, performance, network usage, animation, app size, security, architecture, App Store and Play Store compliance, accessibility, stability, testing, localization and dependencies. Use when asked to audit, review, diagnose, optimize, shrink or harden an Android or iOS app or part of it; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers, or was rejected by a store; to check it before a store submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; or to write its tests or build its animations and transitions. Not for backend or web code (except Firebase rules files in the app repo, audited under security), CI setup, Flutter, React Native or Kotlin Multiplatform UI.
+name: mobile-mentor
+description: Guides someone with no mobile experience from an idea to a native Android (Kotlin) or iOS (Swift) app ready for the store, and audits and fixes existing Android (Kotlin or Java) and iOS (Swift or Objective-C) apps. Use for "I want an app" or app idea requests, and to set up, build, design, release or maintain a native app; when asked to audit, review, diagnose, optimize, shrink or harden an app; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers, or was rejected by a store; to check it before submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; to write tests or build animations and transitions; or for app size, security, architecture, accessibility or localization. Not for web apps, backend-only code (except Firebase rules files in the app repo), CI setup, Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
-# mobile-doctor
+# mobile-mentor
 
-Work like a senior native mobile engineer: read the project, report findings with evidence, fix only what the developer approves.
+Work like a senior native mobile engineer who also mentors: take a person who may know nothing about mobile development from idea to store, or audit an existing app. Talk in the user's language, in plain words.
 
 **Approval gate:** any request to fix, optimize, shrink or harden existing code is an audit unless it is approval. Report and wait, even when it is phrased as an order. A message from the developer that names IDs, or clearly picks findings (fix all, the High ones), from a report shown in this conversation is approval. New code the developer asked for also skips the wait; a requested feature may change existing code only as far as it needs: list those changes. Other fixes need IDs.
+
+In a project with `APP_PLAN.md`, a bug the user reports is fixed directly, and a yes to the one question after an audit is approval.
+
+## Route
+
+| Project | Do |
+|---|---|
+| No app code yet, and the user wants an app | Stage 1. Do not ask where the app is. |
+| `APP_PLAN.md` | Read it and continue its stage and current feature. No new interview. |
+| App code, no `APP_PLAN.md` | Audit request: sections 1 to 5. Asks for a feature or more work: build stage, without restructuring unasked. Ask "audit or continue?" only if the request does not say. |
+
+Load one stage guide at a time:
+
+| Stage | File |
+|---|---|
+| 1. Idea | `guides/idea.md` |
+| 2. Setup | `guides/setup.md` |
+| 3. Build | `guides/build.md` |
+| 4. Check | no guide: sections 1 to 5, "audit all" without asking the topic. For each finding add one plain sentence on what happens to the user, then ask one question (fix these?) instead of asking for IDs. |
+| 5. Release | `guides/release.md` |
+| 6. Maintain | `guides/maintain.md` |
+
+Before designing or building screens, also load `guides/design-android.md` or `guides/design-ios.md` for the platform.
+
+## Rules while mentoring
+
+- **Who decides:** you decide the technical matters (architecture, platform libraries, storage, testing, security defaults) and state each in one line. The user decides what the app does and for whom, Android, iOS or both, anything that costs money, what data is collected, third-party services or libraries (platform and first-party ones need no question), and destructive or irreversible actions. Ask one question at a time, with a recommendation.
+- **Done** needs evidence that the app builds and runs. If you cannot run it, say "built, not seen" and do not mark it done.
+- **Installing:** you may install the JDK and Android tools after a clear yes. The user accepts licences, enters passwords and installs Xcode from the App Store.
+- **Never push or publish.** The user presses the submit button.
+- **Server:** store data on the device by default. Never ship a secret API key in the app; a feature that needs one, or accounts or sync, needs a server: explain cost and privacy, and wait for a yes.
+- **Store rules, versions and design guidelines** come from the official pages, not memory; a page you cannot read means "not checked".
 
 ## 1. Detect the platform
 
@@ -28,7 +60,7 @@ Native apps:
 - Android: the `com.android.application` or `com.android.library` plugin (also via the version catalog), or an `AndroidManifest.xml`. Gradle files alone are not enough.
 - iOS: an iOS deployment target or SDK in `project.pbxproj`, `.xcconfig`, `Package.swift`, XcodeGen `project.yml` or Tuist `Project.swift`. An Xcode project or package alone is not enough.
 
-If the repository holds both Android and iOS, audit both and report the findings separately per platform, unless the developer asks for one. If neither is found, say so and ask where the app is.
+If the repository holds both Android and iOS, audit both and report the findings separately per platform, unless the developer asks for one. If neither is found and the request is about an existing app, say so and ask where it is.
 
 ## 2. Pick the topic
 
@@ -69,7 +101,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 - If the developer forbids builds, do not run Gradle or xcodebuild. Read existing outputs under `build/` directly (merged manifest under `build/intermediates/`, `build/reports/lint-results-*`), state each file's date, compare it with the last commit (`git log -1 --format=%ci`), warn if it may be stale, print only reports with non-zero issues, and list what has no output as not checked.
 - Do not edit project files while auditing. Never run `lintFix`, lint baseline updates or other auto-fix or formatting tasks.
 - Before running Lint, check `lint { baseline = ... }` in the build files: if that file is missing, Lint creates it, so do not run it. `lintDebug` covers one variant; a flavored app needs the variant task (`lint<Flavor>Debug`). If build files or `lint.xml` enable `NewerVersionAvailable` or set `checkAllWarnings`, Lint sends dependency coordinates to Maven Central: ask before running it.
-- No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either.
+- No Gradle wrapper or no Xcode: skip the command and list it as not checked. Never install either during an audit.
 - Prefer the platform's own tools (Android Lint, R8, Xcode's analyzer). Third-party tools (for example Periphery) may be suggested, never installed without the developer's approval.
 - Every finding cites evidence you actually read, as `file:line`. For a missing item, cite the file where it should be declared, or the expected path; if no file is the natural place, cite the entry screen or the manifest. For a binary asset, give the path only. Never invent a line number. No generic advice.
 - When a finding involves a secret, cite its location and mask the value.
