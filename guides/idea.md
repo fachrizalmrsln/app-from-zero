@@ -15,7 +15,7 @@ Ask one question per message, in everyday words, with your recommendation. Skip 
 5. Features that need a secret key (AI, some map or payment services): say the key cannot live inside the app, so a server is needed, with its running cost. Offer a first release without it.
 6. Before agreeing, warn about publishing. Read the official pages now and tell the user the current figures; if a page cannot be read, say "not checked":
    - Apple: https://developer.apple.com/programs/enroll/ (yearly fee, identity checks)
-   - Google: https://support.google.com/googleplay/android-developer/answer/6112435 (registration fee, identity checks, testing required of new personal accounts before release, which can take weeks; follow the page's link to it)
+   - Google: https://support.google.com/googleplay/android-developer/answer/6112435 (registration fee and accepted card types, government ID, a real Android phone to verify a new personal account, testing required before release, which can take weeks; follow the page's links). Ask whether the user has an Android phone.
    - Age limits, and anything this app's topic triggers (children, health, money, user-posted content): see `references/store-compliance.md`.
 7. Repeat the plan in a few plain lines and ask the user to say what the app will do, or correct you.
 8. Create the project folder if needed and save `APP_PLAN.md` at its root from the template, in the user's language. Keep the stage numbers and the status words as written.

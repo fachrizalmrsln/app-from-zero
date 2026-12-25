@@ -8,7 +8,7 @@
 
 ### 1. Check the tools
 
-Run these yourself; report in one plain sentence what is missing.
+Run these yourself; report in one plain sentence what is missing. Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
 
 | For | Command | Good result |
 |---|---|---|
@@ -23,7 +23,10 @@ Check free disk space (`df -h .`): these tools need tens of gigabytes. State the
 
 ### 2. Install what is missing
 
-- **Android:** recommend Android Studio from https://developer.android.com/studio (it includes a JDK and installs the SDK on first launch). Without it, you may install a JDK and the command-line tools after a clear yes: https://developer.android.com/build/jdks and https://developer.android.com/tools/agents/android-cli (`android sdk install`; the older `sdkmanager` is deprecated). The user accepts licences and types passwords.
+- **Git (macOS):** running `git` without it shows an install dialog, or run `xcode-select --install`; the user clicks Install.
+
+- **Android:** recommend Android Studio from https://developer.android.com/studio (it includes a JDK and installs the SDK on first launch). 
+- **Android without Studio:** you need a JDK (https://developer.android.com/build/jdks) and the Android CLI, downloaded first from https://developer.android.com/tools/agents/android-cli/download, then `android sdk install` (the older `sdkmanager` is deprecated; `android emulator` manages virtual phones). Before downloading, say the size shown (or that none is shown), and that the CLI sends usage data unless run with `--no-metrics` (use it). Get a clear yes for the download and the licences. The user accepts licences and types passwords.
 - **iOS:** the user installs Xcode from the App Store, opens it once, accepts the licence. A missing simulator: Xcode > Settings > Components > Get. If `xcodebuild` still points at Command Line Tools, the user runs `sudo xcode-select -s /Applications/Xcode.app`.
 
 ### 3. The user creates the project
@@ -38,26 +41,26 @@ Send the list, one screen at a time. Labels change between versions: if one does
 5. **Language**: Kotlin if asked. **Minimum API level**: you recommend one. **Finish**, then wait for the download and sync to end.
 
 **Xcode**
-1. Welcome window: New Project > **App** (or File > New > Project > iOS > App).
+1. Welcome window: New Project pop-up > **Choose Template** (or File > New > Project > Choose Template), then **iOS** > **App** > **Next**. Older Xcode: New Project > iOS > App. Do not pick App straight from the pop-up: it can skip the options below.
 2. **Product Name**: the app name. **Team**: the user's Apple Account, or leave empty for now.
 3. **Organization Identifier**: `com.<yourname>`. Interface **SwiftUI**, language **Swift**. If offered, include tests; no storage template unless the plan needs it.
 4. **Next**, choose the folder, **Create**.
 
-Move `APP_PLAN.md` into the project root if it is elsewhere.
+For both: the user saves the new project inside the folder that holds `APP_PLAN.md`. Then move `APP_PLAN.md` into the new project folder (the one with the Gradle files or `.xcodeproj`) and tell the user its full path: "Open this folder next time, so we continue where we stopped."
 
 ### 4. Git and secrets
 
-`git init` if there is no repository. Before the first commit, make `.gitignore` cover:
+`git init` if there is no repository. If `git config user.name` or `user.email` is empty, ask the user for them, say they are stored in the history, and set them for this repository only (no `--global`). Before the first commit, make `.gitignore` cover:
 
 - Android: `local.properties`, `.gradle/`, `build/`, `*.jks`, `*.keystore`, `keystore.properties`
 - iOS: `xcuserdata/`, `DerivedData/`, `build/`, `*.p8`, `*.p12`, `*.mobileprovision`, `Secrets.xcconfig`
-- Both: `.env*`, `.DS_Store`
+- Both: `.env*`, `.DS_Store`, `*.pem`, `*.key`, `*service-account*.json`
 
-Check `git status --short` for secrets, then commit. Do not push. Tell the user: "The history is only on this computer. A private online copy protects it; you decide."
+Xcode may already have committed. `git ls-files -ci --exclude-standard` lists tracked files that should be ignored: untrack them with `git rm -r --cached <path>` (the files stay on disk). Check `git status --short` for secrets before this and every later commit. Do not push. Tell the user: "The history is only on this computer. A private online copy protects it; you decide."
 
 ### 5. Run the empty app
 
-Use the commands in `guides/build.md`. Then tell the user: "Later we create a signing key, the thing that proves updates come from you. Losing it can block updates, so we will back it up."
+Use the commands in `guides/build.md`. Then tell the user: "Before release we create a key that proves updates come from you (on Android, the upload key). Losing it can delay or block updates, so we will back it up."
 
 ## When the machine cannot build
 

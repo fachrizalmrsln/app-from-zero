@@ -25,15 +25,17 @@ One feature at a time, in plan order.
 | A library that is not platform or first party (ask first) | `dependencies.md` |
 
 4. Write the smallest version that works. Add tests for risky logic. When saved data changes shape, migrate it; never wipe it. No secret keys in the app.
-5. Build and test.
-6. Run it and show the user. Tell them what to tap and what should happen.
-7. When they confirm: status `done`, update Data collected and Decisions, commit. Then the next feature.
+5. Build and test. Report how many tests ran; zero tests is not "tests pass".
+6. If the build succeeded, install and run it, and show the user. Tell them what to tap and what should happen.
+7. When they confirm: status `done`, update Data collected and Decisions, check `git status --short` for secrets, commit. Then the next feature.
 
 If something breaks and is not quickly fixed, offer to return to the last working commit. Say what will be lost and get a yes first; `git stash -u` keeps it.
 
 ## Commands
 
-Run from the project root. Replace `<...>` with names read from the project.
+Run from the project root. Replace `<...>` with names read from the project. Run install and launch only after the build succeeds.
+
+Windows/Linux (Android only): on Windows use `gradlew.bat`, `%LOCALAPPDATA%\Android\Sdk`, `adb.exe` and `emulator.exe`; on Linux the SDK is usually `~/Android/Sdk`.
 
 **Android** (if Java is missing, set `JAVA_HOME` to the JDK found in setup):
 
@@ -41,6 +43,8 @@ Run from the project root. Replace `<...>` with names read from the project.
 ./gradlew assembleDebug testDebugUnitTest lintDebug
 ~/Library/Android/sdk/emulator/emulator -list-avds
 ~/Library/Android/sdk/emulator/emulator -avd <avd>      # run in background
+~/Library/Android/sdk/platform-tools/adb wait-for-device
+~/Library/Android/sdk/platform-tools/adb shell getprop sys.boot_completed   # repeat until it prints 1
 ./gradlew installDebug
 ~/Library/Android/sdk/platform-tools/adb shell am start -n <applicationId>/<full.activity.ClassName>
 ~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > screen.png
@@ -55,12 +59,13 @@ xcodebuild -list
 xcrun simctl list devices available
 xcodebuild -scheme <scheme> -destination 'platform=iOS Simulator,name=<device>' -derivedDataPath build test
 xcrun simctl boot "<device>"
+open -a "Device Hub"     # Xcode 27+; older: open -a Simulator
 xcrun simctl install booted build/Build/Products/Debug-iphonesimulator/<App>.app
 xcrun simctl launch booted <bundle id>
 xcrun simctl io booted screenshot screen.png
 ```
 
-With no test target, use `build` instead of `test`. The user can also press Run in Xcode to watch it. Delete `screen.png` afterwards; do not commit it.
+With no test target, use `build` instead of `test`. `boot` alone shows no window: if none opens, the user presses Run in Xcode. Your screenshot does not count as the user seeing the app. Delete `screen.png` afterwards; do not commit it.
 
 ## Real phone
 
@@ -70,7 +75,7 @@ Ask for this before the first release, and earlier for camera, location or notif
 1. Settings > About phone: tap **Build number** seven times.
 2. Settings > Developer options: turn on **USB debugging**.
 3. Connect by cable; on the phone accept the "allow debugging" prompt.
-4. `adb devices` shows it; then `./gradlew installDebug`, or Run in Android Studio.
+4. `~/Library/Android/sdk/platform-tools/adb devices` shows it; then `./gradlew installDebug` (with an emulator also running, use `adb -d install <apk path>`), or Run in Android Studio.
 
 **iPhone:**
 1. Connect the phone, accept the trust prompt, and pick it as the run destination in Xcode (pair it if Xcode asks).
