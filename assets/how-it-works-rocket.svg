@@ -2,6 +2,7 @@
 <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a1b6b"/><stop offset="1" stop-color="#171040"/></linearGradient></defs>
 <style>.bob{animation:bob 3s ease-in-out infinite}.flame{animation:flame .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}.tw{animation:tw 2.6s ease-in-out infinite}.fly{animation:fly 12s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}@keyframes flame{to{transform:scaleY(1.3)}}@keyframes tw{50%{opacity:.25}}@keyframes fly{0%,8%{transform:translateX(0)}88%,100%{transform:translateX(752px)}}
+.ck{opacity:0;animation:12s step-end infinite}.c1{animation-name:c1}@keyframes c1{0%{opacity:0}1%,100%{opacity:1}}.c2{animation-name:c2}@keyframes c2{0%{opacity:0}32.8%,100%{opacity:1}}.c3{animation-name:c3}@keyframes c3{0%{opacity:0}43.3%,100%{opacity:1}}.c4{animation-name:c4}@keyframes c4{0%{opacity:0}52.7%,100%{opacity:1}}.c5{animation-name:c5}@keyframes c5{0%{opacity:0}63.2%,100%{opacity:1}}.c6{animation-name:c6}@keyframes c6{0%{opacity:0}88%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
 <rect x="0.5" y="0.5" width="879" height="487" rx="18" fill="url(#sky)" stroke="#4a3ca0" stroke-width="1"/>
 <text x="440" y="42" font-size="19" fill="#ffffff" font-weight="700" text-anchor="middle">You answer plain questions. The agent does the technical work.</text>
@@ -57,6 +58,12 @@
 <text x="665.6" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">5</text>
 <circle cx="816.0" cy="404" r="9" fill="#171040" stroke="#54d6ff" stroke-width="3"/>
 <text x="816.0" y="434" font-size="12" fill="#bdb5ea" font-weight="600" text-anchor="middle">6</text>
+<g class="ck c1" transform="translate(64.0 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="ck c2" transform="translate(214.4 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="ck c3" transform="translate(364.8 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="ck c4" transform="translate(515.2 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="ck c5" transform="translate(665.6 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g class="ck c6" transform="translate(816.0 404)"><circle r="10.5" fill="#54d6ff"/><path d="M-5 0 L-1.5 3.5 L5 -3.5" fill="none" stroke="#171040" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g>
 <g class="fly"><g transform="translate(64 404) rotate(90) scale(.34) translate(-122 -105)"><path d="M122 34 C150 58 154 104 142 138 H102 C90 104 94 58 122 34Z" fill="#fff"/><path d="M103 108 L80 146 L104 138Z M141 108 L164 146 L140 138Z" fill="#ff6b6b"/><circle cx="122" cy="86" r="15" fill="#54d6ff" stroke="#2a1b6b" stroke-width="6"/><g class="flame"><path d="M108 142 Q122 196 136 142Z" fill="#ffb33c"/><path d="M115 142 Q122 172 129 142Z" fill="#fff3b0"/></g></g></g>
 <text x="440" y="466" font-size="14" fill="#bdb5ea" font-weight="400" text-anchor="middle">Nothing is installed without your yes. It never publishes for you.</text>
 <path class="tw" style="animation-delay:-0.0s" d="M34 30 Q34 36 40 36 Q34 36 34 42 Q34 36 28 36 Q34 36 34 30Z" fill="#fff"/>
