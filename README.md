@@ -17,21 +17,26 @@ No mobile development experience needed.
 
 ## Quick start
 
-**Install** (needs [Node.js](https://nodejs.org) 22.20 or newer):
+No terminal commands needed. Open your coding agent (Claude Code, Codex, Gemini CLI, Copilot CLI or another agent that supports skills) and follow two steps.
 
-```bash
-npx skills add fachrizalmrsln/mobile-mentor -g
+**1. Install.** Paste this into the chat:
+
+```text
+Install this skill for yourself: https://github.com/fachrizalmrsln/mobile-mentor
+Copy the whole repository into your user skills folder.
 ```
 
-It asks which coding agents to install to. To update later: `npx skills update -g`. The installer is the open-source [skills CLI](https://github.com/vercel-labs/skills).
+If the agent asks for permission, allow it. Then close the agent and open it again.
 
-**Start:** open your agent in an empty folder and type your idea:
+**2. Start.** Open the agent in an empty folder and type your idea:
 
 ```text
 Use mobile-mentor. I want an app that helps me remember when to water my plants.
 ```
 
-Then answer its questions. "I don't know" is a fine answer. If your agent has slash commands for skills, `/mobile-mentor` followed by your idea is the surest way to start it.
+Then answer its questions. "I don't know" is a fine answer.
+
+To update later, paste: `Update the mobile-mentor skill.`
 
 ---
 
