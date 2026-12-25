@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.svg" width="180" alt="mobile-mentor logo: a rocket lifting off from a phone">
+<img src="assets/logo-rocket.svg" width="180" alt="mobile-mentor logo: a rocket lifting off from a phone">
 
 # mobile-mentor
 
@@ -10,7 +10,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-2a1b6b)
 ![Format](https://img.shields.io/badge/format-Agent%20Skill-ff6b6b)
 
-<img src="assets/hero.svg" width="880" alt="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology questions (2 of 3). One audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s. Bugs found were about the same.">
+<img src="assets/hero-rocket.svg" width="880" alt="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology questions (2 of 3). One audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s. Bugs found were about the same.">
 
 **Same bugs found. Easier to act on. Costs more per run.**
 
@@ -49,17 +49,17 @@ To update later, paste: `Update the mobile-mentor skill.`
 
 ## Numbers
 
-<img src="assets/numbers.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
+<img src="assets/numbers-rocket.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
 
 Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md).
 
 ## Before / after
 
-<img src="assets/before-after.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With mobile-mentor, it asks who the app is for and what bothers you most about recording expenses now.">
+<img src="assets/before-after-rocket.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With mobile-mentor, it asks who the app is for and what bothers you most about recording expenses now.">
 
 ## How it works
 
-<img src="assets/how-it-works.svg" width="880" alt="Six stages: idea, setup, build, check, release, maintain.">
+<img src="assets/how-it-works-rocket.svg" width="880" alt="Six stages: idea, setup, build, check, release, maintain.">
 
 It asks one question at a time, in your language, follows Material Design 3 on Android and Human Interface Guidelines on iPhone, and calls nothing done until it was built and seen running. To continue another day, open the same project folder: the agent reads `APP_PLAN.md` and carries on.
 
