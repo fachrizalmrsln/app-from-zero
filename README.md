@@ -30,7 +30,6 @@ Paste this into the chat:
 
 ```text
 Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.2.1
-Copy the whole repository, at tag v0.2.1, into your user skills folder.
 ```
 
 The agent may ask for permission. Allow downloading this repository and copying it into the skills folder; question anything else. Then close the agent, open it again and ask `Do you have the app-from-zero skill?`
