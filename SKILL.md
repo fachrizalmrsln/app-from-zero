@@ -19,7 +19,7 @@ First match wins:
 
 | Project | Do |
 |---|---|
-| `APP_PLAN.md` | Read it. A new request (bug, new feature, audit, release) wins over the stored stage; else continue the stage and current feature. No new interview. |
+| `APP_PLAN.md` | Read it. A new request (bug, new feature, audit, release) wins over the stored stage; else continue the stage and current feature. No new interview. Audit, bug, fix, optimize, shrink or harden: also read `references/audit.md` (sections 1 to 5) first. |
 | App code, no `APP_PLAN.md` | Read `references/audit.md` and run its section 1 first. Audit, bug, crash, fix, optimize, shrink or harden: its sections 1 to 5, the approval gate applies. New feature: build stage, without restructuring unasked. Release or update: that guide; code fixes still pass the gate. Ask "audit or continue?" only if the request does not say. |
 | No app code, no `APP_PLAN.md`, the user wants an app | Stage 1. Do not ask where the app is. |
 
