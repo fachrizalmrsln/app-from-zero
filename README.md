@@ -49,6 +49,8 @@ Make an empty folder, open your agent in it, and type your idea, for example:
 
 > Use mobile-mentor. I want an app that helps me remember when to water my plants.
 
+Other installed skills (for example a general brainstorming skill) can take over a plain sentence. In Claude Code, start with `/mobile-mentor` followed by your idea to be sure.
+
 Then answer its questions. "I don't know" is a fine answer; ask for a recommendation.
 
 ## What only you can do
