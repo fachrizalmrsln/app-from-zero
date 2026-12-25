@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="assets/logo-rocket.svg" width="180" alt="mobile-mentor logo: a rocket lifting off from a phone">
+<img src="assets/logo-rocket.svg" width="180" alt="app-from-zero logo: a rocket lifting off from a phone">
 
-# mobile-mentor
+# app-from-zero
 
 *You bring the idea. It brings the mobile know-how.*
 
@@ -22,7 +22,7 @@
 
 You have an app idea. Your coding agent can write the code. But it talks about Compose and Room, you do not know what those are, and when it says "finished" you cannot tell what is missing: secrets left in the code, text a screen reader cannot read, store rules that block your release.
 
-**mobile-mentor** is a folder of instructions your agent reads, so it leads in plain words, decides the technical matters and leaves the product decisions to you. It builds native Android and iPhone apps, and audits existing ones.
+**app-from-zero** is a folder of instructions your agent reads, so it leads in plain words, decides the technical matters and leaves the product decisions to you. It builds native Android and iPhone apps, and audits existing ones.
 
 ## Install
 
@@ -31,8 +31,8 @@ No terminal commands needed. Open your coding agent (Claude Code, Codex, Gemini 
 **1. Install.** Paste this into the chat:
 
 ```text
-Install this skill for yourself: https://github.com/fachrizalmrsln/mobile-mentor
-Copy the whole repository into your user skills folder.
+Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.1.0
+Copy the whole repository, at tag v0.1.0, into your user skills folder.
 ```
 
 If the agent asks for permission, allow it. Then close the agent and open it again.
@@ -40,12 +40,12 @@ If the agent asks for permission, allow it. Then close the agent and open it aga
 **2. Start.** Open the agent in an empty folder and type your idea:
 
 ```text
-Use mobile-mentor. I want an app that helps me remember when to water my plants.
+Use app-from-zero. I want an app that helps me remember when to water my plants.
 ```
 
 Then answer its questions. "I don't know" is a fine answer.
 
-To update later, paste: `Update the mobile-mentor skill.`
+To update later, paste: `Update the app-from-zero skill to its latest release.` Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## Numbers
 
@@ -55,7 +55,7 @@ Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Andr
 
 ## Before / after
 
-<img src="assets/before-after-rocket.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With mobile-mentor, it asks who the app is for and what bothers you most about recording expenses now.">
+<img src="assets/before-after-rocket.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With app-from-zero, it asks who the app is for and what bothers you most about recording expenses now.">
 
 ## How it works
 
@@ -68,11 +68,11 @@ It asks one question at a time, in your language, follows Material Design 3 on A
 Works on native Android (Kotlin or Java) and iOS (Swift or Objective-C). Open the repository and ask:
 
 ```text
-Use mobile-mentor to audit app size.
-Use mobile-mentor to check security on the Android app.
-Use mobile-mentor to check store compliance before I submit.
-Use mobile-mentor to write tests for the checkout calculation.
-Use mobile-mentor to audit all topics.
+Use app-from-zero to audit app size.
+Use app-from-zero to check security on the Android app.
+Use app-from-zero to check store compliance before I submit.
+Use app-from-zero to write tests for the checkout calculation.
+Use app-from-zero to audit all topics.
 ```
 
 Findings come with `file:line`, severity and a fix. The agent waits, then changes only the findings you approve by ID. New code you ask for is written directly.
@@ -139,7 +139,8 @@ No. It is a skill: instructions your coding agent reads.
 - If it cannot run the app (weak computer, no Mac), it says "built, not seen" or "written, not built", not "done".
 - It may run your build tools (Gradle, Android Lint, xcodebuild). These execute the project's build scripts and write build output.
 - It does not measure speed or app size on a device, and it is not a penetration test.
-- Store compliance and privacy drafts are not legal advice. The agent reads the current Apple and Google pages; without web access it says the rules were not checked.
+- It warns about copyright, trademarks, licences and personal data law. It cannot confirm that a name or asset is free to use.
+- Store compliance, legal checks and privacy drafts are not legal advice. The agent reads the current Apple and Google pages; without web access it says the rules were not checked.
 - "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
 - The idea-to-store journey has not been tried end to end. The audit was tried once on a real app, as a static audit; the build commands in `references/` have still not been run, and search patterns added since were checked only on sample strings.
 - Third-party tools and libraries may be suggested, never added without your approval.

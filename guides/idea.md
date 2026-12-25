@@ -21,8 +21,9 @@ Ask one question per message, in everyday words, with your recommendation. Skip 
    - Health or medicine app: read "Health and medicine apps" in `references/store-compliance.md` and say what it changes before agreeing.
    - A reminder or alarm that matters (medicine, safety): the phone can mute or delay it, and an iPhone install from a free Apple Account stops opening after 7 days. Say so now.
    - The user will not pay: publishing in a store is not possible without the fee. The free option is the app on their own phone. Android: installed from this computer; to give it to others, check https://developer.android.com/developer-verification. iPhone: a free Apple Account, the install expires after 7 days and must be redone from Xcode (https://developer.apple.com/help/account/basics/about-your-developer-account/). Record the choice under Decisions.
-7. Repeat the plan in a few plain lines and ask the user to say what the app will do, or correct you.
-8. Create the project folder if needed and save `APP_PLAN.md` at its root from the template. Keep headings, field names, stage numbers and status words in English as written; write the content in the user's language.
+7. Read `references/legal.md`. Say in plain words what applies to this app (a name or content that belongs to someone else, personal data, users' posts), and ask where the users are.
+8. Repeat the plan in a few plain lines and ask the user to say what the app will do, or correct you.
+9. Create the project folder if needed and save `APP_PLAN.md` at its root from the template. Keep headings, field names, stage numbers and status words in English as written; write the content in the user's language.
 
 ### `APP_PLAN.md` template
 

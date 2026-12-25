@@ -42,6 +42,7 @@ Set the version the user sees and a build number never uploaded before (`version
 
 ### 6. Privacy policy and forms
 
+- Run `references/legal.md` on the app: name and icon, origin of every asset (`ASSETS.md`), library attribution, personal data law. List what is unknown as "not checked".
 - Draft the policy from "Data collected" and from the SDKs and network calls in the code: what, why, who receives it, how long, how to delete, contact. The user checks it and publishes it at a public web address (a web page, not a PDF). Suggest a free static host (for example GitHub Pages); the user creates the account and publishes. Add the link in the app too.
 - Google: Monitor and improve > Policy and programs > App content (privacy policy, Data safety, ads, sign-in details, target audience, content rating, permissions).
 - Apple: App Privacy (policy URL and data answers) and App Information > Age Ratings.

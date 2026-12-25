@@ -1,4 +1,6 @@
-# mobile-mentor: with and without the skill
+# app-from-zero: with and without the skill
+
+The skill was named `mobile-mentor` when this was run; the commands below keep that name.
 
 The sample app, answer key and raw logs are not published, so these numbers cannot be reproduced from this repository.
 
