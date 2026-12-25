@@ -29,8 +29,8 @@ You type no terminal commands: you paste a sentence, and the agent does the copy
 Paste this into the chat:
 
 ```text
-Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.2.0
-Copy the whole repository, at tag v0.2.0, into your user skills folder.
+Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.2.1
+Copy the whole repository, at tag v0.2.1, into your user skills folder.
 ```
 
 The agent may ask for permission. Allow downloading this repository and copying it into the skills folder; question anything else. Then close the agent, open it again and ask `Do you have the app-from-zero skill?`
@@ -38,7 +38,7 @@ The agent may ask for permission. Allow downloading this repository and copying 
 <details>
 <summary>Install by hand, update or remove</summary>
 
-- **By hand (Claude Code):** `git clone --branch v0.2.0 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
+- **By hand (Claude Code):** `git clone --branch v0.2.1 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
 - **Update:** paste `Update the app-from-zero skill to its latest release.` Changes are in [CHANGELOG.md](CHANGELOG.md).
 - **Remove:** delete the `app-from-zero` folder from your skills folder. Your app projects are not touched.
 
@@ -194,7 +194,7 @@ No. It is a skill: instructions your coding agent reads.
 - It warns about copyright, trademarks, licences and personal data law. It cannot confirm that a name or asset is free to use.
 - Store compliance, legal checks and privacy drafts are not legal advice. The agent reads the current Apple and Google pages; without web access it says the rules were not checked.
 - "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
-- The idea-to-store journey has not been tried end to end. The audit was tried once on a real app, as a static audit; the build commands in `references/` have still not been run, and search patterns added since were checked only on sample strings.
+- The idea-to-store journey has not been tried end to end. In one trial with an AI playing the beginner, on a Mac with the Android tools already installed, a small Android app was built and ran on an emulator; no iOS app has been built this way. The audit was tried once on a real app, as a static audit; the build commands in `references/` have still not been run, and search patterns added since were checked only on sample strings.
 - Third-party tools and libraries may be suggested, never added without your approval.
 - The benchmark is small: 3 runs per cell, one model, a sample app written by the tester, single turn, nothing built or run.
 
