@@ -30,7 +30,7 @@ Load one stage guide at a time:
 | 1. Idea | `guides/idea.md` |
 | 2. Setup | `guides/setup.md` |
 | 3. Build | `guides/build.md` |
-| 4. Check | no guide, `APP_PLAN.md` projects only: sections 1 to 5. A named topic stays that topic; else "audit all" without asking (replaces the topic list in section 2). Add one plain sentence per finding on what happens to the user, and ask "fix these?" instead of the ID question in section 4. When no Critical or High finding is open (fixed or accepted by the user), set Stage to 5. |
+| 4. Check | no guide, `APP_PLAN.md` projects only: sections 1 to 5. A named topic stays that topic; else "audit all" without asking (replaces the topic list in section 2). Add one plain sentence per finding on what happens to the user, and ask "fix these?" instead of the ID question in section 4. Set Stage to 5 only after an "audit all" (not a single topic) leaves no Critical or High finding open: each is fixed and verified, or accepted by the user. |
 | 5. Release | `guides/release.md` |
 | 6. Maintain | `guides/maintain.md` |
 
@@ -87,7 +87,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
 - "Audit all", or two or more topics, on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
 - Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
-- If the request is vague ("check my app"), or reports a bug without describing it, run "audit all" without asking, then ask what happens when it fails.
+- If the request is vague ("check my app"), or reports a bug without describing it, run "audit all" without asking; for a bug, then ask what happens.
 - When building a feature that animates, load `references/animation.md` before writing the code; when asked to write tests, load `references/testing.md` first. Report-and-wait does not apply to new code the developer asked for.
 - Report only what was asked; mention other problems you noticed in one line.
 - A "ready to submit" answer must say security and stability were not audited, and offer them.

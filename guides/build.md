@@ -10,7 +10,7 @@ One feature at a time, in plan order.
 
 1. Set Current feature and status `building`. (No `APP_PLAN.md`, an existing app: skip all plan updates in this guide.)
 2. Load `guides/design-android.md` or `guides/design-ios.md`. Sketch the screens as simple text, including the empty, loading, error and offline states that can actually happen. Get a yes.
-   - Before the first feature, delete the template's sample screen and sample tests.
+   - Only in a project you created in setup, before its first feature: delete the template's sample screen and sample tests. Never in an existing app.
 3. Load the topic files that match, before writing code:
 
 | The feature has | Read in `references/` |

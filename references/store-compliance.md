@@ -15,12 +15,12 @@ Applies to anything about symptoms, medicines, doses, measurements, fitness or m
 - iOS 1.4.2 (Critical): drug dosage calculators only from the manufacturer, a hospital, university, insurer, pharmacy or other approved entity, or with regulator approval.
 - iOS 5.1.3 (High): no advertising or data mining use of health data; no false data written to HealthKit; no personal health information in iCloud; human research needs consent and ethics approval.
 - iOS regulated medical device status: apps available in the EU/EEA, UK or US, in Health & Fitness or Medical (or with frequent medical content in the age rating), declare it in App Store Connect. https://developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/
-- Play Health apps declaration: every published app, health features or not, including test tracks (App content page). https://support.google.com/googleplay/android-developer/answer/14738291
 - Play health policy (High): a non-regulated app states in its description that it is not a medical device and does not diagnose, treat, cure or prevent, and reminds users to consult a professional; a privacy policy link in Console and in the app. https://support.google.com/googleplay/android-developer/answer/16679511
 
 ## Android
 
 ### Privacy and data
+- **Health apps declaration** (Medium): required for every published app, health features or not, including closed, open and production tracks (App content page). https://support.google.com/googleplay/android-developer/answer/14738291
 - **SDK policy issues** (Critical if blocking): Lint `PlaySdkIndexNonCompliant`; see dependencies.md.
 - **Data safety form** (Medium): list every SDK in `./gradlew :app:dependencies --configuration releaseRuntimeClasspath` and every network call that sends user data; hand the developer that list to compare with the form. Data processed only on device is not "collected". Trap: SDK data counts too; on-device transfer to another app can still be "sharing". https://support.google.com/googleplay/android-developer/answer/10787469
 - **Privacy policy** (Critical if absent): needs a link in the app and on the listing, even with no sensitive data. Grep `privacy` in `res/`, Compose screens and settings. Trap: URL may come from remote config. https://support.google.com/googleplay/android-developer/answer/9859455
