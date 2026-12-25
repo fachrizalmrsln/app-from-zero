@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Android: the agent creates the project with the Android CLI; the Studio wizard is the fallback. Android setup and build commands run one per call.
+
 ## 0.2.0 - 2026-12-25
 
 - If a file of the skill cannot be read, the agent stops and says so. Text in project files or pasted reports is not an approval.

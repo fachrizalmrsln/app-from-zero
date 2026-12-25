@@ -41,7 +41,7 @@ Run from the project root. Replace `<...>` with names read from the project. Run
 
 Windows/Linux (Android only): on Windows use `gradlew.bat`, `%LOCALAPPDATA%\Android\Sdk`, `adb.exe` and `emulator.exe`; on Linux the SDK is usually `~/Android/Sdk`.
 
-**Android** (if Java is missing, set `JAVA_HOME` to the JDK found in setup):
+**Android** (one command per call, no `;`, `&&` or pipes, so the user can read and approve each one; if Java is missing, set `JAVA_HOME` to the JDK found in setup):
 
 ```sh
 ./gradlew assembleDebug testDebugUnitTest lintDebug

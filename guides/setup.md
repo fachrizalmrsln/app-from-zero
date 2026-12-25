@@ -8,12 +8,13 @@
 
 ### 1. Check the tools
 
-Run these yourself; report in one plain sentence what is missing. Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
+Run these yourself; report in one plain sentence what is missing. For Android, run one command per call (no `;`, `&&` or pipes), so the user can read and approve each one. Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
 
 | For | Command | Good result |
 |---|---|---|
 | Both | `git --version` | a version |
 | Android | `ls "/Applications/Android Studio.app"` (macOS) | found |
+| Android | `command -v android` (Windows: `where android`) | a path: the Android CLI |
 | Android | `echo "$ANDROID_HOME"; ls ~/Library/Android/sdk` (macOS default) | `platform-tools`, `platforms`, `emulator` |
 | Android | `java -version`, or `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" -version` | a version that meets the Android Gradle plugin's requirement |
 | iOS | `xcodebuild -version` | an Xcode version, not "requires Xcode" |
@@ -25,13 +26,15 @@ Check free disk space (`df -h .`): these tools need tens of gigabytes. State the
 
 - **Git (macOS):** running `git` without it shows an install dialog, or run `xcode-select --install`; the user clicks Install.
 - **Android:** recommend Android Studio from https://developer.android.com/studio (it includes a JDK and installs the SDK on first launch).
-- With Studio installed, you may also use the Android CLI below, after a yes.
+- **Android CLI:** the main way to create the project (step 3), with or without Studio. If it is missing, offer to download it from https://developer.android.com/tools/agents/android-cli/download: say the size shown (or that none is shown) and get a yes.
 - **Android without Studio:** you need a JDK (https://developer.android.com/build/jdks) and the Android CLI, downloaded first from https://developer.android.com/tools/agents/android-cli/download, then `android --no-metrics sdk install platform-tools emulator platforms/android-<api> build-tools/<version>`, with names taken from `android --no-metrics sdk list --all` (the older `sdkmanager` is deprecated). Before downloading, say the size shown (or that none is shown), and that the CLI sends usage data unless run with `--no-metrics` (use it). Get a clear yes for the download and the licences. The user accepts licences and types passwords.
 - **iOS:** the user installs Xcode from the App Store, opens it once, accepts the licence. A missing simulator: Xcode > Settings > Components > Get. If `xcodebuild` still points at Command Line Tools, the user runs `sudo xcode-select -s /Applications/Xcode.app`.
 
-### 3. The user creates the project
+### 3. Create the project
 
-Send the list, one screen at a time. Labels change between versions: if one does not match, ask for a screenshot.
+Android: you create it with the CLI; do not send the user to the Android Studio wizard. iOS: the user creates it in Xcode.
+
+For the Studio and Xcode lists, send one screen at a time. Labels change between versions: if one does not match, ask for a screenshot.
 
 **Android with the CLI** (you run it, into an empty folder): `android --no-metrics create --name="<App name>" --application-id=com.<yourname>.<app> --namespace=com.<yourname>.<app> -o <new folder>` makes the empty Compose app (https://developer.android.com/tools/agents/android-cli/commands/create). Keep the template's minimum API level.
 
@@ -39,7 +42,7 @@ Send the list, one screen at a time. Labels change between versions: if one does
 - If your version has no `--application-id` or `--namespace` (`android create -h`), create without them, then before the first commit replace `com.example.<name>` with `com.<yourname>.<app>` in `namespace`, `applicationId`, the source folders and the `package` and `import` lines.
 - Either way, `grep -rn 'com\.example' <new folder> --exclude-dir=build` must print nothing.
 
-**Android Studio**
+**Android Studio** (only if the CLI cannot be used: the user says no to it, or it fails)
 1. Welcome screen: **New Project** (or File > New > New Project).
 2. Phone and Tablet: **Empty Activity** (the Compose one). **Next**.
 3. **Name**: the app name. **Package name**: `com.<yourname>.<app>`, lowercase. It cannot change after publishing.
@@ -52,7 +55,7 @@ Send the list, one screen at a time. Labels change between versions: if one does
 3. **Organization Identifier**: `com.<yourname>`. Check the **Bundle Identifier** shown below it: it cannot change after the first upload. Interface **SwiftUI**, language **Swift**. If offered, include tests; no storage template unless the plan needs it.
 4. **Next**, choose the folder, **Create**.
 
-For both: the user saves the new project inside the folder that holds `APP_PLAN.md`. Then move `APP_PLAN.md` into the new project folder (the one with the Gradle files or `.xcodeproj`) and tell the user its full path: "Open this folder next time, so we continue where we stopped."
+For both: the new project goes inside the folder that holds `APP_PLAN.md`. Then move `APP_PLAN.md` into the new project folder (the one with the Gradle files or `.xcodeproj`) and tell the user its full path: "Open this folder next time, so we continue where we stopped."
 
 Second platform later ("Android first, iOS later" or the reverse): create it in an `ios/` or `android/` folder inside that folder, with the same `APP_PLAN.md` and Git history.
 

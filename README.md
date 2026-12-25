@@ -166,7 +166,7 @@ The agent prepares these and tells you where to click, but they are yours:
 
 - Accept licences and type passwords. Never paste a password or key into the chat.
 - Install Xcode from the App Store (iPhone apps).
-- Click through the new-project screens in Android Studio or Xcode. (Without Android Studio, the agent can create the Android project for you.)
+- For iPhone, click through the new-project screens in Xcode. The agent creates the Android project for you.
 - Look at the running app and say whether it does what you meant.
 - Connect your phone and switch on developer mode.
 - Create the Apple or Google developer account, pay its fee and pass identity checks. This can take weeks on Google, so read the warning at the idea stage.
