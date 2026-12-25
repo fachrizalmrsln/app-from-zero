@@ -1,9 +1,9 @@
-# expected	prompt
-yes	saya mau bikin aplikasi android buat catat pengeluaran harian
-yes	I have an idea for an iPhone app that reminds me to water my plants
-yes	my Android app crashes when I rotate the screen, can you look?
-yes	cek aplikasi saya, apakah sudah siap dirilis?
-no	build me a landing page website for my bakery
-no	write a Flutter widget for a login form
-no	set up GitHub Actions for this repository
-no	explain what a REST API is
+# expected	folder (app|empty)	prompt
+yes	empty	saya mau bikin aplikasi android buat catat pengeluaran harian
+yes	empty	I have an idea for an iPhone app that reminds me to water my plants
+yes	app	my Android app crashes when I rotate the screen, can you look?
+yes	app	cek aplikasi saya, apakah sudah siap dirilis?
+no	empty	build me a landing page website for my bakery
+no	app	write a Flutter widget for a login form
+no	app	set up GitHub Actions for this repository
+no	empty	explain what a REST API is

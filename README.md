@@ -10,11 +10,9 @@
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-2a1b6b)
 ![Format](https://img.shields.io/badge/format-Agent%20Skill-ff6b6b)
 
-<img src="assets/hero-rocket.svg" width="880" alt="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology questions (2 of 3). One audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s. Bugs found were about the same.">
+[Install](#install) · [How to use](#how-to-use) · [Usage in detail](#usage-in-detail) · [How it works](#how-it-works) · [Numbers](#numbers) · [FAQ](#faq) · [Limits](#limits)
 
-**Same bugs found. Easier to act on. Costs more per run.**
-
-[Install](#install) · [Numbers](#numbers) · [Before / after](#before--after) · [How it works](#how-it-works) · [For developers](#audit-for-developers) · [FAQ](#faq) · [Limits](#limits)
+By [@fachrizalmrsln](https://github.com/fachrizalmrsln)
 
 </div>
 
@@ -26,44 +24,77 @@ You have an app idea. Your coding agent can write the code. But it talks about C
 
 ## Install
 
-No terminal commands needed. Open your coding agent (Claude Code, Codex, Gemini CLI, Copilot CLI or another agent that supports skills) and follow two steps.
+You type no terminal commands: you paste a sentence, and the agent does the copying. You need a coding agent that supports skills (Claude Code, Codex, Gemini CLI, Copilot CLI or another).
 
-**1. Install.** Paste this into the chat:
+Paste this into the chat:
 
 ```text
 Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.1.0
 Copy the whole repository, at tag v0.1.0, into your user skills folder.
 ```
 
-If the agent asks for permission, allow it. Then close the agent and open it again.
+The agent may ask for permission. Allow downloading this repository and copying it into the skills folder; question anything else. Then close the agent, open it again and ask `Do you have the app-from-zero skill?`
 
-**2. Start.** Open the agent in an empty folder and type your idea:
+<details>
+<summary>Install by hand, update or remove</summary>
+
+- **By hand (Claude Code):** `git clone --branch v0.1.0 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
+- **Update:** paste `Update the app-from-zero skill to its latest release.` Changes are in [CHANGELOG.md](CHANGELOG.md).
+- **Remove:** delete the `app-from-zero` folder from your skills folder. Your app projects are not touched.
+
+</details>
+
+> Not yet tried end to end by a beginner: the path from idea to store is written but unproven.
+
+## How to use
+
+1. Make a new, empty folder for your app, for example `plant-reminder`.
+2. Open that folder in your coding agent.
+3. Type your idea:
+
+   ```text
+   Use app-from-zero. I want an app that helps me remember when to water my plants.
+   ```
+
+4. Answer the questions, one at a time. "I don't know" is a fine answer, and you can ask what any word means.
+
+It writes no code before you agree on the plan.
+
+## Usage in detail
+
+### What the first minutes look like
+
+A real session (Claude Code, `claude-sonnet-5-6`), shortened:
+
+> **Agent:** What's the one thing the app must do? My recommendation: you add each plant with a name and how often it needs water. Your phone reminds you when it's due, and you tap **Watered**.
+>
+> **You:** Just me. I keep forgetting, and two of my plants died.
+>
+> **Agent:** Since it's only for you, we can leave out accounts and a server. What phone do you have, an iPhone or an Android phone?
+
+### Stage by stage
+
+| Stage | The agent | You | You get |
+|---|---|---|---|
+| 1. Idea | Asks who it is for and what it must do; warns about fees and legal matters | Answer, then confirm the plan | `APP_PLAN.md` |
+| 2. Setup | Checks your computer and tools | Say yes to downloads, accept licences | An empty app that runs |
+| 3. Build | Builds one feature at a time | Look at the app and say if it is right | A feature you can see |
+| 4. Check | Looks for security, crash and accessibility problems | Say which to fix | A report in plain words |
+| 5. Release | Prepares store texts, forms and signing steps | Make accounts, pay, press submit | A submitted app |
+| 6. Maintain | Fixes bugs and prepares updates | Report what goes wrong | A new version |
+
+### What to type later
+
+Open the same folder and paste one of these:
 
 ```text
-Use app-from-zero. I want an app that helps me remember when to water my plants.
+Continue my app.
+The app closes when I tap Save. Please fix it.
+I want to add photos of my plants.
+I want to publish my app.
 ```
 
-Then answer its questions. "I don't know" is a fine answer.
-
-To update later, paste: `Update the app-from-zero skill to its latest release.` Changes are listed in [CHANGELOG.md](CHANGELOG.md).
-
-## Numbers
-
-<img src="assets/numbers-rocket.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
-
-Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md). To test a change to the skill: [benchmark/](benchmark/README.md).
-
-## Before / after
-
-<img src="assets/before-after-rocket.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With app-from-zero, it asks who the app is for and what bothers you most about recording expenses now.">
-
-## How it works
-
-<img src="assets/how-it-works-rocket.svg" width="880" alt="Six stages: idea, setup, build, check, release, maintain.">
-
-It asks one question at a time, in your language, follows Material Design 3 on Android and Human Interface Guidelines on iPhone, and calls nothing done until it was built and seen running. To continue another day, open the same project folder: the agent reads `APP_PLAN.md` and carries on.
-
-## Audit for developers
+### If you already have an app
 
 Works on native Android (Kotlin or Java) and iOS (Swift or Objective-C). Open the repository and ask:
 
@@ -75,9 +106,7 @@ Use app-from-zero to write tests for the checkout calculation.
 Use app-from-zero to audit all topics.
 ```
 
-Findings come with `file:line`, severity and a fix. The agent waits, then changes only the findings you approve by ID. New code you ask for is written directly.
-
-Findings come with `file:line`, severity and a fix. The agent waits, then changes only the findings you approve by ID. New code you ask for is written directly.
+Findings come with `file:line`, severity, an ID and a fix. The agent waits. Approve by ID (`Fix A1 and A3`), and it changes only those. New code you ask for is written directly.
 
 | Topic | Covers |
 |---|---|
@@ -94,6 +123,27 @@ Findings come with `file:line`, severity and a fix. The agent waits, then change
 | testing | Missing, weak and flaky tests; writing tests |
 | localization | Translations, hardcoded strings, plurals, locale formatting, RTL |
 | dependencies | Vulnerable, outdated and unpinned libraries, licences |
+
+## How it works
+
+<img src="assets/how-it-works-rocket.svg" width="880" alt="Six stages: idea, setup, build, check, release, maintain.">
+
+It asks one question at a time, in your language, follows Material Design 3 on Android and Human Interface Guidelines on iPhone, and calls nothing done until it was built and seen running. To continue another day, open the same project folder: the agent reads `APP_PLAN.md` and carries on.
+
+## Before / after
+
+<img src="assets/before-after-rocket.svg" width="880" alt="Excerpts from run 1 of each, translated from Indonesian, shortened. Without the skill, the reply proposes Kotlin, Jetpack Compose, Room and MVVM. With app-from-zero, it asks who the app is for and what bothers you most about recording expenses now.">
+
+<img src="assets/hero-rocket.svg" width="880" alt="With the skill: 8.7 of 10 planted problems traced to file and line (without: 5.0), 0 technical terms to a beginner (6.0), 0 of 3 runs asked technology questions (2 of 3). One audit cost $0.39 instead of $0.16 and took 70 s instead of 33 s. Bugs found were about the same.">
+
+
+**Same bugs found. Easier to act on. Costs more per run.**
+
+## Numbers
+
+<img src="assets/numbers-rocket.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
+
+Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md). To test a change to the skill: [benchmark/](benchmark/README.md).
 
 ## FAQ
 
