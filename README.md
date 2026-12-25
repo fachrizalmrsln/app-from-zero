@@ -26,7 +26,7 @@ It decides the technical matters and tells you why in one line. You decide what 
 
 ## Install
 
-Copy the **whole folder**. `SKILL.md` alone does not work: it needs `guides/` and `references/`. Type the command in your terminal (on a Mac, the Terminal app), or ask your agent to run it. On Windows, `~` means your user folder; use PowerShell.
+Copy the **whole folder**. `SKILL.md` alone does not work: it needs `guides/` and `references/`. Type the command in your terminal (on a Mac, the Terminal app), or ask your agent to run it. On Windows, use PowerShell and replace `~` with `$HOME`.
 
 You need git. Pick the line for your agent:
 
