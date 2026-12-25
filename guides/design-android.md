@@ -30,6 +30,8 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 
 **Layout**
 - [ ] Screen is built on `Scaffold` with `topBar`, `bottomBar`, `floatingActionButton`, and the content applies its `innerPadding`.
+- [ ] No orientation or resizability lock (ignored on large screens when targeting Android 16). Every screen scrolls, keeps its input and position through rotation and resize (`rememberSaveable`, `ViewModel`), and limits content width on large screens (`Modifier.widthIn(max = ...)`).
+- [ ] Launch screen uses the `core-splashscreen` library (`installSplashScreen()`); no extra splash Activity.
 - [ ] `enableEdgeToEdge()` in `onCreate`; nothing tappable hides under system bars or the cutout (`WindowInsets.safeDrawing`). No drag targets in system gesture areas (`WindowInsets.safeGestures`).
 
 **Type, color, icons**
@@ -46,7 +48,8 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 - [ ] `TextField` or `OutlinedTextField` with a `label`; new code uses the state-based form (`rememberTextFieldState`).
 - [ ] `KeyboardOptions` sets `keyboardType` and `imeAction`; `onKeyboardAction` submits on the last field.
 - [ ] Login and profile fields set the `contentType` semantics for Autofill.
-- [ ] Activity has `android:windowSoftInputMode="adjustResize"` and the form uses `imePadding()`, so the keyboard does not cover the field or the button.
+- [ ] Passwords use `SecureTextField` or `OutlinedSecureTextField`, never a plain `TextField`.
+- [ ] Activity has `android:windowSoftInputMode="adjustResize"`, so the keyboard does not cover the field or the button. The form `Column` uses `Modifier.padding(innerPadding).consumeWindowInsets(innerPadding).imePadding().verticalScroll(rememberScrollState())`; without `consumeWindowInsets` the bottom padding counts twice.
 - [ ] A field error sets `isError` and explains the fix in `supportingText`.
 
 **Dialogs, sheets, feedback**
@@ -59,6 +62,8 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 - [ ] Loading: `CircularProgressIndicator` or `LinearProgressIndicator`; determinate when progress is known. Pull to refresh: `PullToRefreshBox`.
 - [ ] Error: what failed in plain words, next to the problem, with a retry. No codes or stack traces.
 - [ ] Offline: saved data stays readable and the screen says it is offline.
+- [ ] Permission is asked when the user taps the feature that needs it, not at launch. If `shouldShowRequestPermissionRationale` is true, explain why first.
+- [ ] Permission denied: the app keeps working, says what is unavailable and offers Settings (`Settings.ACTION_APPLICATION_DETAILS_SETTINGS`).
 - [ ] Text comes from `stringResource`; counts use plural resources.
 
 **Do not copy from iOS**
@@ -72,6 +77,10 @@ Read when it matters; if a page cannot be read, report "not checked".
 - Compose Material 3 theming: https://developer.android.com/develop/ui/compose/designsystems/material3
 - Navigation patterns: https://developer.android.com/design/ui/mobile/guides/layout-and-content/layout-and-nav-patterns
 - Adaptive navigation: https://developer.android.com/develop/ui/compose/layouts/adaptive/build-adaptive-navigation
+- Orientation and resizability: https://developer.android.com/develop/ui/compose/layouts/adaptive/app-orientation-aspect-ratio-resizability
+- Saving UI state: https://developer.android.com/develop/ui/compose/state-saving
+- Permissions: https://developer.android.com/training/permissions/requesting
+- Splash screen: https://developer.android.com/develop/ui/views/launch/splash-screen
 - Predictive back: https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture
 - Edge to edge: https://developer.android.com/develop/ui/compose/system/setup-e2e
 - Window insets: https://developer.android.com/develop/ui/compose/system/insets

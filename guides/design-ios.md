@@ -24,7 +24,7 @@ Notes (large title)         (+)   Empty:   "No Notes" [Add Note]
 Accessibility (labels, hit targets, Dynamic Type, contrast): `references/accessibility.md`. Motion: `references/animation.md`. Translatable text: `references/localization.md`.
 
 **Navigation and gestures**
-- [ ] Top-level sections: `TabView` with `Tab` (iOS 18+). Few tabs, single-word labels, no overflow "More" tab.
+- [ ] Top-level sections: `TabView` with `Tab` (iOS 18+; `.tabItem` in a fallback for older versions). Few tabs, single-word labels, no overflow "More" tab.
 - [ ] Tabs only navigate, never perform an action, and are never hidden or disabled. An empty tab explains itself.
 - [ ] Drill-down: `NavigationStack` with `NavigationLink`. Wide layouts with a list and detail: `NavigationSplitView`.
 - [ ] The standard Back button and swipe back are kept. No custom gesture conflicts with system edge gestures or is the only way to do something.
@@ -32,6 +32,8 @@ Accessibility (labels, hit targets, Dynamic Type, contrast): `references/accessi
 
 **Layout and Liquid Glass**
 - [ ] Controls stay inside the safe area. `ignoresSafeArea` only for backgrounds and media.
+- [ ] The iPhone layout also works on iPad and in resized windows: it scrolls, nothing is stretched or cut off, and input survives a size change.
+- [ ] The launch screen looks nearly the same as the first screen, in both appearances, with no text or branding.
 - [ ] A custom bottom control uses `safeAreaInset` (`safeAreaBar` on iOS 26+), not a fixed padding.
 - [ ] Bars and sheets have no custom background that fights the system material.
 - [ ] Custom glass (`glassEffect`, `GlassEffectContainer`, iOS 26+) is rare, only on important controls, never on rows or page content.
@@ -58,13 +60,15 @@ Accessibility (labels, hit targets, Dynamic Type, contrast): `references/accessi
 - [ ] Sheet buttons use `.cancellationAction` and `.confirmationAction`; Done never appears without Cancel or Back.
 - [ ] Unsaved changes: `interactiveDismissDisabled` plus a `confirmationDialog` before discarding.
 - [ ] Choices about something the user just did: `confirmationDialog`. Unexpected critical information: `alert`, used sparingly and not at launch.
-- [ ] Destructive buttons use `role: .destructive` with a verb title, plus Cancel.
+- [ ] `role: .destructive` marks a destructive action the person did not deliberately choose, and destructive choices in a `confirmationDialog`. A destructive button is never the primary one. Verb titles, plus Cancel.
 
 **States and wording**
 - [ ] Empty: `ContentUnavailableView` (iOS 17+) with the next step.
 - [ ] Loading: show the screen at once, then `ProgressView`; determinate when progress is known. Refresh: `.refreshable`.
 - [ ] Error: plain words and a retry, no "Oops", no codes.
 - [ ] Offline: show saved data with a quiet label rather than an alert.
+- [ ] Permission is asked when the person uses the feature that needs it, not at launch. The usage description string states the specific use.
+- [ ] Permission denied: the app keeps working, says what is unavailable and links to Settings (`UIApplication.openSettingsURLString`).
 - [ ] Buttons are verbs ("Send"); say "tap", not "click"; one capitalization style per element type.
 
 **Do not copy from Android**
@@ -78,5 +82,6 @@ Read when it matters; if a page cannot be read, report "not checked". Base for g
 - Look: [materials](https://developer.apple.com/design/human-interface-guidelines/materials), [typography](https://developer.apple.com/design/human-interface-guidelines/typography), [color](https://developer.apple.com/design/human-interface-guidelines/color), [dark mode](https://developer.apple.com/design/human-interface-guidelines/dark-mode), [SF Symbols](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), [buttons](https://developer.apple.com/design/human-interface-guidelines/buttons)
 - Input and dialogs: [entering data](https://developer.apple.com/design/human-interface-guidelines/entering-data), [virtual keyboards](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards), [sheets](https://developer.apple.com/design/human-interface-guidelines/sheets), [alerts](https://developer.apple.com/design/human-interface-guidelines/alerts), [action sheets](https://developer.apple.com/design/human-interface-guidelines/action-sheets)
 - States and words: [loading](https://developer.apple.com/design/human-interface-guidelines/loading), [feedback](https://developer.apple.com/design/human-interface-guidelines/feedback), [writing](https://developer.apple.com/design/human-interface-guidelines/writing)
+- Launch and permissions: [launching](https://developer.apple.com/design/human-interface-guidelines/launching), [privacy](https://developer.apple.com/design/human-interface-guidelines/privacy), [protected resources](https://developer.apple.com/documentation/uikit/requesting-access-to-protected-resources), [Settings link](https://developer.apple.com/documentation/uikit/uiapplication/opensettingsurlstring)
 - Liquid Glass adoption: https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass
 - SwiftUI API and minimum iOS: https://developer.apple.com/documentation/swiftui
