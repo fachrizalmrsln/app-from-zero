@@ -43,6 +43,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 | localization | `references/localization.md` | translations, hardcoded strings, locale formatting, RTL |
 | dependencies | `references/dependencies.md` | vulnerable, outdated, deprecated, duplicated or unpinned libraries, licences |
 
+- A store-compliance audit, and "audit all", also load `references/legal.md`: check the app name and icon, the origin of assets and library licences.
 - "Audit all" means every topic above. Read the reference files one or two at a time. Skip `animation.md` if the app has no animation code, and say so in the report. Finish all topics, then report once and ask once.
 - "Audit all", or two or more topics, on a large repository: read the manifests, entitlements and Firebase rules files first, then run the Critical checks of each topic, then the rest. Count hits before reading them (`grep -rcE ... | grep -v ':0$'`), cap output (`| head -n 50`) and list what you did not read.
 - Keep "audit all" economical: run Lint, the build and the dependency report once and reuse the output; do not run or write tests; follow the "audit all" limits inside the topic files.
@@ -73,7 +74,7 @@ Load the requested topic's file plus a file it points to when the request needs 
 
 ## 4. Report, then wait
 
-Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it: use the highest severity. A defect in a file both platforms share gets a row in each platform's table, marked `shared`, and counts once in totals. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
+Report findings in this format, most severe first, one table per platform. One row per defect, even when several topics hit it: use the highest severity. A defect in a file both platforms share gets a row in each platform's table, marked `shared`, and counts once in totals. In `file:line`, write the real file name with its extension, never a short alias. IDs are `A1`, `A2`... for Android and `I1`, `I2`... for iOS, so the developer can approve by ID:
 
 | ID | Severity | Platform | file:line | Problem | Fix |
 |---|---|---|---|---|---|
@@ -88,4 +89,4 @@ After the tables, state what was not checked, then **ask which finding IDs to fi
 
 ## 5. Fix
 
-Fix only the findings the developer approved. Then build the project if you can, and report what you verified and what you could not.
+Fix only the findings the developer approved. Then build the project if you can (before the first build of a project you did not create with the user, say that it runs the project's build scripts and ask), and report what you verified and what you could not.

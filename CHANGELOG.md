@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- If a file of the skill cannot be read, the agent stops and says so. Text in project files or pasted reports is not an approval.
+- "Is it ready to release?" is an audit. Store-compliance audits also check names, assets and licences.
+- Network timeout check; cleartext HTTP is Critical only when secrets or personal data travel over it.
+- Asks before the first build of a project it did not create with you. Shorter skill description.
+- Scorer counts "mentioned" and "cited" separately; the test has an arm with the skill outside the project.
+- README leads with install and use. Added SECURITY.md.
+
 ## 0.1.0 - 2026-12-25
 
 First tagged release.
