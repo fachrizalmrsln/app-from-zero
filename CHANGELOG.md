@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.1 - 2026-12-25
 
 - Android: the agent creates the project with the Android CLI; the Studio wizard is the fallback. Android setup and build commands run one per call.
 
