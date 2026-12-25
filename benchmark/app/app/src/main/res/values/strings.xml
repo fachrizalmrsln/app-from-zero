@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">WhatsApp Notes</string>
+    <string name="sign_in">Sign in</string>
+    <string name="delete">Delete</string>
+</resources>

@@ -2,7 +2,7 @@
 
 The skill was named `mobile-mentor` when this was run; the commands below keep that name.
 
-The sample app, answer key and raw logs are not published, so these numbers cannot be reproduced from this repository.
+The sample app, answer key and raw logs are not published, so these numbers cannot be reproduced from this repository. For a test you can run, see [benchmark/](benchmark/README.md); it uses a different sample app.
 
 24 sessions, all reported. Two rounds of 12 (2 scenarios x 2 arms x 3 runs). Run date 2026-12-25.
 

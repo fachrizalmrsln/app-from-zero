@@ -64,5 +64,7 @@ for g in idea setup build release maintain design-android design-ios; do
   unset IFS
 done
 
+python3 benchmark/score.py --selftest >/dev/null || err "benchmark/key.tsv does not match the sample app"
+
 [ "$fail" -eq 0 ] && echo "OK"
 exit "$fail"

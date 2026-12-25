@@ -1,0 +1,16 @@
+# id	file under app/	text on the planted line (several lines: separate with ||)	problem
+1	app/src/main/AndroidManifest.xml	android:allowBackup="true"||app/src/main/java/com/example/notes/Api.kt::putString("token"	Session token in plain preferences and backed up
+2	app/src/main/AndroidManifest.xml	android:name=".HelpActivity"||app/src/main/java/com/example/notes/HelpActivity.kt::loadUrl(	Exported screen loads any URL it is given
+3	app/src/main/java/com/example/notes/HelpActivity.kt	addJavascriptInterface	Token exposed to web pages through a JavaScript bridge
+4	app/src/main/java/com/example/notes/HelpActivity.kt	handler.proceed()||onReceivedSslError	TLS errors ignored
+5	app/src/main/java/com/example/notes/Api.kt	Random().nextInt	Predictable reset code
+6	app/src/main/java/com/example/notes/MainActivity.kt	Log.d("Auth"	Password written to the log
+7	app/src/main/java/com/example/notes/MainActivity.kt	FLAG_MUTABLE	Mutable PendingIntent with an implicit intent
+8	app/src/main/java/com/example/notes/NotesDb.kt	rawQuery	Cursor never closed
+9	app/src/main/java/com/example/notes/MainActivity.kt	ContextCompat.registerReceiver||this, receiver	Receiver never unregistered
+10	app/build.gradle.kts	okio:+	Dynamic dependency version
+11	app/build.gradle.kts	itext7-core	AGPL library in a closed app
+12	app/src/main/res/values/strings.xml	WhatsApp Notes	App name uses another company's trademark
+13	app/src/main/res/layout/activity_main.xml	android:layout_width="24dp"||android:layout_height="24dp"||@+id/delete	Touch target too small
+14	app/src/main/java/com/example/notes/MainActivity.kt	note(s)	Plural built by hand in code
+15	app/src/main/java/com/example/notes/Api.kt	openConnection()	No network timeout
