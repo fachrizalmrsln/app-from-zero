@@ -24,14 +24,15 @@ Check free disk space (`df -h .`): these tools need tens of gigabytes. State the
 ### 2. Install what is missing
 
 - **Git (macOS):** running `git` without it shows an install dialog, or run `xcode-select --install`; the user clicks Install.
-
-- **Android:** recommend Android Studio from https://developer.android.com/studio (it includes a JDK and installs the SDK on first launch). 
-- **Android without Studio:** you need a JDK (https://developer.android.com/build/jdks) and the Android CLI, downloaded first from https://developer.android.com/tools/agents/android-cli/download, then `android sdk install` (the older `sdkmanager` is deprecated; `android emulator` manages virtual phones). Before downloading, say the size shown (or that none is shown), and that the CLI sends usage data unless run with `--no-metrics` (use it). Get a clear yes for the download and the licences. The user accepts licences and types passwords.
+- **Android:** recommend Android Studio from https://developer.android.com/studio (it includes a JDK and installs the SDK on first launch).
+- **Android without Studio:** you need a JDK (https://developer.android.com/build/jdks) and the Android CLI, downloaded first from https://developer.android.com/tools/agents/android-cli/download, then `android --no-metrics sdk install platform-tools emulator platforms/android-<api> build-tools/<version>`, with names taken from `android --no-metrics sdk list --all` (the older `sdkmanager` is deprecated). Before downloading, say the size shown (or that none is shown), and that the CLI sends usage data unless run with `--no-metrics` (use it). Get a clear yes for the download and the licences. The user accepts licences and types passwords.
 - **iOS:** the user installs Xcode from the App Store, opens it once, accepts the licence. A missing simulator: Xcode > Settings > Components > Get. If `xcodebuild` still points at Command Line Tools, the user runs `sudo xcode-select -s /Applications/Xcode.app`.
 
 ### 3. The user creates the project
 
 Send the list, one screen at a time. Labels change between versions: if one does not match, ask for a screenshot.
+
+**Android without Studio** (you run it, after a yes, into an empty folder): `android --no-metrics create --name="<App name>" --application-id=com.<yourname>.<app> -o <new folder>` makes the empty Compose app.
 
 **Android Studio**
 1. Welcome screen: **New Project** (or File > New > New Project).
@@ -70,7 +71,7 @@ Use the commands in `guides/build.md`. Then tell the user: "Before release we cr
 | Emulator too slow or will not start | Use a real Android phone (`guides/build.md`). |
 | Not enough disk, old OS, blocked installs | Name the exact blocker and error; offer the other platform or another computer. |
 
-If you continue writing code anyway, mark features `built-not-seen`, or "not built" if it never compiled. Never say done.
+If you continue writing code anyway, a feature that built but was not run is `built-not-seen`. One that never compiled stays `building`: say "written, not built". Never say done.
 
 ## Done when
 

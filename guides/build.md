@@ -8,7 +8,7 @@ The empty app runs and `APP_PLAN.md` has features not yet `done`.
 
 One feature at a time, in plan order.
 
-1. Set Current feature and status `building`.
+1. Set Current feature and status `building`. (No `APP_PLAN.md`, an existing app: skip all plan updates in this guide.)
 2. Load `guides/design-android.md` or `guides/design-ios.md`. Sketch the screens as simple text, including empty, loading, error and offline states. Get a yes.
 3. Load the topic files that match, before writing code:
 
@@ -50,7 +50,9 @@ Windows/Linux (Android only): on Windows use `gradlew.bat`, `%LOCALAPPDATA%\Andr
 ~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > screen.png
 ```
 
-No emulator listed: the user opens Android Studio > View > Tool Windows > Device Manager and creates one.
+No emulator listed: the user opens Android Studio > View > Tool Windows > Device Manager and creates one. Without Studio: `android --no-metrics emulator create`, then `android --no-metrics emulator start <device>`.
+
+With a phone and an emulator both connected, add `-e` (emulator) to the `adb wait-for-device`, `shell` and `exec-out` commands.
 
 **iOS:**
 
