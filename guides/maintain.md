@@ -23,11 +23,14 @@ Start from the released code and make sure it builds before changing it. Reprodu
 
 An update installs over the old version. Whatever that version saved (database, settings, files, login) must still open.
 
-- Android, Room: raise the database version, export the schema, and use an auto or manual `Migration`. Never add `fallbackToDestructiveMigration`: it deletes the data. https://developer.android.com/training/data-storage/room/migrating-db-versions
+- Android, Room: raise the database version, export the schema, and use an auto or manual `Migration`. Never add any `fallbackToDestructiveMigration*` call: it deletes the data. If the code already has one, report it before releasing. https://developer.android.com/training/data-storage/room/migrating-db-versions
 - iOS, SwiftData: keep each released model as a `VersionedSchema` and connect them with a `SchemaMigrationPlan`. https://developer.apple.com/documentation/swiftdata/schemamigrationplan
 - Other storage (Core Data, DataStore, `UserDefaults`, files): read old keys and formats, or convert them once.
 - Server data: old app versions stay installed, so server changes must not break them.
-- Test it: install the released version, enter sample data, install the new build over it (no uninstall), and check the data. If you could not do this, say "upgrade not checked" before the user ships.
+- **Never uninstall the app from the user's phone or clear its data to make an install work.** On a signature mismatch or downgrade error, stop and say why. Uninstall only after the user's yes, having said which data will be lost.
+- Test the upgrade on an emulator, simulator or spare device: build the old release tag with the same debug key, install, enter sample data, install the new build over it, and check the data.
+- The store-signed upgrade path is tested through Internal testing or TestFlight: install the released version, then update.
+- If you could not test it, say "upgrade not checked" before the user ships.
 
 ### 4. Follow rule changes
 
@@ -49,4 +52,4 @@ For a risky change, suggest Google's staged rollout or Apple's phased release, t
 
 ## Done when
 
-The change builds, tests pass, the user has seen it work, the upgrade from the released version keeps their data, and the user has released it. Otherwise say which of these is missing. Update `APP_PLAN.md`, commit and tag the released version locally.
+The change builds, tests pass, the user has seen it work, the upgrade from the released version keeps their data, and the user has released it. Otherwise say which of these is missing. Update `APP_PLAN.md`, and commit. Tag the released version locally only when it is live.
