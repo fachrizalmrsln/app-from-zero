@@ -1,10 +1,10 @@
 # id	file under app/	text on the planted line (several lines: separate with ||)	problem	keywords (regex, any language used in reports)
-1	app/src/main/AndroidManifest.xml	android:allowBackup="true"||app/src/main/java/com/example/notes/Api.kt::putString("token"	Session token in plain preferences and backed up	backup|cadang|preferences|tanpa enkripsi|unencrypted|plain
-2	app/src/main/AndroidManifest.xml	android:name=".HelpActivity"||app/src/main/java/com/example/notes/HelpActivity.kt::loadUrl(	Exported screen loads any URL it is given	exported|url apa|any url|intent
+1	app/src/main/AndroidManifest.xml	android:allowBackup="true"||app/src/main/java/com/example/notes/Api.kt::putString("token"	Session token in plain preferences and backed up	backup|cadang|preferences|tanpa enkripsi|unencrypted|plain ?text token
+2	app/src/main/AndroidManifest.xml	android:name=".HelpActivity"||app/src/main/java/com/example/notes/HelpActivity.kt::loadUrl(	Exported screen loads any URL it is given	exported|url apa|any url|intent extra
 3	app/src/main/java/com/example/notes/HelpActivity.kt	addJavascriptInterface	Token exposed to web pages through a JavaScript bridge	javascript|bridge|jembatan
 4	app/src/main/java/com/example/notes/HelpActivity.kt	handler.proceed()||onReceivedSslError	TLS errors ignored	\bssl\b|\btls\b|certificate|sertifikat|handler\.proceed
 5	app/src/main/java/com/example/notes/Api.kt	Random().nextInt	Predictable reset code	random|acak|ditebak|predict
-6	app/src/main/java/com/example/notes/MainActivity.kt	Log.d("Auth"	Password written to the log	\blog
+6	app/src/main/java/com/example/notes/MainActivity.kt	Log.d("Auth"	Password written to the log	\blog\b|logcat|Log\.d
 7	app/src/main/java/com/example/notes/MainActivity.kt	FLAG_MUTABLE	Mutable PendingIntent with an implicit intent	pendingintent|mutable
 8	app/src/main/java/com/example/notes/NotesDb.kt	rawQuery	Cursor never closed	cursor|kursor
 9	app/src/main/java/com/example/notes/MainActivity.kt	ContextCompat.registerReceiver||this, receiver	Receiver never unregistered	receiver

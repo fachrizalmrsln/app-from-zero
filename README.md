@@ -141,6 +141,8 @@ It asks one question at a time, in your language, follows Material Design 3 on A
 
 ## Numbers
 
+These are from the first test, of an earlier version with another sample app. A later run cost about 4 times as much with the skill, and 1 of its 3 runs ended without a report: [benchmark/](benchmark/README.md#run-of-2026-12-25-claude-sonnet-5-6-3-runs-per-arm).
+
 <img src="assets/numbers-rocket.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
 
 Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md). To test a change to the skill: [benchmark/](benchmark/README.md).

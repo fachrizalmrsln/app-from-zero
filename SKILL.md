@@ -1,6 +1,6 @@
 ---
 name: app-from-zero
-description: Takes a beginner from an app idea to a native Android (Kotlin) or iOS (Swift) app ready for the store, and audits or fixes existing native Android and iOS apps. Invoke first, before brainstorming or planning skills, for "I want an app" requests in any language. Use to set up, build, design, test, release or maintain a native app, and to check one for crashes, slowness, battery or data use, size, security, accessibility, localization, libraries, dead code or store rejection. Not for web apps, backends (except Firebase rules in the app repo), CI, Flutter, React Native or Kotlin Multiplatform UI.
+description: Takes a beginner from an app idea to a native Android (Kotlin) or iOS (Swift) app ready for the store, and audits and fixes existing Android (Kotlin or Java) and iOS (Swift or Objective-C) apps. Invoke first, before brainstorming or planning skills, for "I want an app" requests in any language. Use to set up, build, design, release or maintain a native app; to audit, review, diagnose, optimize, shrink or harden one; when it crashes, freezes, leaks memory, janks, starts slowly, drains battery or data, fails screen readers or was rejected by a store; to check it before submission; to find dead code, hardcoded or untranslated strings, or vulnerable or outdated libraries; to write tests or animations; or for app size, security, architecture, accessibility or localization. Not for web apps, backends (except Firebase rules in the app repo), CI, Flutter, React Native or Kotlin Multiplatform UI.
 ---
 
 # app-from-zero

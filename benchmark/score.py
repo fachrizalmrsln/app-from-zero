@@ -38,17 +38,19 @@ def mentioned(report, key):
 
 def cited(report, key):
     """Ids named (keyword) and located (file and line) on one line of the report."""
+    planted = {(Path(file).name, line, number) for number, (_, anchors) in key.items() for file, line in anchors}
     hits = set()
     for text in report.splitlines():
-        cites = [(name, int(first), int(last or first)) for name, first, last in CITE.findall(text)]
-        for number, (keywords, anchors) in key.items():
-            if keywords.search(text) and any(
-                Path(file).name == name and first - TOLERANCE <= line <= last + TOLERANCE
-                for file, line in anchors
-                for name, first, last in cites
-                if last - first <= MAX_RANGE
-            ):
-                hits.add(number)
+        for name, first, last in CITE.findall(text):
+            first, last = int(first), int(last or first)
+            if last - first > MAX_RANGE:
+                continue
+            exact = {number for n, line, number in planted if n == name and first <= line <= last}
+            near = {number for n, line, number in planted if n == name and first - TOLERANCE <= line <= last + TOLERANCE}
+            # The tolerance never reaches a neighbour's problem when the citation already sits on one.
+            for number in exact or near:
+                if key[number][0].search(text):
+                    hits.add(number)
     return sorted(hits)
 
 
@@ -61,6 +63,8 @@ def selftest():
     assert 4 not in cited(f"SSL: {file}:{line + 40}", key)
     assert cited(f"{file}:{line}", key) == [], "a location alone is not a finding"
     assert cited(f"SSL {name}:1-80", key) == [], "a whole-file range is not a citation"
+    assert cited("okio dynamic, itext AGPL build.gradle.kts:20", key) == [10], "no credit for the neighbouring line"
+    assert mentioned("the login flow is fine", key) == []
     assert mentioned("SSL errors are ignored", key) == [4]
     print(f"OK: {len(key)} planted problems")
 
