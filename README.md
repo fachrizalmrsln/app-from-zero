@@ -51,7 +51,7 @@ To update later, paste: `Update the app-from-zero skill to its latest release.` 
 
 <img src="assets/numbers-rocket.svg" width="880" alt="Without versus with the skill. Planted problems found of 10: 8.7 and 9.0. Correct file and line: 5.0 and 8.7. Technical terms to a beginner: 6.0 and 0.0. Cost per audit: $0.16 and $0.39. Time per audit: 33 and 70 seconds.">
 
-Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md).
+Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Android sample app with 10 planted problems and on an empty folder with a beginner's app idea. The skill did **not** find meaningfully more bugs, and it cost about 2.5 times as much. It also gave a severity level (4 levels) on every finding; without it, findings came in two groups. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md). To test a change to the skill: [benchmark/](benchmark/README.md).
 
 ## Before / after
 
