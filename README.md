@@ -15,6 +15,26 @@ No mobile development experience needed.
 
 ---
 
+## Quick start
+
+**Install** (Claude Code; needs git):
+
+```bash
+git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.claude/skills/mobile-mentor
+```
+
+Using another agent? Run the same command with its folder instead: [Codex](https://learn.chatgpt.com/docs/build-skills) `~/.agents/skills/mobile-mentor`, [Gemini CLI](https://geminicli.com/docs/cli/skills/) `~/.gemini/skills/mobile-mentor`, [Copilot CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) `~/.copilot/skills/mobile-mentor`. On Windows use PowerShell and replace `~` with `$HOME`. To update, run `git pull` in that folder.
+
+**Start:** open your agent in an empty folder and type your idea:
+
+```text
+/mobile-mentor I want an app that helps me remember when to water my plants.
+```
+
+`/mobile-mentor` works in Claude Code. In other agents, start with "Use mobile-mentor." Then answer its questions; "I don't know" is a fine answer.
+
+---
+
 ## The problem
 
 A coding agent can write mobile code. If you do not know mobile development, you do not know what to ask it for:
@@ -73,37 +93,6 @@ Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Andr
 | Runs that mentioned a store fee | 0 of 3 | 1 of 3 |
 
 **Read this honestly:** the skill did **not** find meaningfully more bugs. It made the findings easier to act on and the questions easier to answer, and it cost about 2.5 times as much. The sample is small and was written by the tester. Method, every run and all limits: [BENCHMARK.md](BENCHMARK.md).
-
-## Quick start
-
-### 1. Install
-
-Copy the **whole folder**. `SKILL.md` alone does not work: it needs `guides/` and `references/`. Type the command in your terminal (on a Mac, the Terminal app), or ask your agent to run it. On Windows, use PowerShell and replace `~` with `$HOME`.
-
-You need git. Pick the line for your agent:
-
-| Agent | Command | Docs |
-|---|---|---|
-| Claude Code | `git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.claude/skills/mobile-mentor` | [skills](https://code.claude.com/docs/en/skills) |
-| OpenAI Codex | `git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.agents/skills/mobile-mentor` | [build skills](https://learn.chatgpt.com/docs/build-skills) |
-| Gemini CLI | `git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.gemini/skills/mobile-mentor` | [skills](https://geminicli.com/docs/cli/skills/) |
-| GitHub Copilot CLI | `git clone https://github.com/fachrizalmrsln/mobile-mentor.git ~/.copilot/skills/mobile-mentor` | [add skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
-
-These install the skill for your user. Each linked page also describes project-level folders.
-
-If the skill does not show up, restart the agent. In Gemini CLI and Copilot CLI you can run `/skills reload` instead, then `/skills list` to check.
-
-To update, run `git pull` in the installed folder.
-
-### 2. Start
-
-Make an empty folder, open your agent in it, and type your idea:
-
-> /mobile-mentor I want an app that helps me remember when to water my plants.
-
-`/mobile-mentor` works in Claude Code. In other agents, start with "Use mobile-mentor." A plain sentence can also work, but another installed skill (for example a general brainstorming skill) may take over.
-
-Then answer its questions. "I don't know" is a fine answer: ask for a recommendation.
 
 ## What you need
 
