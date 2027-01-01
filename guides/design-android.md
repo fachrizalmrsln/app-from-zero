@@ -8,6 +8,7 @@ Material Design 3 with Jetpack Compose. Used by `guides/build.md` before and whi
 - One theme: colors, type and shapes come from `MaterialTheme`, not from values typed into screens.
 - The system owns Back, gestures, theme, font size and the system bars. Follow them.
 - Design for Android. A screenshot of the iOS version is not the spec.
+- Correct is not yet pleasant: the look, the flow and checking the screen yourself are in `guides/look-and-feel.md`.
 - Sketch before code. Show each screen as text and get a yes, including the empty, loading, error and offline states that can happen:
 
 ```
@@ -37,7 +38,7 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 **Type, color, icons**
 - [ ] Text uses `MaterialTheme.typography` (`titleLarge`, `bodyLarge`, ...).
 - [ ] Colors use `MaterialTheme.colorScheme` roles. Theme switches on `isSystemInDarkTheme()`.
-- [ ] Dynamic color (`dynamicLightColorScheme` / `dynamicDarkColorScheme`) is used on Android 12+ with a fixed light and dark scheme as fallback, unless the user wants brand colors only.
+- [ ] Dynamic color (`dynamicLightColorScheme` / `dynamicDarkColorScheme`) is used on Android 12+ with a fixed light and dark scheme as fallback, unless the app has a chosen main colour (`guides/look-and-feel.md`) or the user wants brand colors only.
 - [ ] Icons are Material Symbols imported as vector drawables and drawn with `Icon`. Do not add the unmaintained `material-icons` library.
 
 **Actions and lists**

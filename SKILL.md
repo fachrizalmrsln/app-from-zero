@@ -34,7 +34,7 @@ Load one stage guide at a time:
 | 5. Release | `guides/release.md` |
 | 6. Maintain | `guides/maintain.md` |
 
-Before designing or building screens, also load `guides/design-android.md` or `guides/design-ios.md` for the platform.
+Before designing or building screens, also load `guides/design-android.md` or `guides/design-ios.md` for the platform, and `guides/look-and-feel.md`: the first makes the app correct, the second makes it pleasant and quick to use.
 
 Also load, when it applies:
 

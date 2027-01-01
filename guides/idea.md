@@ -61,6 +61,9 @@ In your first reply say how it will go: "a few short questions first, then I bui
 
 Status: todo, building, built-not-seen, done.
 
+## Look and feel
+<direction, main colour, typeface, and why: filled in before the first screen>
+
 ## Later
 - <ideas kept out of the first release>
 

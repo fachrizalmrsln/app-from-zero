@@ -12,6 +12,7 @@ From a trial run with a beginner (a bookkeeping app, Android).
 - Idea stage: platform before data, the user's phone, country and app name are asked on their own; the name is searched before it goes into the app ID; shorter store summary.
 - Setup: reads `android create -h` before using its options, reports warnings, keeps the plan at the project root.
 - Store rules for finance apps.
+- Look, feel and flow (`guides/look-and-feel.md`): the look is agreed once and shown on the real screen before the rest is built; a quality bar and flow rules; the agent looks at every screen in light, dark and large text before showing it.
 
 ## 0.2.1 - 2026-12-25
 

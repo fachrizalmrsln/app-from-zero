@@ -9,6 +9,7 @@ Apple Human Interface Guidelines with SwiftUI. Used by `guides/build.md` before 
 - The system owns Back, gestures, appearance, text size and safe areas. Follow them.
 - Design for iOS. A screenshot of the Android version is not the spec.
 - Check each API's minimum iOS against the deployment target; guard newer ones with `if #available` and a plain fallback.
+- Correct is not yet pleasant: the look, the flow and checking the screen yourself are in `guides/look-and-feel.md`.
 - Sketch before code. Show each screen as text and get a yes, including the empty, loading, error and offline states that can happen:
 
 ```
