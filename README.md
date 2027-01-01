@@ -43,8 +43,6 @@ The agent may ask for permission. Allow downloading this repository and copying 
 
 </details>
 
-> Proven so far: one sample app built from an empty folder to a first feature on an Android emulator ([catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android)). Not proven: a real beginner going from idea to store, iOS beyond a first screen, a real phone.
-
 ## How to use
 
 1. Make a new, empty folder for your app, for example `plant-reminder`.
