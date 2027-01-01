@@ -20,21 +20,21 @@ A text sketch shows layout, not looks. For the first feature:
 2. Build the main screen first as a picture of itself: real components, the agreed look, filled with sample content, no saving yet. Run it and look at it yourself (section 5).
 3. Show the user the running screen and ask one question: "Is this the look you want?" Change it until yes. Only then build what is behind it.
 
-Sample content is realistic and in the user's language (real-sounding names, plausible amounts and dates), enough rows to scroll. It lives only in debug builds (Android: the `debug` source set, with an empty twin of the same name in `src/release` so the release still compiles; iOS: `#if DEBUG`), never in a release, and never as records saved into the user's data. Once saving exists, switch it on with a debug-only launch flag that keeps the sample in memory and turns writing off (Android: `adb shell am start -n <applicationId>/<activity> --ez sample true`; iOS: a launch argument).
+Sample content is realistic and in the user's language (real-sounding names, plausible amounts and dates), enough rows to scroll. It lives only in debug builds (Android: the `debug` source set, with an empty twin of the same name in `src/release` so the release still compiles; iOS: `#if DEBUG`), never in a release, and never as records saved into the user's data. Once saving exists, switch it on with a debug-only launch flag that keeps the sample in memory and turns writing off (Android: `adb shell am start -S -n <applicationId>/<activity> --ez sample true`; `-S` stops the running app first, without it the flag is ignored; iOS: a launch argument).
 
 ## 3. Quality bar
 
 Check each screen against this before you show it.
 
 **Identity**
-- [ ] One main colour, chosen in section 1, turned into full light and dark schemes by the platform's colour roles. It wins over Android's dynamic colour. Contrast: `references/accessibility.md`; check the components' own default borders and fills too, not only the colours you picked.
+- [ ] One main colour, chosen in section 1, turned into full light and dark schemes by the platform's colour roles. It wins over Android's dynamic colour. Contrast: `references/accessibility.md`; check the components' own default borders and fills too, not only the colours you picked. A control's border needs 3:1; a selected fill may be lower when a check mark or word also marks it.
 - [ ] A type scale chosen on purpose: the most important number or title is clearly the largest thing on the screen. At most one added typeface, with its licence recorded (`references/legal.md`); otherwise the system font.
-- [ ] One corner shape, set once in the theme (Android: `Shapes`), and spacing in multiples of 8; the same distance from the screen edge on every screen.
-- [ ] Nothing left from the template: its sample colours, commented-out type styles, placeholder texts and launcher icon are gone. The launcher icon is replaced with the first feature (Android with `minSdk` under 26: replace the template's `mipmap-*` picture files too, not only the adaptive icon).
+- [ ] One corner shape, set once in the theme (Android: `Shapes`; Material 3 buttons ignore it, so pass `shape = MaterialTheme.shapes.medium` to each), and spacing in multiples of 8; the same distance from the screen edge on every screen.
+- [ ] Nothing left from the template: its sample colours, commented-out type styles, placeholder texts and launcher icon are gone. The launcher icon is replaced with the first feature (Android with `minSdk` under 26: delete the template's `mipmap-*` picture files and put a vector icon in `mipmap-anydpi`, not only the adaptive icon).
 
 **Each screen**
 - [ ] One thing the eye lands on first (a number, a list, a button). Name it in the sketch. If two things compete, one loses size or colour.
-- [ ] One main action, within thumb reach, worded with a verb and the object ("Save expense", not "OK").
+- [ ] One main action, within thumb reach (on a form it may sit at the end of the scrolling fields, so a short screen does not hide them), worded with a verb and the object ("Save expense", not "OK").
 - [ ] Rows carry only what is needed to tell them apart; the detail lives one tap away.
 - [ ] What the user can add, they can also correct and remove. If that is not in this feature, put it under Later and tell the user.
 - [ ] Colour has meaning and keeps it (one colour for money in, one for money out), and is never the only signal: add a sign, an icon or a word.
@@ -50,7 +50,7 @@ Check each screen against this before you show it.
 
 - [ ] Count the taps for the main task, from opening the app to done, and say the number to the user. Remove every step a default can replace.
 - [ ] Defaults do the typing: today's date, the last choice used, the most common option first.
-- [ ] The right keyboard opens by itself, on the first field, when a form opens (number pad for amounts). A field that appears later ("Other") takes the focus and its own keyboard when it appears.
+- [ ] The right keyboard opens by itself, on the first field, when a form opens (number pad for amounts). A field that appears later ("Other") takes the focus and its own keyboard when it appears. After rotating, the cursor stays in the field the user was typing in.
 - [ ] A choice among a few options is one tap on visible buttons or chips, not a drop-down menu.
 - [ ] Undo replaces "Are you sure?" for anything that can be undone. A dialog is only for what cannot.
 - [ ] The app opens on the screen the user needs most, with what changed since last time visible without a tap.
@@ -61,8 +61,8 @@ Check each screen against this before you show it.
 
 Your screenshot is not the user seeing the app, but you must see it before they do. For every screen you build or change:
 
-1. Run it with sample content, and take a picture in three conditions: light, dark, and large text. Each form also rotated with the keyboard open: every field and the main button must still be reachable.
-   - Android: `adb shell "cmd uimode night yes"` / `no`; `adb shell settings put system font_scale 1.3` (back to `1.0`); `adb exec-out screencap -p > screen.png`; rotate with `adb shell settings put system accelerometer_rotation 0` then `adb shell settings put system user_rotation 1` (back to `0`). With more than one device in `adb devices`, add `-s <serial>` to every `adb` command. Wait a few seconds after changing a setting, and close any banner the keyboard shows, before the picture.
+1. Run it with sample content, and take a picture in three conditions: light, dark, and large text. Each form also rotated with the keyboard open: swipe and look: every field and the main button can be reached, and the field being typed in is fully visible.
+   - Android: `adb shell "cmd uimode night yes"` / `no`; `adb shell settings put system font_scale 1.3` (back to `1.0`; larger sizes up to 2.0 are "not checked" unless you try them); `adb exec-out screencap -p > screen.png`; rotate with `adb shell settings put system accelerometer_rotation 0` then `adb shell settings put system user_rotation 1` (back to `0`, then `accelerometer_rotation 1`). With more than one device in `adb devices`, add `-s <serial>` to every `adb` command. Wait a few seconds after changing a setting, and close any banner the keyboard shows, before the picture.
    - iOS: `xcrun simctl ui booted appearance dark` / `light`; `xcrun simctl ui booted content_size extra-extra-large` (back to `large`); `xcrun simctl io booted screenshot screen.png`.
 2. Do the main task once by hand, using the keyboard's own action button, not only the screen's buttons.
 3. Open each picture and check sections 3 and 4 line by line. Fix what fails, then look again. A line you cannot see in a still picture (pressed state, motion) or that needs a later feature: say "not checked", do not count it as met.

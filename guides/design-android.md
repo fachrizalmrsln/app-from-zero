@@ -39,7 +39,7 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 - [ ] Text uses `MaterialTheme.typography` (`titleLarge`, `bodyLarge`, ...).
 - [ ] Colors use `MaterialTheme.colorScheme` roles. Theme switches on `isSystemInDarkTheme()`.
 - [ ] Dynamic color (`dynamicLightColorScheme` / `dynamicDarkColorScheme`) is used on Android 12+ with a fixed light and dark scheme as fallback, unless the app has a chosen main colour (`guides/look-and-feel.md`) or the user wants brand colors only.
-- [ ] Icons are Material Symbols imported as vector drawables and drawn with `Icon`. Do not add the unmaintained `material-icons` library.
+- [ ] Icons are Material Symbols (https://fonts.google.com/icons, Apache 2.0) saved as vector drawables, or simple vector drawings of your own, drawn with `Icon`. Do not add the unmaintained `material-icons` library.
 
 **Actions and lists**
 - [ ] One main action per screen: filled `Button`, or `FloatingActionButton` for the screen's key action. Lesser actions: `FilledTonalButton`, `OutlinedButton`, `TextButton`, or the top bar.
