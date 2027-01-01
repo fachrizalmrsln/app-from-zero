@@ -17,6 +17,14 @@ Applies to anything about symptoms, medicines, doses, measurements, fitness or m
 - iOS regulated medical device status: apps available in the EU/EEA, UK or US, in Health & Fitness or Medical (or with frequent medical content in the age rating), declare it in App Store Connect. https://developer.apple.com/help/app-store-connect/manage-app-information/declare-regulated-medical-device-status/
 - Play health policy (High): a non-regulated app states in its description that it is not a medical device and does not diagnose, treat, cure or prevent, and reminds users to consult a professional; a privacy policy link in Console and in the app. https://support.google.com/googleplay/android-developer/answer/16679511
 
+### Finance apps
+Applies to anything about money: bookkeeping, budgets, loans, investing, payments, crypto.
+
+- Play financial features declaration (Medium): required for every app, with or without financial features (App content page). https://support.google.com/googleplay/android-developer/answer/13849271
+- Play Financial Services policy (High): loans, investing, crypto and similar services have licence, disclosure and country rules; a bookkeeping or budget app that moves no money states that in the declaration. Read the page for the app's case. https://support.google.com/googleplay/android-developer/answer/9876821
+- iOS 3.2.1(viii) (High): trading, investing and money management apps come from the financial institution that performs the service. iOS 3.2.2(x) (High): loan apps disclose terms and respect the rate and repayment limits. Read both on the Review Guidelines page.
+- Money records are sensitive: see `security.md` and `legal.md` ("Personal data").
+
 ## Android
 
 ### Privacy and data

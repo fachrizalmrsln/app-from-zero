@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+From a trial run with a beginner (a bookkeeping app, Android).
+
+- Explains each technical term the first time (`references/glossary.md`).
+- Says it only covers native Android and iPhone apps, with the case for and against native, when asked for something else.
+- Friendlier tone: one question per message, options instead of a ready-made answer, limits said kindly.
+- A skipped or half answer is asked again once; an assumption is recorded as such.
+- "Honest use": no stolen assets, copied apps or data taken without consent; said at the idea stage and when assets are added.
+- Idea stage: platform before data, the user's phone, country and app name are asked on their own; the name is searched before it goes into the app ID; shorter store summary.
+- Setup: reads `android create -h` before using its options, reports warnings, keeps the plan at the project root.
+- Store rules for finance apps.
+
 ## 0.2.1 - 2026-12-25
 
 - Android: the agent creates the project with the Android CLI; the Studio wizard is the fallback. Android setup and build commands run one per call.

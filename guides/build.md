@@ -55,7 +55,7 @@ Windows/Linux (Android only): on Windows use `gradlew.bat`, `%LOCALAPPDATA%\Andr
 ~/Library/Android/sdk/platform-tools/adb exec-out screencap -p > screen.png
 ```
 
-Install on a real phone only after the user says it is theirs and agrees. If `adb devices` shows one without that yes, use `adb -e install <apk path>` (emulator only) instead of `installDebug`. A store-installed copy on the phone: `guides/maintain.md`, step 3; never uninstall without a yes.
+Install on a real phone only after the user says it is theirs and agrees: ask it as one question ("May I install the app on the phone you connected? Say yes only if it is yours."). If `adb devices` shows one without that yes, use `adb -e install <apk path>` (emulator only) instead of `installDebug`. A store-installed copy on the phone: `guides/maintain.md`, step 3; never uninstall without a yes.
 
 No emulator listed: the user opens Android Studio > View > Tool Windows > Device Manager and creates one. Without Studio: `android --no-metrics emulator create`, then `android --no-metrics emulator start <device>`.
 
