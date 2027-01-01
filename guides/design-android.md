@@ -47,7 +47,7 @@ Accessibility (labels, touch targets, font scale, contrast): `references/accessi
 
 **Forms and keyboard**
 - [ ] `TextField` or `OutlinedTextField` with a `label`; new code uses the state-based form (`rememberTextFieldState`).
-- [ ] `KeyboardOptions` sets `keyboardType` and `imeAction`; `onKeyboardAction` submits on the last field.
+- [ ] `KeyboardOptions` sets `keyboardType` and `imeAction`; `onKeyboardAction` submits on the last field. A one-line field sets `lineLimits = TextFieldLineLimits.SingleLine` (or `singleLine = true`); without it the keyboard's action button adds a new line.
 - [ ] Login and profile fields set the `contentType` semantics for Autofill.
 - [ ] Passwords use `SecureTextField` or `OutlinedSecureTextField`, never a plain `TextField`.
 - [ ] Activity has `android:windowSoftInputMode="adjustResize"`, so the keyboard does not cover the field or the button. The form `Column` uses `Modifier.padding(innerPadding).consumeWindowInsets(innerPadding).imePadding().verticalScroll(rememberScrollState())`; without `consumeWindowInsets` the bottom padding counts twice.
