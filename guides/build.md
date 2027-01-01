@@ -29,7 +29,7 @@ While building, apply what these files say to the code you write. Do not run an 
 
 4. Write the smallest version that works. Add tests for risky logic. When saved data changes shape, migrate it; never wipe it. No secret keys in the app.
 5. Build and test. Report how many of this app's tests ran (not template samples); zero tests is not "tests pass".
-6. If the build succeeded, install and run it, and show the user. Tell them what to tap and what should happen.
+6. If the build succeeded, install and run it where the plan says (their phone or the emulator), and show the user. Tell them where to look ("a window with a phone in it has opened on your computer"), what to tap and what should happen.
 7. When they confirm: status `done`. A feature that fires later (notification, alarm, background work) is `done` only after the user saw it fire on a real device with the app closed; until then `built-not-seen`.
 8. Update Data collected and Decisions, check `git status --short` for secrets and commit (only code that builds, seen or not). Then the next feature.
 

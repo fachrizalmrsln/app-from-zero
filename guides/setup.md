@@ -8,7 +8,7 @@
 
 ### 1. Check the tools
 
-Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one; a multi-file change (the app ID rename below) is the exception: say first what it will do. Change single files (`.gitignore`, `APP_PLAN.md`) with your editing tool, not the shell. Do not prefix commands with `cd <folder> &&`: run from the project folder, or use `git -C <folder>` and `<folder>/gradlew -p <folder>`. Looking at several files is several calls. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
+Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one (checks after a build too: read a build or lint report with your file tool); a multi-file change (the app ID rename below) is the exception: say first what it will do. Change single files (`.gitignore`, `APP_PLAN.md`) with your editing tool, not the shell. Do not prefix commands with `cd <folder> &&`: run from the project folder, or use `git -C <folder>` and `<folder>/gradlew -p <folder>`. Looking at several files is several calls. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
 
 | For | Command | Good result |
 |---|---|---|
