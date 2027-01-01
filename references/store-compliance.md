@@ -22,6 +22,7 @@ Applies to anything about money: bookkeeping, budgets, loans, investing, payment
 
 - Play financial features declaration (Medium): required for every app, with or without financial features (App content page). https://support.google.com/googleplay/android-developer/answer/13849271
 - Play Financial Services policy (High): loans, investing, crypto and similar services have licence, disclosure and country rules; a bookkeeping or budget app that moves no money states that in the declaration. Read the page for the app's case. https://support.google.com/googleplay/android-developer/answer/9876821
+- Personal loan apps (Critical): on that page, check the licence proof per country (Indonesia included), the permissions loan apps may not use (contacts, photos, location and others: banned now, not "upcoming"), the minimum repayment period, the cost disclosure, and whether an organization account is required. No licence means no release.
 - iOS 3.2.1(viii) (High): trading, investing and money management apps come from the financial institution that performs the service. iOS 3.2.2(x) (High): loan apps disclose terms and respect the rate and repayment limits. Read both on the Review Guidelines page.
 - Money records are sensitive: see `security.md` and `legal.md` ("Personal data").
 

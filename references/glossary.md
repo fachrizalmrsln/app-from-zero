@@ -27,4 +27,8 @@ The first time a term below appears in a conversation, explain it in one short s
 | API key, secret key | A password that a service gives to the app's maker. It must not be inside the app. |
 | Backup | A copy of the app's data kept outside the phone. |
 | Closed test | A test in the store with invited people only, before everyone can install. |
+| Google Play, App Store | The stores where people find and install apps. |
+| Developer account | The paid account with Google or Apple that lets you publish in their store. |
+| Google Drive, iCloud | The online storage that comes with a Google or Apple account. |
+| Privacy policy | A public page that says what the app does with people's data. The stores ask for it. |
 | Audit | Reading the code to find problems, without changing anything. |

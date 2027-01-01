@@ -8,7 +8,7 @@
 
 ### 1. Check the tools
 
-Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one; change files with your file tools, not with shell chains. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
+Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one; a multi-file change (the app ID rename below) is the exception: say first what it will do. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
 
 | For | Command | Good result |
 |---|---|---|
@@ -17,7 +17,7 @@ Run these yourself; report in one plain sentence what is missing. In this whole 
 | Android | `command -v android` (Windows: `where android`) | a path: the Android CLI |
 | Android | `echo "$ANDROID_HOME"` | a path, or empty (then the default below) |
 | Android | `ls ~/Library/Android/sdk` (macOS default) | `platform-tools`, `platforms`, `emulator` |
-| Android | `java -version`, or `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" -version` | a version that meets the Android Gradle plugin's requirement |
+| Android | `java -version`, or `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" -version` | JDK 17 or newer; if the first build complains, use the one inside Android Studio |
 | iOS | `xcodebuild -version` | an Xcode version, not "requires Xcode" |
 | iOS | `xcrun simctl list devices available` | at least one iPhone |
 
@@ -40,12 +40,14 @@ For the Studio and Xcode lists, send one screen at a time. Labels change between
 **Android with the CLI** (you run it): first run `android create -h` and read which options your version has. Then `android --no-metrics create --name="<App name>" -o <folder>` makes the empty Compose app (https://developer.android.com/tools/agents/android-cli/commands/create); add `--application-id=com.<yourname>.<app> --namespace=com.<yourname>.<app>` only if the help lists them. Keep the template's minimum API level.
 
 - The app ID: explain it (`references/glossary.md`), propose `com.<yourname>.<app>` and ask the user to agree or give their own, since it cannot change after publishing. Ask what to use for `<yourname>`; do not take a name from the computer without asking.
-- Create the project in the folder that holds `APP_PLAN.md`, so the plan sits at the project root. If the CLI needs an empty folder, move `APP_PLAN.md` aside first and back afterwards.
+- Create the project in the folder that holds `APP_PLAN.md`, so the plan sits at the project root. The CLI refuses a folder that is not empty: move `APP_PLAN.md` to the parent folder, create, then move it back.
+- Order of questions: ask the name part, then show the full ID together with the download notice below and ask for one yes to both.
 
-- Before running it, say that `create` downloads templates and may install SDK packages, and that the first Gradle build downloads Gradle, libraries and possibly a JDK (roughly 2 GB, an estimate). Get a yes.
+- Before running it, say that `create` downloads templates and may install SDK packages, and that the first Gradle build downloads Gradle, libraries and possibly a JDK (roughly 2 GB, an estimate; much less when they were downloaded before). Get a yes.
 - If your version has no `--application-id` or `--namespace`, create without them, then before the first commit replace `com.example.<name>` with `com.<yourname>.<app>` in `namespace`, `applicationId`, the source folders and the `package` and `import` lines.
 - Either way, `grep -rn 'com\.example' <new folder> --exclude-dir=build` must print nothing.
-- Read the whole output of `create`. Tell the user each warning in one plain sentence and whether it matters (a package that was not found, a newer CLI version); do not pass over it silently.
+- Read the whole output of `create`. Tell the user each warning in one plain sentence and whether it matters (a package that was not found, a newer CLI version); do not pass over it silently. Warnings from building the untouched template get one sentence in total ("these come from the template, nothing to do now").
+- Record the app ID under Decisions in `APP_PLAN.md` before the first commit.
 
 **Android Studio** (only if the CLI cannot be used: the user says no to it, or it fails)
 1. Welcome screen: **New Project** (or File > New > New Project).
