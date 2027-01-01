@@ -4,7 +4,7 @@ The same list with the commit and tag of every version: https://fachrizalmrsln.c
 
 ## 1.0.0 - 2027-01-01
 
-From a trial run with a beginner (a bookkeeping app, Android), five rounds of simulated trials, and two real builds of a sample app on an emulator ([catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android)). Version 1.0.0 means the stage guides are complete and have been followed for real on Android up to a first feature. It does not mean proven on iOS, on a real phone, or up to a store release: see Limits in the README.
+From a trial run by the author (a bookkeeping app, Android), five rounds of simulated trials, and two real builds of a sample app on an emulator ([catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android)). Version 1.0.0 means the stage guides are complete and have been followed for real on Android up to a first feature. It does not mean proven on iOS, on a real phone, or up to a store release: see Limits in the README.
 
 - Explains each technical term the first time (`references/glossary.md`).
 - Says it only covers native Android and iPhone apps, with the case for and against native, when asked for something else.
