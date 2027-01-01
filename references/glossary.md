@@ -36,4 +36,6 @@ The first time a term below appears in a conversation, explain it in one short s
 | Licence | The owner's written permission to use their work, with conditions. |
 | Open source | Code its author published for others to use, under a licence. |
 | TestFlight | Apple's way to let invited people try an iPhone app before it is public. |
+| Trademark | A name or logo a business has registered, so others may not use it for the same kind of product. |
+| Account, login | A user's own entry into an app, with a name and a password. |
 | Audit | Reading the code to find problems, without changing anything. |

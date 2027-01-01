@@ -8,7 +8,7 @@
 
 ### 1. Check the tools
 
-Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one; a multi-file change (the app ID rename below) is the exception: say first what it will do. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
+Run these yourself; report in one plain sentence what is missing. In this whole stage, for Android, run one shell command per call (no `;`, `&&` or pipes), so the user can read and approve each one; a multi-file change (the app ID rename below) is the exception: say first what it will do. Change single files (`.gitignore`, `APP_PLAN.md`) with your editing tool, not the shell. Do not prefix commands with `cd <folder> &&`: run from the project folder, or use `git -C <folder>` and `<folder>/gradlew -p <folder>`. Looking at several files is several calls. Explain each tool the first time you name it (`references/glossary.md`). Commands are for macOS. Windows/Linux (Android only): use `where`/`which` and the SDK path, by default `%LOCALAPPDATA%\Android\Sdk` on Windows and `~/Android/Sdk` on Linux.
 
 | For | Command | Good result |
 |---|---|---|
@@ -69,7 +69,7 @@ Second platform later ("Android first, iOS later" or the reverse): create it in 
 
 ### 4. Git and secrets
 
-`git init` if there is no repository. If `git config user.name` or `user.email` is empty, ask the user for them, say they are stored in the history, and set them for this repository only (no `--global`). Build first (`./gradlew assembleDebug testDebugUnitTest lintDebug`, or the `xcodebuild` line in `guides/build.md`). Before the first commit, make `.gitignore` cover (its own step, not part of the rename):
+`git init` if there is no repository. If `git config user.name` or `user.email` is empty, ask the user for them, say they are stored in the history, and set them for this repository only (no `--global`). If they are already set on the computer, tell the user which name and email will be recorded and ask whether that is theirs. Build first (`./gradlew assembleDebug testDebugUnitTest lintDebug`, or the `xcodebuild` line in `guides/build.md`). Before the first commit, make `.gitignore` cover (its own step, not part of the rename):
 
 - Android: `local.properties`, `.gradle/`, `build/`, `*.jks`, `*.keystore`, `keystore.properties`
 - iOS: `xcuserdata/`, `DerivedData/`, `build/`, `*.p8`, `*.p12`, `*.mobileprovision`, `Secrets.xcconfig`
