@@ -17,6 +17,7 @@ Run these yourself; report in one plain sentence what is missing. In this whole 
 | Android | `command -v android` (Windows: `where android`) | a path: the Android CLI |
 | Android | `echo "$ANDROID_HOME"` | a path, or empty (then the default below) |
 | Android | `ls ~/Library/Android/sdk` (macOS default) | `platform-tools`, `platforms`, `emulator` |
+| Android | `~/Library/Android/sdk/emulator/emulator -list-avds` | at least one name; none: no emulator yet |
 | Android | `java -version`, or `"/Applications/Android Studio.app/Contents/jbr/Contents/Home/bin/java" -version` | JDK 17 or newer; if the first build complains, use the one inside Android Studio |
 | iOS | `xcodebuild -version` | an Xcode version, not "requires Xcode" |
 | iOS | `xcrun simctl list devices available` | at least one iPhone |
@@ -40,11 +41,11 @@ For the Studio and Xcode lists, send one screen at a time. Labels change between
 **Android with the CLI** (you run it): first run `android create -h` and read which options your version has. Then `android --no-metrics create --name="<App name>" -o <folder>` makes the empty Compose app (https://developer.android.com/tools/agents/android-cli/commands/create); add `--application-id=com.<yourname>.<app> --namespace=com.<yourname>.<app>` only if the help lists them. Keep the template's minimum API level.
 
 - The app ID: explain it (`references/glossary.md`), propose `com.<yourname>.<app>` and ask the user to agree or give their own, since it cannot change after publishing. Ask what to use for `<yourname>`; do not take a name from the computer without asking.
-- Create the project in the folder that holds `APP_PLAN.md`, so the plan sits at the project root. The CLI refuses a folder that is not empty: move `APP_PLAN.md` to the parent folder, create, then move it back.
-- Order of questions: ask the name part, then show the full ID together with the download notice below and ask for one yes to both.
+- Create the project in the folder that holds `APP_PLAN.md`, so the plan sits at the project root. The CLI refuses a folder that is not empty: move `APP_PLAN.md` to the parent folder as `<folder>-APP_PLAN.md` (check that no such file is there), create, then move it back.
+- Order of questions: ask the name part and state the full ID (they chose it, so no second yes); then give the download notice below and ask one yes for the download.
 
-- Before running it, say that `create` downloads templates and may install SDK packages, and that the first Gradle build downloads Gradle, libraries and possibly a JDK (roughly 2 GB, an estimate; much less when they were downloaded before). Get a yes.
-- If your version has no `--application-id` or `--namespace`, create without them, then before the first commit replace `com.example.<name>` with `com.<yourname>.<app>` in `namespace`, `applicationId`, the source folders and the `package` and `import` lines.
+- Before running it, say in plain words that making and first building the project downloads tools from Google, roughly 2 GB (an estimate; much less when they were downloaded before). Do not name the tools. Get a yes.
+- If your version has no `--application-id` or `--namespace`, create without them, then before the first commit replace `com.example.<name>` with `com.<yourname>.<app>` in `namespace`, `applicationId`, the source folders and the `package` and `import` lines. Tell the user only that you are replacing the placeholder ID everywhere it appears.
 - Either way, `grep -rn 'com\.example' <new folder> --exclude-dir=build` must print nothing.
 - Read the whole output of `create`. Tell the user each warning in one plain sentence and whether it matters (a package that was not found, a newer CLI version); do not pass over it silently. Warnings from building the untouched template get one sentence in total ("these come from the template, nothing to do now").
 - Record the app ID under Decisions in `APP_PLAN.md` before the first commit.
@@ -68,17 +69,17 @@ Second platform later ("Android first, iOS later" or the reverse): create it in 
 
 ### 4. Git and secrets
 
-`git init` if there is no repository. If `git config user.name` or `user.email` is empty, ask the user for them, say they are stored in the history, and set them for this repository only (no `--global`). Before the first commit, make `.gitignore` cover:
+`git init` if there is no repository. If `git config user.name` or `user.email` is empty, ask the user for them, say they are stored in the history, and set them for this repository only (no `--global`). Build first (`./gradlew assembleDebug testDebugUnitTest lintDebug`, or the `xcodebuild` line in `guides/build.md`). Before the first commit, make `.gitignore` cover (its own step, not part of the rename):
 
 - Android: `local.properties`, `.gradle/`, `build/`, `*.jks`, `*.keystore`, `keystore.properties`
 - iOS: `xcuserdata/`, `DerivedData/`, `build/`, `*.p8`, `*.p12`, `*.mobileprovision`, `Secrets.xcconfig`
 - Both: `.env*`, `.DS_Store`, `*.pem`, `*.key`, `*service-account*.json`
 
-Xcode may already have committed. `git ls-files -ci --exclude-standard` lists tracked files that should be ignored: untrack them with `git rm -r --cached <path>` (the files stay on disk). Commit only code that builds; this applies to every commit. Check `git status --short` for secrets before this and every later commit. Do not push. Tell the user: "The history is only on this computer. A private online copy protects it; you decide."
+Xcode may already have committed. `git ls-files -ci --exclude-standard` lists tracked files that should be ignored: untrack them with `git rm -r --cached <path>` (the files stay on disk). Commit only code that builds; this applies to every commit. `git add` and `git commit` are two separate calls. Check `git status --short` for secrets before this and every later commit. Do not push. Tell the user: "The history is only on this computer. A private online copy protects it; you decide."
 
 ### 5. Run the empty app
 
-Ask where to run it, as one question: on the emulator or simulator (explain it: `references/glossary.md`), or on their own phone. Recommend the emulator or simulator for this first run when one exists, since it needs nothing from the user. Use the commands in `guides/build.md`. Then tell the user: "Before release we create a key that proves updates come from you (on Android, the upload key). Losing it can delay or block updates, so we will back it up."
+Ask where to run it, as one question: on the emulator or simulator (explain it: `references/glossary.md`), or on their own phone. Recommend the emulator or simulator for this first run when the list in step 1 named one, since it needs nothing from the user. Use the commands in `guides/build.md`. Then tell the user: "Before release we create a key that proves updates come from you (on Android, the upload key). Losing it can delay or block updates, so we will back it up."
 
 ## When the machine cannot build
 

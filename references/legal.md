@@ -1,6 +1,6 @@
 # Legal and copyright
 
-Plain checks so the app does not use what the user has no right to use. This is not legal advice: say so, and for money, health, children or a dispute, tell the user to ask a lawyer. Read the linked official page before stating a rule; a page you cannot read means "not checked". Laws differ by country: ask where the users are; for a country not listed here, find its law on an official page before stating a rule. Never guarantee that something is legal or that a store will approve it: say what you checked and what you did not.
+Plain checks so the app does not use what the user has no right to use. This is not legal advice: say so, and for money, health, children or a dispute, tell the user to ask a lawyer. Read the linked official page before stating a rule; a page you cannot read means "not checked". Do not name a law by title or number in the chat before you have read its page in this conversation and know the users' country; until then describe the risk in general words. Laws differ by country: ask where the users are; for a country not listed here, find its law on an official page before stating a rule. Never guarantee that something is legal or that a store will approve it: say what you checked and what you did not.
 
 ## What this skill will not help with
 

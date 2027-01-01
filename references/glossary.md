@@ -31,4 +31,9 @@ The first time a term below appears in a conversation, explain it in one short s
 | Developer account | The paid account with Google or Apple that lets you publish in their store. |
 | Google Drive, iCloud | The online storage that comes with a Google or Apple account. |
 | Privacy policy | A public page that says what the app does with people's data. The stores ask for it. |
+| Folder, project folder | A place on the computer that holds files. The project folder holds everything that makes up this app. |
+| Database | Where an app keeps its records in order, on the phone or on a server. |
+| Licence | The owner's written permission to use their work, with conditions. |
+| Open source | Code its author published for others to use, under a licence. |
+| TestFlight | Apple's way to let invited people try an iPhone app before it is public. |
 | Audit | Reading the code to find problems, without changing anything. |
