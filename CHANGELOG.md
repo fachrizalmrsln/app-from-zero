@@ -1,8 +1,10 @@
 # Changelog
 
-## Unreleased
+The same list with the commit and tag of every version: https://fachrizalmrsln.com/portfolio/app-from-zero/changelog/
 
-From a trial run with a beginner (a bookkeeping app, Android).
+## 1.0.0 - 2027-01-01
+
+From a trial run with a beginner (a bookkeeping app, Android), five rounds of simulated trials, and two real builds of a sample app on an emulator ([catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android)). Version 1.0.0 means the stage guides are complete and have been followed for real on Android up to a first feature. It does not mean proven on iOS, on a real phone, or up to a store release: see Limits in the README.
 
 - Explains each technical term the first time (`references/glossary.md`).
 - Says it only covers native Android and iPhone apps, with the case for and against native, when asked for something else.
@@ -12,7 +14,8 @@ From a trial run with a beginner (a bookkeeping app, Android).
 - Idea stage: platform before data, the user's phone, country and app name are asked on their own; the name is searched before it goes into the app ID; shorter store summary.
 - Setup: reads `android create -h` before using its options, reports warnings, keeps the plan at the project root.
 - Store rules for finance apps.
-- Look, feel and flow (`guides/look-and-feel.md`): the look is agreed once and shown on the real screen before the rest is built; a quality bar and flow rules; the agent looks at every screen in light, dark and large text before showing it.
+- Look, feel and flow (`guides/look-and-feel.md`): the look is agreed once and shown on the real screen before the rest is built; a quality bar and flow rules; the agent looks at every screen in light, dark, large text and rotated before showing it, does the main task once by hand, and says what it did not check.
+- Android design guide: one-line fields, where icons come from.
 
 ## 0.2.1 - 2026-12-25
 

@@ -10,7 +10,7 @@
 ![Platforms](https://img.shields.io/badge/platforms-Android%20%7C%20iOS-2a1b6b)
 ![Format](https://img.shields.io/badge/format-Agent%20Skill-ff6b6b)
 
-[Install](#install) · [How to use](#how-to-use) · [Usage in detail](#usage-in-detail) · [How it works](#how-it-works) · [Numbers](#numbers) · [FAQ](#faq) · [Limits](#limits)
+[Install](#install) · [How to use](#how-to-use) · [Usage in detail](#usage-in-detail) · [How it works](#how-it-works) · [Numbers](#numbers) · [Proof](#an-app-built-with-it) · [Changelog](https://fachrizalmrsln.com/portfolio/app-from-zero/changelog/) · [FAQ](#faq) · [Limits](#limits)
 
 By [@fachrizalmrsln](https://github.com/fachrizalmrsln)
 
@@ -29,7 +29,7 @@ You type no terminal commands: you paste a sentence, and the agent does the copy
 Paste this into the chat:
 
 ```text
-Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v0.2.1
+Install this skill for yourself: https://github.com/fachrizalmrsln/app-from-zero/tree/v1.0.0
 ```
 
 The agent may ask for permission. Allow downloading this repository and copying it into the skills folder; question anything else. Then close the agent, open it again and ask `Do you have the app-from-zero skill?`
@@ -37,13 +37,13 @@ The agent may ask for permission. Allow downloading this repository and copying 
 <details>
 <summary>Install by hand, update or remove</summary>
 
-- **By hand (Claude Code):** `git clone --branch v0.2.1 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
-- **Update:** paste `Update the app-from-zero skill to its latest release.` Changes are in [CHANGELOG.md](CHANGELOG.md).
+- **By hand (Claude Code):** `git clone --branch v1.0.0 https://github.com/fachrizalmrsln/app-from-zero ~/.claude/skills/app-from-zero`. Other agents use their own skills folder.
+- **Update:** paste `Update the app-from-zero skill to its latest release.` Changes per version, with commits and tags: [changelog](https://fachrizalmrsln.com/portfolio/app-from-zero/changelog/) (or [CHANGELOG.md](CHANGELOG.md)).
 - **Remove:** delete the `app-from-zero` folder from your skills folder. Your app projects are not touched.
 
 </details>
 
-> Not yet tried end to end by a beginner: the path from idea to store is written but unproven.
+> Proven so far: one sample app built from an empty folder to a first feature on an Android emulator ([catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android)). Not proven: a real beginner going from idea to store, iOS beyond a first screen, a real phone.
 
 ## How to use
 
@@ -162,6 +162,24 @@ Same prompts, same model (`claude-sonnet-5-6`), 3 runs per cell, on a small Andr
 
 The tester helped: prepared the emulator, added command permissions, and generated the empty Xcode project. No real phone was used and nothing was published.
 
+### An app built with it
+
+[catat-tanam-android](https://github.com/fachrizalmrsln/catat-tanam-android) is a plant-watering notes app for Android, written by an agent that followed this skill, from an empty folder. Its repository holds the code, the `APP_PLAN.md` the skill wrote, screenshots and an architecture description.
+
+1 January 2027, `claude-sonnet-5-6`, version 1.0.0 content:
+
+| What | Result |
+|---|---|
+| Features built | 1 of 2 planned (add a plant with its watering interval). Work continues. |
+| Build | debug and release builds pass; 3 unit tests, 0 failures; Android Lint 0 errors, 17 warnings |
+| Seen running | on an emulator (API 37 image, Pixel 4 profile) in light, dark, large text (1.3) and rotated |
+| Main task | 2 taps plus typing the name |
+| Kotlin | 13 files, 541 lines |
+
+An AI played the beginner with a script, so the "yes, this is right" answers are not a real user's. No real phone was used, nothing was signed or published, and a screen reader, text larger than 1.3 and Android 7 were not tried.
+
+The skill was also run through five rounds of simulated conversations (42 in all; an AI played users who skip questions, ask for a website, want a loan app, have no Mac and so on), each graded on 12 criteria by a separate agent. Fails of 96 marks per graded round: 23, 8, 11, 12. The fixes after the last round were not graded again.
+
 ## FAQ
 
 <details>
@@ -209,7 +227,7 @@ No. It is a skill: instructions your coding agent reads.
 - It warns about copyright, trademarks, licences and personal data law. It cannot confirm that a name or asset is free to use.
 - Store compliance, legal checks and privacy drafts are not legal advice. The agent reads the current Apple and Google pages; without web access it says the rules were not checked.
 - "Unused" code may be reached through reflection, XML, Storyboards or runtime-built names. Check before deleting.
-- The idea-to-store journey has not been tried end to end. In one trial with an AI playing the beginner, on a Mac with the Android tools already installed, a small Android app and a small iOS app were built and ran on an emulator and a simulator. The empty Xcode project was generated by the tester, so the Xcode wizard steps are untested, and no real phone was used. The audit was tried once on a real app, as a static audit; the build commands in `references/` have still not been run, and search patterns added since were checked only on sample strings.
+- The idea-to-store journey has not been tried end to end, and no real beginner has used version 1.0.0. The look guide was followed on Android only; its iOS commands have not been run. In one earlier trial with an AI playing the beginner, on a Mac with the Android tools already installed, a small Android app and a small iOS app were built and ran on an emulator and a simulator. The empty Xcode project was generated by the tester, so the Xcode wizard steps are untested, and no real phone was used. The audit was tried once on a real app, as a static audit; the build commands in `references/` have still not been run, and search patterns added since were checked only on sample strings.
 - Third-party tools and libraries may be suggested, never added without your approval.
 - The benchmark is small: 3 runs per cell, one model, a sample app written by the tester, single turn, nothing built or run.
 
