@@ -46,7 +46,7 @@ for t in $topics; do
   fi
 done
 
-for f in references/audit.md references/legal.md; do
+for f in references/audit.md references/legal.md references/glossary.md; do
   [ -f "$f" ] || err "$f missing"
   grep -qF "\`$f\`" SKILL.md 2>/dev/null || err "SKILL.md: does not mention $f"
 done

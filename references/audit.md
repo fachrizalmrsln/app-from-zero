@@ -80,7 +80,7 @@ Report findings in this format, most severe first, one table per platform. One r
 |---|---|---|---|---|---|
 | A1 | High | Android | `app/src/main/java/com/example/Repo.kt:42` | Database query on the main thread | Move it to `Dispatchers.IO` |
 
-- **Critical:** data loss, exposed secrets or user data, crash on a main path, near-certain store rejection.
+- **Critical:** data loss, exposed secrets or user data (a logged password or token included), crash on a main path, a release build that cannot be produced, near-certain store rejection.
 - **High:** users will notice it: frequent crash or ANR risk, serious jank or waste, an accessibility blocker.
 - **Medium:** real but limited impact.
 - **Low:** cleanup and polish.

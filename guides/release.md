@@ -10,6 +10,8 @@ You prepare everything. Only the user creates accounts, pays, types passwords, a
 
 ### 1. Before anything else
 
+If `APP_PLAN.md` lists anything as "blocks release" under Waiting on the user (a missing licence), stop and say so; do not prepare a release.
+
 Open `references/store-compliance.md`, read the official pages now and fix or report what applies, under the approval gate. If the check stage was skipped, say security and stability were not audited, and offer it. No `APP_PLAN.md`: skip plan updates.
 
 ### 2. Developer account
